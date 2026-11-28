@@ -16,8 +16,8 @@ export default function Nav() {
       </a>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-night/85 backdrop-blur">
         <nav aria-label="Sections" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
-          <a href="#top" className="display text-2xl text-chalk" aria-label="M10, back to top">
-            M<span className="text-blau-light">10</span>
+          <a href="#top" className="display text-2xl text-chalk" aria-label="LM10, back to top">
+            LM<span className="text-blau-light">10</span>
           </a>
           <ul className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] sm:gap-6 sm:text-xs">
             {LINKS.map((l) => (
