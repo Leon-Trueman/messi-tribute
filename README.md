@@ -6,13 +6,15 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 
 ## Concept
 
-- **Hero:** full-viewport kinetic "LIONEL / MESSI" with a giant outlined "10", abstract albiceleste stripes and a vector pitch, animated on load and on scroll.
+- **Hero:** full-viewport kinetic "LIONEL / MESSI" with a giant outlined "10" and a self-made **3D ball** (three.js) that follows the cursor or touch and spins with scroll. The hero is pinned; the rest of the page slides over it while the giant type scales and slides sideways.
+- **Marquee:** "BARCELONA · PARIS · MIAMI · ARGENTINA · 10", text only, skewing with scroll speed.
+- **Scroll story:** a pinned section where giant chapter words (Barcelona, Paris, Miami, 8× Ballon d'Or) slide horizontally and scale in as you scroll.
 - **01 Career telemetry:** league goals per season (Barcelona → Paris Saint-Germain → Inter Miami) as an animated bar chart with a live readout, a table view and all-competition totals with count-up numbers.
 - **02 Trophy timeline:** Ballon d'Or, World Cup, Copa América, league titles, Champions League and Inter Miami honours, by year, with filters.
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
 - **Closing:** "Gracias, 10", the full source list, credits and the disclaimer.
 
-Identity: albiceleste. Sky blue `#75AADB` and white on a deep night blue, gold only for trophy markers. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
+Feel: dark background with a fine animated film grain (inline SVG noise) and one sky-blue accent glow. Identity: albiceleste. Sky blue `#75AADB` and white on a deep night blue, gold only for trophy markers. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
 
 ## Data and sources
 
@@ -66,23 +68,31 @@ src/
   components/
     Loader.jsx               iris preloader (GSAP counter ring, mask opens onto the page)
     Nav.jsx                  skip link + section nav
-    Hero.jsx                 kinetic headline, giant 10, stripes, pitch (GSAP + ScrollTrigger)
+    Hero.jsx                 pinned hero, kinetic headline, giant 10, scroll-scaled type (GSAP + ScrollTrigger)
+    Ball3D.jsx               lazy 3D ball host + static SVG fallback (no WebGL)
+    Marquee.jsx              text marquee (CSS loop + scroll-velocity skew)
+    ScrollStory.jsx          pinned horizontal giant-type chapters (containerAnimation)
     PitchPattern.jsx         hand-drawn SVG pitch
     CareerTelemetry.jsx      bar chart (keyboard roving focus), readout, table view, count-ups
     TrophyTimeline.jsx       filterable timeline (framer-motion whileInView)
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
     Closing.jsx              closing, sources, credits
     Footer.jsx               disclaimer
+  three/ballScene.js         three.js scene: faceted icosphere + seams + sky-blue cage, pointer/scroll reactive
 ```
 
-Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion. A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
+### 3D ball
+
+`three` is loaded with a dynamic `import()` only when the hero is near the viewport **and** the browser is idle, so it never blocks the first paint (separate ~130 KB gzip chunk). The scene pauses when off screen or when the tab is hidden. Without WebGL the static SVG ball stays. The ball is geometry and lighting only, no textures or model files.
+
+Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion, three.js (lazy). A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
 ## Accessibility
 
 - Full keyboard use: skip link, section links move focus, chart bars use roving focus (arrow keys, Home/End) with a live readout and a table alternative, filters are `aria-pressed` buttons, and the shot map canvas is focusable (arrows aim, Shift for bigger steps, Enter shoots).
-- `prefers-reduced-motion: reduce`: no preloader, no Lenis, no scroll or entrance animations, instant shot replay.
+- `prefers-reduced-motion: reduce`: no preloader, no Lenis smooth scroll, no pinning or scroll/entrance animations, no marquee or grain animation, the 3D ball renders one static frame (no rotation, no cursor follow), instant shot replay.
 - AA contrast for all text (sky blue on night ≈ 7.6:1, muted text ≈ 8:1).
 - Responsive down to 390px with no horizontal scroll.
 
