@@ -12,6 +12,7 @@ import Closing from './components/Closing';
 import Footer from './components/Footer';
 import Marquee from './components/Marquee';
 import ScrollStory from './components/ScrollStory';
+import HonoursSummary from './components/HonoursSummary';
 import { prefersReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -99,6 +100,7 @@ export default function App() {
         {/* slides over the pinned hero */}
         <div className="slide-panel relative z-10 rounded-t-[2rem] bg-night sm:rounded-t-[3rem]">
           <Marquee />
+          <HonoursSummary />
           <ScrollStory />
           <CareerTelemetry />
           <Marquee reverse outline />
