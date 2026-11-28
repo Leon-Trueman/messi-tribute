@@ -228,6 +228,37 @@ export const SOURCES = [
     url: 'https://www.rsssf.org/miscellaneous/messi-intlg.html',
     note: 'Used only to compare caps/goals (not shown: one-match difference).',
   },
+  // Commentary quotes (shown only when at least two sources print the same words)
+  {
+    id: 'qt-drury',
+    name: "Qatar Tribune: 'Messi has conquered his final peak and shaken hands with paradise' (20 Dec 2022)",
+    url: 'https://qatar-tribune.com/article/39931/sports/messi-has-conquered-his-final-peak-and-shaken-hands-with-paradise',
+    note: 'Peter Drury, World Cup final: all four sentences (printed with small typos: "pick", "Sante Fe", "into galaxy").',
+  },
+  {
+    id: 'pf-drury',
+    name: "Planet Football: Peter Drury on Lionel Messi's World Cup glory (18 Dec 2022)",
+    url: 'https://www.planetfootball.com/videos/lionel-messi-peter-drury-world-cup-final-final-peak-spine-tingling-commentary',
+    note: 'Peter Drury: "conquered his final peak" and "shaken hands with paradise".',
+  },
+  {
+    id: 'sb-drury',
+    name: "SPORTbible: Peter Drury's commentary for Lionel Messi finally winning the World Cup (18 Dec 2022)",
+    url: 'https://www.sportbible.com/football/lionel-messi-world-cup-final-commentary-025356-20221218',
+    note: 'Peter Drury: "shaken hands with paradise", "the little boy from Rosario, Santa Fe…" and "a galaxy of his own".',
+  },
+  {
+    id: 'si-tyler',
+    name: 'Sports Illustrated: One year ago: Messi torched Boateng with Champions League goal (6 May 2016)',
+    url: 'https://www.si.com/soccer/2016/05/06/messi-boateng-goal-champions-league-barcelona-bayern',
+    note: "Martin Tyler's call of the goal v Bayern Munich, 6 May 2015.",
+  },
+  {
+    id: 'pf-tyler',
+    name: "Planet Football: 11 of Martin Tyler's greatest pieces of commentary (17 Jun 2023)",
+    url: 'https://www.planetfootball.com/quick-reads/martin-tyler-greatest-pieces-commentary-martial-aguero-macheda',
+    note: 'Martin Tyler on the Messi goal v Bayern Munich.',
+  },
 ];
 
 // League appearances and goals per season (league only, not cups).
