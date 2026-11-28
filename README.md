@@ -299,7 +299,7 @@ npm run preview
 ## Credits
 
 - Based on [FerrelHD/leclerc-redline](https://github.com/FerrelHD/leclerc-redline), used with permission. Only source code was imported; no images, video, audio or fonts from the base are in this repository or its history. All F1, driver and team content was removed.
-- Fonts: Big Shoulders Display, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1) via Fontsource.
+- Fonts: Big Shoulders Display (headings), Archivo (body text, 400 only), JetBrains Mono (numbers, labels, keys; tabular figures). All SIL Open Font License 1.1, self-hosted via Fontsource.
 - All graphics are hand-made SVG/Canvas and type. No drawn logos or crests. Photos only via the optional slots (the hero photo shows the AFA badge and a World Cup patch on the shirt, kept as part of the photo).
 
 ## License

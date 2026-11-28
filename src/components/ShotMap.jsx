@@ -46,6 +46,54 @@ const FILTERS = [
   { id: 'goal', label: 'Goals only' },
 ];
 
+// Your shot's result is SIMULATED from the goal angle (wider angle = better chance), for play only.
+function goalAngle(p) {
+  return (Math.abs(Math.atan2(p.x - (W / 2 - GOAL_W / 2), p.y) - Math.atan2(p.x - (W / 2 + GOAL_W / 2), p.y)) * 180) / Math.PI;
+}
+function simulate(p) {
+  const chance = Math.min(0.85, Math.max(0.03, (goalAngle(p) / 40) ** 2 * 0.85));
+  const r = Math.random();
+  return r < chance ? 'goal' : r < chance + (1 - chance) * 0.55 ? 'saved' : 'wide';
+}
+
+const RESULT = {
+  goal: { text: 'Goal!', cls: 'bg-grana text-gold' },
+  saved: { text: 'Saved', cls: 'bg-ink text-paper' },
+  wide: { text: 'Wide', cls: 'bg-paper text-ink border-r-2 border-ink' },
+};
+
+// Faint pitch-line motif behind the scoreboard (penalty box, six-yard box, arc, centre circle).
+function PitchLines({ className }) {
+  return (
+    <svg
+      viewBox="0 0 200 120"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <rect x="40" y="-1" width="120" height="50" />
+      <rect x="72" y="-1" width="56" height="17" />
+      <path d="M78 49 A30 30 0 0 0 122 49" />
+      <circle cx="100" cy="150" r="32" />
+    </svg>
+  );
+}
+
+// Thin gold ring: goal conversion of the shots shown.
+function ConversionRing({ value }) {
+  const r = 26;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90" aria-hidden="true">
+      <circle cx="32" cy="32" r={r} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="3" />
+      <circle cx="32" cy="32" r={r} fill="none" stroke="var(--color-gold)" strokeWidth="3" strokeDasharray={`${c * value} ${c}`} />
+    </svg>
+  );
+}
+
 function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
@@ -55,6 +103,7 @@ export default function ShotMap() {
   const [filter, setFilter] = useState('all');
   const [aim, setAim] = useState({ x: W / 2, y: 20 });
   const [taken, setTaken] = useState(null);
+  const [tally, setTally] = useState({ shots: 0, goals: 0 });
   const canvas = useRef(null);
   const wrap = useRef(null);
   const progress = useRef(1); // 0..1 replay progress
@@ -68,6 +117,13 @@ export default function ShotMap() {
     [shots, filter],
   );
   const goals = visible.filter((s) => s.outcome === 'goal').length;
+  const conversion = visible.length ? goals / visible.length : 0;
+
+  const shoot = useCallback((p) => {
+    const result = simulate(p);
+    setTaken({ ...p, result });
+    setTally((t) => ({ shots: t.shots + 1, goals: t.goals + (result === 'goal' ? 1 : 0) }));
+  }, []);
 
   const draw = useCallback(() => {
     const c = canvas.current;
@@ -76,6 +132,7 @@ export default function ShotMap() {
     const dpr = window.devicePixelRatio || 1;
     const cw = c.clientWidth;
     const ch = c.clientHeight;
+    if (cw < 60 || ch < 60) return; // not laid out yet (the ResizeObserver redraws once it is)
     if (c.width !== Math.round(cw * dpr)) {
       c.width = Math.round(cw * dpr);
       c.height = Math.round(ch * dpr);
@@ -212,15 +269,13 @@ export default function ShotMap() {
       setAim((a) => ({ x: Math.min(W, Math.max(0, a.x + dx)), y: Math.min(D, Math.max(0.5, a.y + dy)) }));
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setTaken(aim);
+      shoot(aim);
     }
   };
 
   const dist = taken ? Math.hypot(taken.x - W / 2, taken.y) : null;
   // Angle the goal mouth subtends from the shot position (real geometry).
-  const angle = taken
-    ? (Math.abs(Math.atan2(taken.x - (W / 2 - GOAL_W / 2), taken.y) - Math.atan2(taken.x - (W / 2 + GOAL_W / 2), taken.y)) * 180) / Math.PI
-    : null;
+  const angle = taken ? goalAngle(taken) : null;
 
   return (
     <section id="shotmap" aria-labelledby="shotmap-title" className="scroll-mt-16 border-t border-line py-24">
@@ -232,62 +287,126 @@ export default function ShotMap() {
         <p className="mt-4 inline-flex items-center gap-2 border border-accent-2 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent-2">
           Illustrative data · not real match data
         </p>
-        <p className="mt-4 max-w-2xl text-muted">
+        <p className="body-text mt-4">
           A generated set of 60 shots, drawn on a real-size half pitch, to play with the idea of a shot map. Then take your
-          own: click the pitch, or focus it and aim with the arrow keys (Shift for bigger steps), Enter to shoot.
+          own: aim on the pitch and shoot. The result of your shot is simulated from the goal angle.
         </p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_18rem]">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_22rem]">
           <div ref={wrap} className="min-w-0">
             <canvas
               ref={canvas}
               tabIndex={0}
               role="img"
-              aria-label={`Illustrative shot map: ${visible.length} shots shown, ${goals} goals. Arrow keys aim, Enter shoots.`}
+              aria-label={`Illustrative shot map: ${visible.length} shots shown, ${goals} goals. Arrow keys aim, Enter or Space shoots.`}
               onKeyDown={onKeyDown}
               onMouseMove={(e) => setAim(toPitch(e))}
-              onClick={(e) => setTaken(toPitch(e))}
-              className="block aspect-[68/54] w-full cursor-crosshair"
+              onClick={(e) => shoot(toPitch(e))}
+              className="block aspect-[68/54] w-full cursor-crosshair border-2 border-ink"
             />
+            {/* only the controls that really work */}
+            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fg">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <dt className="mr-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Aim</dt>
+                <dd className="flex flex-wrap items-center gap-1.5">
+                  mouse or
+                  <kbd aria-label="Left arrow">←</kbd>
+                  <kbd aria-label="Up arrow">↑</kbd>
+                  <kbd aria-label="Down arrow">↓</kbd>
+                  <kbd aria-label="Right arrow">→</kbd>
+                  , hold <kbd>Shift</kbd> for 5 m steps
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <dt className="mr-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Shoot</dt>
+                <dd className="flex flex-wrap items-center gap-1.5">
+                  click or <kbd>Enter</kbd> / <kbd>Space</kbd>
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="space-y-5">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter illustrative shots">
+
+          <div className="min-w-0 space-y-6">
+            {/* scoreboard tabs */}
+            <div className="sb-tabs" role="group" aria-label="Filter illustrative shots">
               {FILTERS.map((f) => (
-                <button key={f.id} type="button" className="chip-btn" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                <button key={f.id} type="button" className="sb-tab" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                   {f.label}
                 </button>
               ))}
             </div>
-            <button type="button" className="chip-btn" onClick={replay}>
-              Replay shots
-            </button>
-            <dl className="border border-line bg-card p-4 font-mono text-sm" aria-live="polite">
-              <div className="flex justify-between">
-                <dt className="text-muted">Shots shown</dt>
-                <dd>{visible.length}</dd>
+
+            {/* scoreboard strip */}
+            <div className="sb-strip-wrap">
+              <div className="sb-strip surface-blau relative overflow-hidden bg-surface py-4 pr-14 pl-5 text-fg">
+                <PitchLines className="pointer-events-none absolute inset-0 h-full w-full text-paper/15" />
+                <p className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                  Illustrative · {FILTERS.find((f) => f.id === filter).label}
+                </p>
+                <dl className="relative mt-2 flex items-end gap-6">
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Shots shown</dt>
+                    <dd className="display text-7xl leading-none tabular-nums">{visible.length}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Goals</dt>
+                    <dd className="display text-7xl leading-none tabular-nums text-accent">{goals}</dd>
+                  </div>
+                  <div className="ml-auto flex flex-col items-center">
+                    <dt className="order-2 mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Conv.</dt>
+                    <dd className="relative order-1">
+                      <ConversionRing value={conversion} />
+                      <span className="absolute inset-0 flex items-center justify-center font-mono text-xs text-fg">
+                        {Math.round(conversion * 100)}%
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <div className="mt-1 flex justify-between">
-                <dt className="text-muted">Goals (illustrative)</dt>
-                <dd className="text-accent">{goals}</dd>
-              </div>
-              <div className="mt-4 border-t border-line pt-3">
-                <dt className="label">Your shot</dt>
-                <dd className="mt-2 text-fg">
-                  {taken ? `${dist.toFixed(1)} m from goal centre · ${angle.toFixed(0)}° goal angle` : 'Click the pitch or press Enter'}
-                </dd>
-              </div>
-            </dl>
-            <ul className="space-y-1 font-mono text-xs text-muted">
-              <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" /> Goal
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full border border-muted" aria-hidden="true" /> Saved / off target
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent-2" aria-hidden="true" /> Your shot
-              </li>
-            </ul>
+            </div>
+
+            {/* lower third: your shot */}
+            <div aria-live="polite">
+              {taken ? (
+                <div key={tally.shots} className="lower-third flex items-stretch border-2 border-ink bg-paper text-ink">
+                  <p className={`lt-badge display flex min-w-[7rem] items-center justify-center px-3 text-4xl ${RESULT[taken.result].cls}`}>
+                    {RESULT[taken.result].text}
+                  </p>
+                  <div className="min-w-0 flex-1 border-l-4 border-grana px-4 py-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-grana">Your shot</p>
+                    <p className="mt-1 font-mono text-sm text-ink">
+                      {dist.toFixed(1)} m · {angle.toFixed(0)}° <span className="text-muted">approx.</span>
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs text-muted">
+                      Your goals: <span className="text-ink">{tally.goals} / {tally.shots}</span>
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-3 border-2 border-ink bg-paper py-4 pr-4 text-ink">
+                  <span className="ml-4 h-3 w-3 bg-grana ready-blink" aria-hidden="true" />
+                  <p className="ready-blink-soft font-mono text-sm uppercase tracking-[0.25em]">Ready</p>
+                  <p className="ml-auto font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Your shot</p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-end justify-between gap-4">
+              <ul className="space-y-1 font-mono text-xs text-muted">
+                <li className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" /> Goal
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full border border-muted" aria-hidden="true" /> Saved / off target
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent-2" aria-hidden="true" /> Your shot
+                </li>
+              </ul>
+              <button type="button" className="sb-btn" onClick={replay}>
+                Replay shots
+              </button>
+            </div>
           </div>
         </div>
       </div>

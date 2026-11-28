@@ -334,3 +334,123 @@ body::after {
     padding: 2rem 2rem 0;
   }
 }
+
+/* ---------- Shot map: broadcast / matchday-programme graphics ---------- */
+/* Scoreboard tabs: square, joined, active = solid blau with white text. */
+.sb-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--color-blau);
+}
+.sb-tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.7rem 0.6rem;
+  color: var(--color-blau);
+  background: var(--color-paper);
+  border-right: 2px solid var(--color-blau);
+  border-bottom: 2px solid var(--color-blau);
+  text-align: left;
+  transition: background-color 150ms, color 150ms;
+}
+.sb-tab:nth-child(2n) {
+  border-right: 0;
+}
+.sb-tab:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.sb-tab:hover {
+  background: var(--color-paper-2);
+}
+.sb-tab[aria-pressed="true"] {
+  background: var(--color-blau);
+  color: var(--color-paper);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sb-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sb-tab {
+    border-bottom: 0;
+  }
+  .sb-tab:nth-child(2n) {
+    border-right: 2px solid var(--color-blau);
+  }
+  .sb-tab:last-child {
+    border-right: 0;
+  }
+}
+
+/* Scoreboard strip: blau block, right edge cut on a diagonal, thin grana line along the cut. */
+.sb-strip-wrap {
+  --cut: 2.25rem;
+  background: var(--color-grana);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  padding: 0 5px 5px 0;
+}
+.sb-strip {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+/* Lower third: slides in from the left after each shot. */
+.lower-third {
+  animation: lt-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lower-third .lt-badge {
+  animation: lt-in 420ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes lt-in {
+  from {
+    transform: translateX(-24px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* READY: slow blink of the indicator (stops with reduced motion: see the global rule). */
+.ready-blink {
+  animation: ready-blink 1.6s ease-in-out infinite;
+}
+@keyframes ready-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+/* the READY word itself only dims to 60% (navy at 60% on white stays above 4.5:1) */
+.ready-blink-soft {
+  animation: ready-blink-soft 1.6s ease-in-out infinite;
+}
+@keyframes ready-blink-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+/* stand-alone scoreboard button (Replay) */
+.sb-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.7rem 0.9rem;
+  color: var(--color-blau);
+  background: var(--color-paper);
+  border: 2px solid var(--color-blau);
+  transition: background-color 150ms, color 150ms;
+}
+.sb-btn:hover {
+  background: var(--color-blau);
+  color: var(--color-paper);
+}
