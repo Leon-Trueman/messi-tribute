@@ -5,9 +5,10 @@ import PitchPattern from './PitchPattern';
 import Ball3D from './Ball3D';
 import { prefersReducedMotion } from '../lib/motion';
 import { STATS_AS_OF } from '../data/messi';
-import { photo } from '../data/photos';
+import { photo, PHOTO_CREDITS } from '../data/photos';
 
 const HERO_PHOTO = photo('hero');
+const HERO_CREDIT = PHOTO_CREDITS.hero;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,20 +20,34 @@ export default function Hero({ ready }) {
     const ctx = gsap.context(() => {
       // Entrance: masked kinetic headline (pattern from the base's storytelling section)
       gsap.fromTo('.hero-line', { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.12, ease: 'power4.out' });
+      gsap.fromTo('.hero-stripes', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: 'power4.out' });
       gsap.fromTo('.hero-ten', { scale: 0.6, opacity: 0, rotate: -8 }, { scale: 1, opacity: 1, rotate: 0, duration: 1.1, ease: 'expo.out', delay: 0.15 });
       gsap.fromTo('.hero-ball', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out', delay: 0.25 });
       gsap.fromTo('.hero-meta', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, delay: 0.45 });
 
-      // Pinned hero: the next section slides over it (pinSpacing false).
-      ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false });
+      // Scroll motion while the hero is pinned: type moves a little (never reaching the stripe
+      // block), light parallax on the visual, and the hero fades as the next section slides over.
+      // All of it lives in ONE timeline driven by the pin's own ScrollTrigger. (Separate triggers
+      // created after the pin get offset by the pin duration and would only run once the hero has
+      // already scrolled away.)
+      const tl = gsap.timeline({ defaults: { ease: 'none' } });
+      tl.to('.hero-messi', { scale: 1.1, xPercent: 4 }, 0)
+        .to('.hero-lionel', { xPercent: -15 }, 0)
+        .to('.hero-ten-wrap', { yPercent: -12, scale: 1.1 }, 0)
+        .to('.hero-dim', { opacity: 0.85 }, 0)
+        .to('.hero-pitch', { yPercent: 12 }, 0);
+      if (HERO_PHOTO) tl.to('.hero-photo-wrap', { yPercent: -8, scale: 1.04 }, 0);
 
-      // Giant type reacts to scroll: MESSI grows and slides, LIONEL slides the other way.
-      const scrub = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.hero-messi', { scale: 1.35, xPercent: 12, ease: 'none', scrollTrigger: scrub });
-      gsap.to('.hero-lionel', { xPercent: -25, ease: 'none', scrollTrigger: scrub });
-      gsap.to('.hero-ten', { yPercent: -20, scale: 1.2, ease: 'none', scrollTrigger: scrub });
-      gsap.to('.hero-dim', { opacity: 0.85, ease: 'none', scrollTrigger: scrub });
-      gsap.to('.hero-pitch', { yPercent: 12, ease: 'none', scrollTrigger: scrub });
+      // Pinned hero: the next section slides over it (pinSpacing false).
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: 'top top',
+        end: 'bottom top',
+        pin: true,
+        pinSpacing: false,
+        animation: tl,
+        scrub: true,
+      });
     }, root);
     return () => ctx.revert();
   }, [ready]);
@@ -42,61 +57,71 @@ export default function Hero({ ready }) {
       id="top"
       ref={root}
       aria-labelledby="hero-title"
-      className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden pb-14 pt-24 sm:items-center sm:pb-0"
+      className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden bg-surface pb-12 sm:items-center sm:pb-0"
     >
-      {/* blaugrana glows + faint vertical stripes motif (no crest) */}
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="stripes-blaugrana pointer-events-none absolute inset-y-0 right-0 w-full opacity-[0.07] [--stripe:56px] sm:w-1/2" aria-hidden="true" />
-      <PitchPattern className="hero-pitch pointer-events-none absolute inset-0 h-full w-full text-blau-light/15" />
+      <PitchPattern className="hero-pitch pointer-events-none absolute inset-0 h-full w-full text-accent/10" />
 
-      {/* giant 10 + 3D ball */}
-      <span
-        aria-hidden="true"
-        className="hero-ten display outline-grana pointer-events-none absolute -right-[6vw] top-[6vh] select-none text-[64vw] opacity-60 sm:top-1/2 sm:-translate-y-1/2 sm:text-[42vw] lg:text-[34rem]"
+      {/* Big vertical blaugrana stripe block (pattern only, no crest) with the ball or the photo */}
+      <div
+        className="hero-stripes stripes-blaugrana absolute inset-x-0 top-0 h-[46svh] overflow-hidden [--stripe:44px] sm:inset-x-auto sm:inset-y-0 sm:right-0 sm:h-full sm:w-[40%] sm:[--stripe:64px]"
+        style={{ clipPath: 'inset(0 0 0 0)' }}
       >
-        10
-      </span>
-      {HERO_PHOTO ? (
-        // Optional cutout (public/photos/messi-hero.png). It takes the 3D ball's place.
-        <img
-          src={HERO_PHOTO}
-          alt="Lionel Messi"
-          fetchPriority="high"
-          decoding="async"
-          width="1200"
-          height="1500"
-          className="hero-ball pointer-events-none absolute bottom-0 right-0 h-[58svh] w-auto max-w-none object-contain object-bottom sm:right-[4vw] sm:h-[88svh]"
-        />
-      ) : (
-        <Ball3D className="hero-ball absolute right-[2vw] top-[9vh] h-[44vw] w-[44vw] sm:right-[6vw] sm:top-1/2 sm:h-[30vw] sm:max-h-[26rem] sm:w-[30vw] sm:max-w-[26rem] sm:-translate-y-1/2" />
-      )}
+        {/* wrappers carry the scroll motion; the inner elements carry the entrance animation */}
+        <div className="hero-ten-wrap pointer-events-none absolute inset-0" aria-hidden="true">
+          <span className="hero-ten display outline-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-[52vw] opacity-80 sm:text-[30vw] lg:text-[26rem]">
+            10
+          </span>
+        </div>
+        {HERO_PHOTO ? (
+          <>
+            {/* Optional cutout (public/photos/messi-hero.png), preloaded in index.html at build time. */}
+            <div className="hero-photo-wrap pointer-events-none absolute inset-0 origin-bottom">
+            <img
+              src={HERO_PHOTO}
+              alt="Lionel Messi"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="1500"
+              className="hero-photo hero-ball absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
+            />
+            </div>
+            {HERO_CREDIT && (
+              <p className="absolute bottom-2 right-2 max-w-[90%] bg-ink/85 px-2 py-1 font-mono text-[10px] text-paper">
+                {HERO_CREDIT}
+              </p>
+            )}
+          </>
+        ) : (
+          <Ball3D className="hero-ball absolute left-1/2 top-1/2 h-[min(36svh,80vw)] w-[min(36svh,80vw)] -translate-x-1/2 -translate-y-1/2 sm:h-[min(30vw,26rem)] sm:w-[min(30vw,26rem)]" />
+        )}
+      </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" aria-hidden="true" />
-
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-8">
+      <div className="relative w-full px-4 sm:w-[60%] sm:pl-10 sm:pr-6 lg:pl-16">
         <p className="hero-meta label mb-4">Fan tribute · Stats as of {STATS_AS_OF}</p>
-        <h1 id="hero-title" className="display text-chalk">
+        <h1 id="hero-title" className="display">
           <span className="block overflow-hidden">
             <span className="hero-line block">
-              <span className="hero-lionel block text-[18vw] text-blau-light sm:text-[9rem] lg:text-[11rem]">Lionel</span>
+              <span className="hero-lionel block text-[18vw] text-blau sm:text-[min(9vw,8.5rem)]">Lionel</span>
             </span>
           </span>
           <span className="block overflow-hidden pb-2">
             <span className="hero-line block">
-              <span className="hero-messi block origin-left text-[30vw] sm:text-[15rem] lg:text-[19rem]">Messi</span>
+              <span className="hero-messi block origin-left text-[30vw] text-grana sm:text-[min(16vw,15rem)]">Messi</span>
             </span>
           </span>
         </h1>
-        <p className="hero-meta mt-6 max-w-md text-base text-chalk sm:text-lg">
+        <p className="hero-meta mt-5 max-w-md text-base text-fg sm:text-lg">
           Twenty-plus seasons of goals, trophies and moments, told with type, vectors and verified numbers.
         </p>
-        <a href="#career" className="hero-meta mt-8 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-chalk hover:text-blau-light">
-          <span className="inline-block h-px w-10 bg-blau-light" aria-hidden="true" /> Start the telemetry
+        <a href="#career" className="hero-meta mt-6 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-fg hover:text-accent">
+          <span className="inline-block h-px w-10 bg-accent" aria-hidden="true" /> Start the telemetry
         </a>
       </div>
 
-      {/* darkens as the next section slides over */}
-      <div className="hero-dim pointer-events-none absolute inset-0 bg-night opacity-0" aria-hidden="true" />
+      {/* fades as the next section slides over */}
+      <div className="hero-dim pointer-events-none absolute inset-0 bg-surface opacity-0" aria-hidden="true" />
     </section>
   );
 }

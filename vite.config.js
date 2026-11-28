@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { PHOTO_FILES } from './src/data/photos.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+// MESSI_NO_PHOTOS=1 builds without the optional photos (e.g. to measure the page without them).
+const NO_PHOTOS = process.env.MESSI_NO_PHOTOS === '1';
 
 // Optional photos: only files that exist in public/photos/ get a URL. Missing ones stay null,
 // so the page never requests them (no 404) and keeps the typography/vector design.
@@ -14,7 +16,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PHOTOS = Object.fromEntries(
   Object.entries(PHOTO_FILES).map(([slot, file]) => [
     slot,
-    fs.existsSync(path.join(root, 'public', 'photos', file)) ? `/photos/${file}` : null,
+    !NO_PHOTOS && fs.existsSync(path.join(root, 'public', 'photos', file)) ? `/photos/${file}` : null,
   ]),
 );
 
@@ -35,6 +37,14 @@ function preloadFonts() {
             attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' },
             injectTo: 'head',
           }));
+        // Optional hero photo: preload only when public/photos/messi-hero.png exists.
+        if (PHOTOS.hero) {
+          tags.push({
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'image', href: PHOTOS.hero, fetchpriority: 'high' },
+            injectTo: 'head',
+          });
+        }
         return { html, tags };
       },
     },
