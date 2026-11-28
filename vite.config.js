@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHOTO_FILES, PHOTO_ORIGINALS } from './src/data/photos.js';
+import { PHOTO_FILES } from './src/data/photos.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 // MESSI_NO_PHOTOS=1 builds without the optional photos (e.g. to measure the page without them).
@@ -53,17 +53,18 @@ function preloadAssets() {
   };
 }
 
-// Original, unoptimised photos stay in public/photos/ for the optimiser script, but are never
-// shipped: they are removed from dist/ after the build (and git-ignored).
+// Original, unoptimised photos (.png / .jpg) stay in public/photos/ for the optimiser scripts,
+// but are never shipped: the page only uses .avif / .webp, so every original is removed from
+// dist/ after the build (they are git-ignored too).
+const ORIGINAL_RE = /\.(png|jpe?g)$/i;
 function dropPhotoOriginals() {
   return {
     name: 'drop-photo-originals',
     apply: 'build',
     closeBundle() {
-      for (const file of PHOTO_ORIGINALS) {
-        const out = path.join(root, 'dist', 'photos', file);
-        if (fs.existsSync(out)) fs.rmSync(out);
-      }
+      const dir = path.join(root, 'dist', 'photos');
+      if (!fs.existsSync(dir)) return;
+      for (const file of fs.readdirSync(dir)) if (ORIGINAL_RE.test(file)) fs.rmSync(path.join(dir, file));
     },
   };
 }

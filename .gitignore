@@ -23,6 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Unoptimised photo originals (used only by `npm run photos:hero`, never committed or shipped)
-public/photos/messi-hero.png
-public/photos/log-01-worldcup-2022.png
+# Unoptimised photo originals (inputs of the photos:* scripts, never committed or shipped).
+# The page only uses the .avif / .webp copies.
+public/photos/*.png
+public/photos/*.jpg
+public/photos/*.jpeg

@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
 import { photo } from '../data/photos';
+import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,10 +70,10 @@ export default function ScrollStory() {
           {CHAPTERS.map((c, i) => (
             <li key={c.word} className="story-chapter relative isolate origin-left">
               {photo(c.slot) && (
-                // Optional chapter photo (public/photos/messi-<slot>.jpg): greyscale + blaugrana tint behind the word.
-                <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[62svh] -translate-y-1/2 overflow-hidden motion-reduce:h-[120%]" aria-hidden="true">
-                  <img src={photo(c.slot)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
-                  <div className={`absolute inset-0 bg-gradient-to-br ${c.tint}`} />
+                // Chapter photo (optimised messi-<slot>.avif/.webp): greyscale + blaugrana tint behind the word.
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[62svh] -translate-y-1/2 overflow-hidden motion-reduce:h-[120%]">
+                  <Photo slot={c.slot} className="block h-full w-full" imgClassName="grayscale" />
+                  <div className={`absolute inset-0 bg-gradient-to-br ${c.tint}`} aria-hidden="true" />
                 </div>
               )}
               {/* With a photo the text sits on a dark blaugrana tint (white text, gold only on blau/grana);
