@@ -5,6 +5,9 @@ import PitchPattern from './PitchPattern';
 import Ball3D from './Ball3D';
 import { prefersReducedMotion } from '../lib/motion';
 import { STATS_AS_OF } from '../data/messi';
+import { photo } from '../data/photos';
+
+const HERO_PHOTO = photo('hero');
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,18 +44,32 @@ export default function Hero({ ready }) {
       aria-labelledby="hero-title"
       className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden pb-14 pt-24 sm:items-center sm:pb-0"
     >
-      {/* one sky-blue accent glow */}
-      <div className="pointer-events-none absolute -right-[20vw] -top-[20vh] h-[80vh] w-[80vh] rounded-full bg-sky/15 blur-[120px]" aria-hidden="true" />
-      <PitchPattern className="hero-pitch pointer-events-none absolute inset-0 h-full w-full text-sky/15" />
+      {/* blaugrana glows + faint vertical stripes motif (no crest) */}
+      <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="stripes-blaugrana pointer-events-none absolute inset-y-0 right-0 w-full opacity-[0.07] [--stripe:56px] sm:w-1/2" aria-hidden="true" />
+      <PitchPattern className="hero-pitch pointer-events-none absolute inset-0 h-full w-full text-blau-light/15" />
 
       {/* giant 10 + 3D ball */}
       <span
         aria-hidden="true"
-        className="hero-ten display outline-sky pointer-events-none absolute -right-[6vw] top-[6vh] select-none text-[64vw] opacity-60 sm:top-1/2 sm:-translate-y-1/2 sm:text-[42vw] lg:text-[34rem]"
+        className="hero-ten display outline-grana pointer-events-none absolute -right-[6vw] top-[6vh] select-none text-[64vw] opacity-60 sm:top-1/2 sm:-translate-y-1/2 sm:text-[42vw] lg:text-[34rem]"
       >
         10
       </span>
-      <Ball3D className="hero-ball absolute right-[2vw] top-[9vh] h-[44vw] w-[44vw] sm:right-[6vw] sm:top-1/2 sm:h-[30vw] sm:max-h-[26rem] sm:w-[30vw] sm:max-w-[26rem] sm:-translate-y-1/2" />
+      {HERO_PHOTO ? (
+        // Optional cutout (public/photos/messi-hero.png). It takes the 3D ball's place.
+        <img
+          src={HERO_PHOTO}
+          alt="Lionel Messi"
+          fetchPriority="high"
+          decoding="async"
+          width="1200"
+          height="1500"
+          className="hero-ball pointer-events-none absolute bottom-0 right-0 h-[58svh] w-auto max-w-none object-contain object-bottom sm:right-[4vw] sm:h-[88svh]"
+        />
+      ) : (
+        <Ball3D className="hero-ball absolute right-[2vw] top-[9vh] h-[44vw] w-[44vw] sm:right-[6vw] sm:top-1/2 sm:h-[30vw] sm:max-h-[26rem] sm:w-[30vw] sm:max-w-[26rem] sm:-translate-y-1/2" />
+      )}
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" aria-hidden="true" />
 
@@ -61,7 +78,7 @@ export default function Hero({ ready }) {
         <h1 id="hero-title" className="display text-chalk">
           <span className="block overflow-hidden">
             <span className="hero-line block">
-              <span className="hero-lionel block text-[18vw] text-sky sm:text-[9rem] lg:text-[11rem]">Lionel</span>
+              <span className="hero-lionel block text-[18vw] text-blau-light sm:text-[9rem] lg:text-[11rem]">Lionel</span>
             </span>
           </span>
           <span className="block overflow-hidden pb-2">
@@ -70,11 +87,11 @@ export default function Hero({ ready }) {
             </span>
           </span>
         </h1>
-        <p className="hero-meta mt-6 max-w-md text-base text-sky-pale sm:text-lg">
+        <p className="hero-meta mt-6 max-w-md text-base text-chalk sm:text-lg">
           Twenty-plus seasons of goals, trophies and moments, told with type, vectors and verified numbers.
         </p>
-        <a href="#career" className="hero-meta mt-8 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-chalk hover:text-sky">
-          <span className="inline-block h-px w-10 bg-sky" aria-hidden="true" /> Start the telemetry
+        <a href="#career" className="hero-meta mt-8 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-chalk hover:text-blau-light">
+          <span className="inline-block h-px w-10 bg-blau-light" aria-hidden="true" /> Start the telemetry
         </a>
       </div>
 

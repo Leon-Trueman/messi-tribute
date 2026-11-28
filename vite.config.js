@@ -1,6 +1,22 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PHOTO_FILES } from './src/data/photos.js';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+
+// Optional photos: only files that exist in public/photos/ get a URL. Missing ones stay null,
+// so the page never requests them (no 404) and keeps the typography/vector design.
+// Restart the dev server after adding a photo.
+const PHOTOS = Object.fromEntries(
+  Object.entries(PHOTO_FILES).map(([slot, file]) => [
+    slot,
+    fs.existsSync(path.join(root, 'public', 'photos', file)) ? `/photos/${file}` : null,
+  ]),
+);
 
 // Preload the three woff2 files used above the fold, so the font swap does not shift the hero.
 const FONT_RE = /(big-shoulders-display-latin-900|space-grotesk-latin-400|jetbrains-mono-latin-400)-normal-[\w-]+\.woff2$/;
@@ -27,5 +43,6 @@ function preloadFonts() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), preloadFonts()],
+  define: { __PHOTOS__: JSON.stringify(PHOTOS) },
   server: { port: 5174 },
 });
