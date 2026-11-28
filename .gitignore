@@ -25,3 +25,4 @@ dist-ssr
 
 # Unoptimised photo originals (used only by `npm run photos:hero`, never committed or shipped)
 public/photos/messi-hero.png
+public/photos/log-01-worldcup-2022.png
