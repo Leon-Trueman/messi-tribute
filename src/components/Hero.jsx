@@ -112,8 +112,8 @@ export default function Hero({ ready }) {
         <p className="hero-meta mt-5 max-w-md text-base text-fg sm:text-lg">
           Twenty-plus seasons of goals, trophies and moments, told with type, vectors and verified numbers.
         </p>
-        <a href="#career" className="hero-meta mt-6 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-fg hover:text-accent">
-          <span className="inline-block h-px w-10 bg-accent" aria-hidden="true" /> Start the telemetry
+        <a href="#career" className="hero-meta mt-6 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-fg hover:text-cta">
+          <span className="inline-block h-0.5 w-10 bg-cta" aria-hidden="true" /> Start the telemetry
         </a>
       </div>
 

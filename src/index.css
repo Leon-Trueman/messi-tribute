@@ -5,17 +5,22 @@
    on-accent). They default to the light theme and are overridden per section by
    .surface-blau / .surface-grana (full colour blocks) and .surface-light (white card inside a
    colour block). Contrast (WCAG):
-   - light:  fg #0A1730 on white ~17:1 · muted #4A5468 ~7:1 · blau #004D98 ~8.4:1 · grana #A50044 ~7.8:1
-   - blau:   white ~8.4:1 · white/82 ~5.2:1 · gold #EDBB00 ~4.65:1 (all text sizes)
+   - light:  fg #0A1730 on white ~17.8:1 · muted #4A5468 ~7.6:1 · blau #0018B4 ~11.7:1 · grana #A50044 ~7.8:1
+             · grana-dark #850038 ~10.2:1 · cta #BE1428 ~6.3:1 (white on cta ~6.3:1)
+   - blau:   white ~11.7:1 · white/82 ~8.1:1 · gold #EDBB00 ~6.5:1 · gold-light ~8.5:1 (all text sizes)
    - grana:  white ~7.4:1 · white/85 ~4.9:1 · gold-light #FFD75E ~5.6:1; Pantone gold #EDBB00
              (~4.4:1) only for large display text on grana
    Gold is never used on white. */
 @theme {
   /* raw palette */
-  --color-blau: #004d98;
-  --color-blau-2: #2f6fb5; /* chart shade, 5.2:1 on white */
-  --color-blau-3: #5e86b8; /* chart shade, 3.8:1 on white (graphics only) */
+  --color-blau: #0018b4; /* FC Barcelona's current web blue */
+  --color-blau-2: #4a5ccf; /* chart shade, 5.6:1 on white */
+  --color-blau-3: #7d8be0; /* chart shade, 3.2:1 on white (graphics only) */
+  --color-blau-dark: #00139a; /* card inside a blau block (white 13.5:1, gold 7.5:1) */
+  --color-blau-darker: #001084;
   --color-grana: #a50044;
+  --color-grana-dark: #850038; /* lines and accents */
+  --color-cta: #be1428; /* call-to-action red */
   --color-gold: #edbb00;
   --color-gold-light: #ffd75e;
   --color-ink: #0a1730;
@@ -29,9 +34,9 @@
   --color-fg: #0a1730;
   --color-muted: #4a5468;
   --color-line: #d6d6d0;
-  --color-accent: #004d98;
+  --color-accent: var(--color-blau);
   --color-accent-2: #a50044;
-  --color-focus: #004d98;
+  --color-focus: var(--color-blau);
   --color-on-accent: #ffffff;
 
   --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
@@ -43,9 +48,9 @@
 
 /* Full colour blocks. Setting the semantic tokens re-themes every component inside. */
 .surface-blau {
-  --color-surface: #004d98;
-  --color-card: #003f7d;
-  --color-card-2: #00366c;
+  --color-surface: var(--color-blau);
+  --color-card: var(--color-blau-dark);
+  --color-card-2: var(--color-blau-darker);
   --color-fg: #ffffff;
   --color-muted: rgb(255 255 255 / 0.82);
   --color-line: rgb(255 255 255 / 0.3);
@@ -77,9 +82,9 @@
   --color-fg: #0a1730;
   --color-muted: #4a5468;
   --color-line: #d6d6d0;
-  --color-accent: #004d98;
+  --color-accent: var(--color-blau);
   --color-accent-2: #a50044;
-  --color-focus: #004d98;
+  --color-focus: var(--color-blau);
   --color-on-accent: #ffffff;
   background-color: var(--color-surface);
   color: var(--color-fg);
@@ -387,7 +392,7 @@ body::after {
 /* Scoreboard strip: blau block, right edge cut on a diagonal, thin grana line along the cut. */
 .sb-strip-wrap {
   --cut: 2.25rem;
-  background: var(--color-grana);
+  background: var(--color-grana-dark);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   padding: 0 5px 5px 0;
 }
@@ -451,6 +456,7 @@ body::after {
   transition: background-color 150ms, color 150ms;
 }
 .sb-btn:hover {
-  background: var(--color-blau);
+  background: var(--color-cta);
+  border-color: var(--color-cta);
   color: var(--color-paper);
 }
