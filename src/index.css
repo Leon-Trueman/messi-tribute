@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
-/* Albiceleste identity: sky blue + white on a deep night blue. Components use these tokens only. */
+/* Blaugrana identity on a dark background (FC Barcelona Pantone conversions; no crest or logo).
+   The Pantone blau and grana are too dark for text on night (~2.3:1), so they are used for fills,
+   stripes and glows; the -light variants are the AA-safe versions for text and chart marks.
+   Components use these tokens only. */
 @theme {
-  --color-night: #08111c; /* page background */
-  --color-night-2: #0e1b2b;
-  --color-night-3: #16283d;
-  --color-line: #253b54;
-  --color-sky: #75aadb; /* albiceleste sky blue: 7.6:1 on night */
-  --color-sky-deep: #3f7fb9;
-  --color-sky-pale: #cfe3f5;
-  --color-chalk: #f5f8fb; /* white */
-  --color-mute: #9fb3c8; /* secondary text: 8:1 on night */
-  --color-gold: #e8c468; /* trophies only */
+  --color-night: #0b0c14; /* page background */
+  --color-night-2: #12141f;
+  --color-night-3: #1b1e2c;
+  --color-line: #2b2f42;
+  --color-blau: #004d98; /* Pantone blau: fills (white text on it 8.4:1) */
+  --color-blau-light: #5ea2ea; /* text + marks on night, ~7:1 */
+  --color-grana: #a50044; /* Pantone grana: fills (white text on it 7.4:1) */
+  --color-grana-light: #e8508a; /* text + marks on night, ~5.3:1 */
+  --color-gold: #edbb00; /* accent, ~10:1 on night */
+  --color-chalk: #f6f7fb; /* white */
+  --color-mute: #a9afbf; /* secondary text, ~8.5:1 on night */
 
   --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
@@ -32,11 +36,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-sky);
-    color: var(--color-night);
+    background: var(--color-grana);
+    color: var(--color-chalk);
   }
   :focus-visible {
-    outline: 3px solid var(--color-sky-pale);
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -65,9 +69,21 @@
     line-height: 0.85;
     letter-spacing: -0.01em;
   }
-  .outline-sky {
+  .outline-grana {
     color: transparent;
-    -webkit-text-stroke: 2px var(--color-sky);
+    -webkit-text-stroke: 2px var(--color-grana-light);
+  }
+  .outline-blau {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-blau-light);
+  }
+  /* Vertical blaugrana stripes motif (pattern only, no crest). */
+  .stripes-blaugrana {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-blau) 0 var(--stripe, 48px),
+      var(--color-grana) var(--stripe, 48px) calc(var(--stripe, 48px) * 2)
+    );
   }
   .chip-btn {
     font-family: var(--font-mono);
@@ -80,12 +96,12 @@
     transition: background-color 150ms, color 150ms, border-color 150ms;
   }
   .chip-btn:hover {
-    border-color: var(--color-sky);
+    border-color: var(--color-blau-light);
   }
   .chip-btn[aria-pressed="true"] {
-    background: var(--color-sky);
-    border-color: var(--color-sky);
-    color: var(--color-night);
+    background: var(--color-blau);
+    border-color: var(--color-blau-light);
+    color: var(--color-chalk);
   }
 }
 
@@ -118,6 +134,13 @@ body::after {
   60% { transform: translate(-2%, -1%); }
   80% { transform: translate(3%, 3%); }
   100% { transform: translate(0, 0); }
+}
+
+/* Hero glows: radial gradients (cheaper than a big blur filter) */
+.hero-glow {
+  background:
+    radial-gradient(45vmax 45vmax at 100% 0%, color-mix(in srgb, var(--color-blau) 45%, transparent), transparent 70%),
+    radial-gradient(40vmax 40vmax at 0% 100%, color-mix(in srgb, var(--color-grana) 35%, transparent), transparent 70%);
 }
 
 /* Slide-over panel after the pinned hero */

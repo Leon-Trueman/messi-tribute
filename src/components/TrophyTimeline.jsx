@@ -5,10 +5,10 @@ import { trophies, TROPHY_TYPES } from '../data/messi';
 const DOT = {
   ballon: 'bg-gold',
   worldcup: 'bg-gold',
-  copa: 'bg-sky',
+  copa: 'bg-blau-light',
   ucl: 'bg-chalk',
-  league: 'bg-sky-pale',
-  mls: 'bg-sky-deep',
+  league: 'bg-grana-light',
+  mls: 'bg-mute',
 };
 
 export default function TrophyTimeline() {
@@ -36,7 +36,7 @@ export default function TrophyTimeline() {
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">02 // Trophy timeline</p>
         <h2 id="trophies-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          The <span className="text-sky">silverware</span>
+          The <span className="text-blau-light">silverware</span>
         </h2>
         <p className="mt-4 max-w-2xl text-mute">
           Ballon d&apos;Or, World Cup, Copa América, league titles, Champions League and Inter Miami honours, by the year
@@ -64,7 +64,7 @@ export default function TrophyTimeline() {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-night bg-sky sm:-left-[2.85rem]" aria-hidden="true" />
+              <span className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-night bg-blau-light sm:-left-[2.85rem]" aria-hidden="true" />
               <p className="display text-4xl text-chalk sm:text-5xl">{year}</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {items.map((t) => (

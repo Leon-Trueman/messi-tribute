@@ -5,7 +5,7 @@ export default function Footer() {
         <p className="font-mono text-xs text-chalk">
           Fan tribute. Not affiliated with Lionel Messi, any club, federation, or sponsor.
         </p>
-        <a href="#top" className="font-mono text-xs uppercase tracking-[0.15em] text-mute hover:text-sky">
+        <a href="#top" className="font-mono text-xs uppercase tracking-[0.15em] text-mute hover:text-blau-light">
           Back to top ↑
         </a>
       </div>

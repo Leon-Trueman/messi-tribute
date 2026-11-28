@@ -27,8 +27,8 @@ export default function Marquee({ reverse = false, outline = false }) {
     <span className="flex shrink-0 items-center">
       {WORDS.map((w) => (
         <span key={w} className="flex items-center">
-          <span className={`display px-4 text-6xl sm:px-6 sm:text-8xl ${outline ? 'outline-sky' : 'text-chalk'}`}>{w}</span>
-          <span className="display text-4xl text-sky sm:text-6xl">·</span>
+          <span className={`display px-4 text-6xl sm:px-6 sm:text-8xl ${outline ? 'outline-blau' : 'text-chalk'}`}>{w}</span>
+          <span className={`display text-4xl sm:text-6xl ${outline ? 'text-gold' : 'text-grana-light'}`}>·</span>
         </span>
       ))}
     </span>

@@ -87,8 +87,8 @@ export default function ShotMap() {
     const oy = pad;
     const P = (x, y) => [ox + x * s, oy + y * s];
 
-    const sky = cssVar('--color-sky');
-    const pale = cssVar('--color-sky-pale');
+    const blau = cssVar('--color-blau-light');
+    const pale = cssVar('--color-chalk');
     const chalk = cssVar('--color-chalk');
     const line = cssVar('--color-line');
     const gold = cssVar('--color-gold');
@@ -123,7 +123,7 @@ export default function ShotMap() {
       const [x, y] = P(sh.x, sh.y);
       const fresh = progress.current < 1 && i >= n - 3;
       if (sh.outcome === 'goal') {
-        ctx.strokeStyle = fresh ? gold : `${sky}88`;
+        ctx.strokeStyle = fresh ? gold : `${blau}88`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, y);
@@ -133,7 +133,7 @@ export default function ShotMap() {
       ctx.beginPath();
       ctx.arc(x, y, sh.outcome === 'goal' ? 5 : 3.5, 0, Math.PI * 2);
       if (sh.outcome === 'goal') {
-        ctx.fillStyle = sky;
+        ctx.fillStyle = blau;
         ctx.fill();
       } else {
         ctx.strokeStyle = sh.outcome === 'saved' ? pale : `${pale}66`;
@@ -227,7 +227,7 @@ export default function ShotMap() {
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">03 // Interactive</p>
         <h2 id="shotmap-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          Abstract <span className="text-sky">shot map</span>
+          Abstract <span className="text-blau-light">shot map</span>
         </h2>
         <p className="mt-4 inline-flex items-center gap-2 border border-gold px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-gold">
           Illustrative data · not real match data
@@ -268,7 +268,7 @@ export default function ShotMap() {
               </div>
               <div className="mt-1 flex justify-between">
                 <dt className="text-mute">Goals (illustrative)</dt>
-                <dd className="text-sky">{goals}</dd>
+                <dd className="text-blau-light">{goals}</dd>
               </div>
               <div className="mt-4 border-t border-line pt-3">
                 <dt className="label">Your shot</dt>
@@ -279,10 +279,10 @@ export default function ShotMap() {
             </dl>
             <ul className="space-y-1 font-mono text-xs text-mute">
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-sky" aria-hidden="true" /> Goal
+                <span className="h-2.5 w-2.5 rounded-full bg-blau-light" aria-hidden="true" /> Goal
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full border border-sky-pale" aria-hidden="true" /> Saved / off target
+                <span className="h-2.5 w-2.5 rounded-full border border-chalk" aria-hidden="true" /> Saved / off target
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" /> Your shot

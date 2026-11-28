@@ -76,7 +76,7 @@ export default function Loader({ onDone }) {
               cx="50%"
               cy="50%"
               r="38"
-              className="fill-none stroke-sky"
+              className="fill-none stroke-gold"
               strokeWidth="2.5"
               strokeDasharray={CIRC}
               strokeDashoffset={CIRC}
@@ -86,7 +86,7 @@ export default function Loader({ onDone }) {
           <span className="display absolute text-4xl text-chalk">10</span>
         </div>
         <p className="mt-4 font-mono text-xs uppercase tracking-[0.25em] text-mute">
-          Kick-off <span className="text-sky">{value}%</span>
+          Kick-off <span className="text-blau-light">{value}%</span>
         </p>
         <p className="label mt-2">Press any key to skip</p>
       </div>

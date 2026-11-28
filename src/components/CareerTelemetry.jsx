@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MAX = Math.max(...leagueSeasons.map((s) => s.goals));
 const CLUB_STYLE = {
-  Barcelona: 'bg-sky',
-  'Paris Saint-Germain': 'bg-sky-pale',
-  'Inter Miami': 'bg-chalk',
+  Barcelona: 'bg-blau-light',
+  'Paris Saint-Germain': 'bg-grana-light',
+  'Inter Miami': 'bg-gold',
 };
 
 function describe(s) {
@@ -81,7 +81,7 @@ export default function CareerTelemetry() {
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">01 // Career telemetry</p>
         <h2 id="career-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          Goals, season <span className="text-sky">by season</span>
+          Goals, season <span className="text-blau-light">by season</span>
         </h2>
         <p className="mt-4 max-w-2xl text-mute">
           League goals per season for Barcelona, Paris Saint-Germain and Inter Miami. Each number is matched in at least
@@ -116,7 +116,7 @@ export default function CareerTelemetry() {
                       className={`bar-fill block w-full origin-bottom ${CLUB_STYLE[x.club]} ${on ? 'opacity-100' : 'opacity-55 group-hover:opacity-85'}`}
                       style={{ height: `${Math.max(2, (x.goals / MAX) * 100)}%` }}
                     />
-                    {on && <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold" aria-hidden="true" />}
+                    {on && <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-chalk" aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -151,7 +151,7 @@ export default function CareerTelemetry() {
 
           <div className="border border-line bg-night-2 p-5" aria-live="polite">
             <p className="label">Readout</p>
-            <p className="display mt-3 text-5xl text-sky">{s.season}</p>
+            <p className="display mt-3 text-5xl text-blau-light">{s.season}</p>
             <p className="mt-1 font-mono text-sm text-chalk">
               {s.club} · {s.league}
             </p>
@@ -194,7 +194,7 @@ export default function CareerTelemetry() {
                     <td className="px-3 py-2">{x.club}</td>
                     <td className="px-3 py-2">{x.league}</td>
                     <td className="px-3 py-2">{x.apps ?? '—'}</td>
-                    <td className="px-3 py-2 text-sky">{x.goals}</td>
+                    <td className="px-3 py-2 text-blau-light">{x.goals}</td>
                   </tr>
                 ))}
               </tbody>
@@ -206,9 +206,9 @@ export default function CareerTelemetry() {
         <h3 className="label mt-16">All competitions</h3>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {clubTotals.map((c) => (
-            <li key={c.label} className="border-t-2 border-sky bg-night-2 p-5">
+            <li key={c.label} className="border-t-2 border-blau-light bg-night-2 p-5">
               <p className="font-mono text-sm text-chalk">{c.label}</p>
-              <p className="display mt-3 text-7xl text-sky">
+              <p className="display mt-3 text-7xl text-blau-light">
                 <Counter value={c.goals} />
               </p>
               <p className="mt-1 font-mono text-xs text-mute">

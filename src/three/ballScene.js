@@ -1,4 +1,4 @@
-// Self-made 3D ball (three.js): a faceted icosphere with panel seams and a sky-blue orbit cage.
+// Self-made 3D ball (three.js): a faceted icosphere with panel seams and a grana orbit cage, lit in blau and grana.
 // Follows the pointer (mouse or touch) and spins with scroll. Loaded lazily by Ball3D.jsx.
 import {
   WebGLRenderer,
@@ -36,7 +36,7 @@ export function mount(el, { colors, reduced }) {
   ball.add(new LineSegments(seams, seamMat));
 
   const cageGeo = new EdgesGeometry(new IcosahedronGeometry(1.95, 0));
-  const cageMat = new LineBasicMaterial({ color: new Color(colors.sky), transparent: true, opacity: 0.45 });
+  const cageMat = new LineBasicMaterial({ color: new Color(colors.grana), transparent: true, opacity: 0.5 });
   const cage = new LineSegments(cageGeo, cageMat);
 
   scene.add(ball, cage);
@@ -44,9 +44,12 @@ export function mount(el, { colors, reduced }) {
   const key = new DirectionalLight(0xffffff, 1.6);
   key.position.set(-3, 4, 5);
   scene.add(key);
-  const rim = new PointLight(new Color(colors.sky), 30, 20);
+  const rim = new PointLight(new Color(colors.blau), 30, 20);
   rim.position.set(3, -2.5, 2);
   scene.add(rim);
+  const rim2 = new PointLight(new Color(colors.grana), 22, 20);
+  rim2.position.set(-3.5, -1.5, 2.5);
+  scene.add(rim2);
 
   const resize = () => {
     const w = el.clientWidth || 1;
