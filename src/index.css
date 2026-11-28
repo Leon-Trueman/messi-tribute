@@ -460,3 +460,12 @@ body::after {
   border-color: var(--color-cta);
   color: var(--color-paper);
 }
+
+/* Sources grid: ~50 cards at the very end of the page. Nothing measures inside them (no
+   ScrollTrigger), so the browser can skip each card's style/layout until it is near the viewport.
+   The size estimate is a little taller than any real card, so a skipped card never overflows
+   into its neighbours or the footer. */
+.sources-grid > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}

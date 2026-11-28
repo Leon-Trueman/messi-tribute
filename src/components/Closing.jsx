@@ -1,7 +1,7 @@
-import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/messi';
 import { photo } from '../data/photos';
 import PitchPattern from './PitchPattern';
 import Signature from './Signature';
+import Sources from './Sources';
 
 export default function Closing() {
   const closingPhoto = photo('closing');
@@ -36,29 +36,7 @@ export default function Closing() {
         </div>
       </section>
 
-      <section id="sources" aria-labelledby="sources-title" className="scroll-mt-16 bg-surface py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8">
-          <p className="label">Data</p>
-          <h2 id="sources-title" className="display mt-3 text-5xl text-fg sm:text-7xl">
-            Sources
-          </h2>
-          <p className="body-text mt-4">
-            Stats as of {STATS_AS_OF} (latest match covered). Sources checked on {CHECKED_ON}. A number is shown only when at
-            least two of these sources agree; the shot map uses illustrative data.
-          </p>
-          <ul className="mt-8 grid gap-3 md:grid-cols-2">
-            {SOURCES.map((s) => (
-              <li key={s.id} className="border border-line bg-card p-4">
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-accent underline-offset-4 hover:underline">
-                  {s.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <p className="mt-1 text-sm text-muted">{s.note}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Sources />
     </>
   );
 }

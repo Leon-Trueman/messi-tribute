@@ -5,7 +5,7 @@ export default function Footer() {
         <p className="font-mono text-xs text-fg">
           Fan tribute. Not affiliated with Lionel Messi, any club, federation, or sponsor.
         </p>
-        <a href="#top" className="font-mono text-xs uppercase tracking-[0.15em] text-muted hover:text-accent">
+        <a href="#top" className="inline-flex min-h-6 items-center py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-muted hover:text-accent">
           Back to top ↑
         </a>
       </div>
