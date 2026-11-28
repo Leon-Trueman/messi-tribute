@@ -13,6 +13,8 @@ const CENTER_M_AVIF = photoAvif('log01Mobile');
 
 // Focal point (kiss + trophy) as fractions of each image: the closed tile is centred on it.
 const FOCUS = { desktop: { x: 0.5, y: 0.3 }, mobile: { x: 0.45, y: 0.28 } };
+// Intrinsic sizes of the two crops (the photo is fitted with object-contain, so it is never cut).
+const SIZE = { desktop: [2400, 1350], mobile: [1176, 1344] };
 const START_SCALE = 1.2;
 
 // Tiles around the centre. Facts only, all from src/data/messi.js (teamTrophies / individualAwards).
@@ -51,8 +53,19 @@ export default function VisualLog() {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       const mobile = () => window.innerWidth < 640;
-      const focus = () => (mobile() ? FOCUS.mobile : FOCUS.desktop);
       const el = stage.current;
+      const img = el.querySelector('.vl-img');
+      // Offset (in % of the img box) that puts the focal point in the centre of the frame. The
+      // photo is contained (letterboxed) inside the box, so map the focus through the fitted rect.
+      const focusShift = (axis) => {
+        const [iw, ih] = mobile() ? SIZE.mobile : SIZE.desktop;
+        const f = mobile() ? FOCUS.mobile : FOCUS.desktop;
+        const W = img.clientWidth || 1;
+        const H = img.clientHeight || 1;
+        const r = Math.min(W / iw, H / ih);
+        const p = axis === 'x' ? ((W - iw * r) / 2 + f.x * iw * r) / W : ((H - ih * r) / 2 + f.y * ih * r) / H;
+        return (0.5 - p) * START_SCALE * 100;
+      };
       const tl = gsap.timeline({ defaults: { ease: 'none' } });
 
       tl.fromTo(el, { '--vl-p': 1 }, { '--vl-p': 0, ease: 'power1.inOut', duration: 1 }, 0);
@@ -61,8 +74,8 @@ export default function VisualLog() {
           '.vl-img',
           {
             scale: START_SCALE,
-            xPercent: () => (0.5 - focus().x) * START_SCALE * 100,
-            yPercent: () => (0.5 - focus().y) * START_SCALE * 100,
+            xPercent: () => focusShift('x'),
+            yPercent: () => focusShift('y'),
           },
           { scale: 1, xPercent: 0, yPercent: 0, ease: 'power1.inOut', duration: 1 },
           0,
@@ -102,8 +115,17 @@ export default function VisualLog() {
 
       <div ref={stage} className="vl-stage relative h-[100svh] overflow-hidden">
         {/* centre frame: World Cup 2022 */}
-        <figure className="vl-frame absolute inset-x-0 top-1/2 m-0 h-[min(114.29vw,100svh)] -translate-y-1/2 overflow-hidden bg-card sm:inset-0 sm:h-auto sm:translate-y-0 motion-reduce:top-0 motion-reduce:translate-y-0">
+        <figure className="vl-frame absolute inset-x-0 top-1/2 m-0 h-[min(114.29vw,100svh)] -translate-y-1/2 overflow-hidden bg-card sm:inset-x-0 sm:bottom-0 sm:top-[3.75rem] sm:h-auto sm:translate-y-0 motion-reduce:top-0 motion-reduce:translate-y-0">
           {CENTER ? (
+            <>
+            {/* blurred copy of the same file fills the sides when the screen is wider than the photo */}
+            <picture aria-hidden="true">
+              {CENTER_M_AVIF && <source media="(max-width: 639px)" type="image/avif" srcSet={CENTER_M_AVIF} />}
+              {CENTER_M && <source media="(max-width: 639px)" srcSet={CENTER_M} />}
+              {CENTER_AVIF && <source type="image/avif" srcSet={CENTER_AVIF} />}
+              <img src={CENTER} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl [will-change:transform]" />
+            </picture>
+            <div className="absolute inset-0 bg-ink/40" aria-hidden="true" />
             <picture>
               {CENTER_M_AVIF && <source media="(max-width: 639px)" type="image/avif" srcSet={CENTER_M_AVIF} />}
               {CENTER_M && <source media="(max-width: 639px)" srcSet={CENTER_M} />}
@@ -115,9 +137,10 @@ export default function VisualLog() {
                 decoding="async"
                 width="2400"
                 height="1350"
-                className="vl-img h-full w-full object-cover object-[45%_28%] sm:object-[50%_30%]"
+                className="vl-img relative h-full w-full object-contain"
               />
             </picture>
+            </>
           ) : (
             <div className="flex h-full items-center justify-center" aria-hidden="true">
               <span className="display outline-white text-[40vw] sm:text-[24vw]">2022</span>

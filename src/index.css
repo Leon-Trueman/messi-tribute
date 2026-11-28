@@ -293,7 +293,7 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 640px) {
   .vl-frame {
-    height: 80svh;
+    height: calc(100svh - 3.75rem);
   }
   .vl-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
