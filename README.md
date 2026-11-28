@@ -13,7 +13,7 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 - **Honours at a glance:** count-up summary cards: total team trophies, total individual awards, Ballon d'Or, European Golden Shoe, The Best FIFA Men's Player, Pichichi (all counted from the verified lists).
 - **02 Honours timeline:** two tabs, "Team trophies" and "Individual awards", each filterable by type, by year.
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
-- **Closing:** "Gracias, 10", the full source list (plus photo credits when photos are present), and the disclaimer in the footer. The base-code credit lives in this README only.
+- **Closing:** "Gracias, 10", the full source list, and the disclaimer in the footer. The base-code credit lives in this README only.
 
 Feel: light FC Barcelona-style theme. White / off-white background with very dark navy text; blau and grana dominate in balance ("LIONEL" blau, "MESSI" grana, a large vertical blaugrana stripe block in the hero, a blau/grana 3D ball, blue chart bars with a grana highlight). Sections alternate with full colour blocks: marquee and career on **blau**, closing on **grana**, footer on blau, everything else on white. A fine film grain (dark inline SVG noise, multiply) and soft blau/grana glows sit on the white. The site itself draws no crest or logo.
 
@@ -174,9 +174,9 @@ Story and closing photos are shown greyscale under a strong blau/grana tint, wit
 
 To measure the page without the optional photos (they stay in place): `MESSI_NO_PHOTOS=1 npm run build`.
 
-**Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); credits of present photos are listed under Sources on the page. Avoid photos dominated by club badges or sponsor logos.
+**Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); the hero credit is shown on the photo itself.
 
-**Credit and note on the page:** the hero shows "Source: [akan saya isi]" (placeholder in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js), to be filled in by the owner), and the Sources section lists the photo credits followed by "Photos belong to their respective owners. Contact for removal." Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
+**Credit on the page:** the hero shows "Source: [akan saya isi]" on the photo (placeholder in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js), to be filled in by the owner). The Sources section lists only the data sources (no photo-credit block, owner's decision). Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
 
 ## Architecture
 
@@ -200,7 +200,7 @@ src/
     HonoursSummary.jsx       count-up summary cards (totals counted from the verified lists)
     TrophyTimeline.jsx       honours timeline: Team trophies / Individual awards tabs + type filters
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
-    Closing.jsx              closing (optional photo), sources, photo credits
+    Closing.jsx              closing (optional photo) and the data sources
     Footer.jsx               disclaimer
   three/ballScene.js         three.js scene: faceted icosphere with white/blau/grana panels, ink seams, white cage, pointer/scroll reactive
 ```

@@ -1,10 +1,9 @@
 import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/messi';
-import { photo, photoCredits, PHOTO_NOTE } from '../data/photos';
+import { photo } from '../data/photos';
 import PitchPattern from './PitchPattern';
 
 export default function Closing() {
   const closingPhoto = photo('closing');
-  const credits = photoCredits();
 
   return (
     <>
@@ -56,17 +55,6 @@ export default function Closing() {
               </li>
             ))}
           </ul>
-          {credits.length > 0 && (
-            <div className="mt-10">
-              <h3 className="label">Photo credits</h3>
-              <ul className="mt-2 space-y-1 text-sm text-muted">
-                {credits.map((c) => (
-                  <li key={c.slot}>{c.credit}</li>
-                ))}
-              </ul>
-              <p className="mt-2 text-sm text-muted">{PHOTO_NOTE}</p>
-            </div>
-          )}
         </div>
       </section>
     </>

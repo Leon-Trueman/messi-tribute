@@ -2,7 +2,7 @@
 // vite.config.js checks which files exist at build time (__PHOTOS__), so a missing photo never
 // triggers a request or a 404: the slot simply keeps the typography/vector design.
 // If a .avif with the same name sits next to a file, it is offered first via <picture>.
-// Only use photos you own or have a license for, and fill in the credit (shown under Sources).
+// Only use photos you own or have a license for, and fill in the credit (the hero credit is shown on the photo).
 
 export const PHOTO_FILES = {
   // Optimised copy made by `npm run photos:hero` from the original messi-hero.png
@@ -32,8 +32,6 @@ export const PHOTO_CREDITS = {
   closing: '',
 };
 
-export const PHOTO_NOTE = 'Photos belong to their respective owners. Contact for removal.';
-
 /* global __PHOTOS__ */
 const AVAILABLE = typeof __PHOTOS__ === 'object' && __PHOTOS__ ? __PHOTOS__ : {};
 
@@ -45,11 +43,4 @@ export function photo(slot) {
 /** URL of the AVIF variant of a slot, or null. */
 export function photoAvif(slot) {
   return AVAILABLE[slot]?.avif || null;
-}
-
-/** Credits for the photos that are actually present and have a credit filled in. */
-export function photoCredits() {
-  return Object.keys(PHOTO_FILES)
-    .filter((k) => AVAILABLE[k] && PHOTO_CREDITS[k])
-    .map((k) => ({ slot: k, file: PHOTO_FILES[k], credit: PHOTO_CREDITS[k] }));
 }
