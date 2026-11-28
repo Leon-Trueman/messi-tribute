@@ -155,7 +155,7 @@ To update: change `src/data/messi.js` (each entry lists its source ids), then `S
 
 ## Optional photo slots
 
-Six slots read from `public/photos/`. When a file is missing, that slot keeps the typography/vector design. `vite.config.js` checks which files exist **at build time**, so a missing photo is never requested (no 404, no console error). Restart `npm run dev` after adding a photo.
+Seven slots read from `public/photos/`. When a file is missing, that slot keeps the typography/vector design. `vite.config.js` checks which files exist **at build time**, so a missing photo is never requested (no 404, no console error). Restart `npm run dev` after adding a photo.
 
 | File | Slot | Recommended |
 | --- | --- | --- |
@@ -165,10 +165,18 @@ Six slots read from `public/photos/`. When a file is missing, that slot keeps th
 | `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
 | `messi-ballondor.jpg` | Scroll story: 8× Ballon d'Or | Landscape 16:9, min 2400×1350 |
 | `messi-closing.jpg` | Closing "Gracias, 10" background | Wide landscape 21:9, min 2400×1030 |
+| `log-01-worldcup-2022.avif` / `.webp` + `-m.avif` / `-m.webp` | Visual Log centre frame (World Cup 2022), zooms to full screen; lazy-loaded | Made by `npm run photos:log` from the original `log-01-worldcup-2022.png` (see below) |
 
 Story and closing photos are shown greyscale under a strong blau/grana tint, with white text on top.
 
 **Hero photo pipeline:** the original cutout `public/photos/messi-hero.png` (6666×3750, 8.2 MB) is **git-ignored and never shipped** (a Vite step removes it from `dist/`). `npm run photos:hero` ([`scripts/optimize-hero.mjs`](scripts/optimize-hero.mjs), uses the `sharp` devDependency) makes the copy the page uses: trim the transparent border → keep the figure from the hair to just below the crossed arms → pad the sides with transparency to 4:5 → 1200×1500 → AVIF (126 KB) and WebP (210 KB), both transparent and under the 400 KB budget. `<picture>` serves AVIF first with WebP as the fallback; only the AVIF is preloaded (with its type), so nothing downloads twice. Re-run the script after replacing the original. Lighthouse desktop with the photo: Performance 99, Accessibility / Best Practices / SEO 100 (LCP 0.6 s). With the raw 8 MB PNG it was 68–75.
+
+**Visual Log photo pipeline:** the original `public/photos/log-01-worldcup-2022.png` (3840×2160, 5.7 MB) is **git-ignored and never shipped**. `npm run photos:log` ([`scripts/optimize-log.mjs`](scripts/optimize-log.mjs)) makes two crops, each under the 350 KB budget:
+
+- desktop, full frame 2400×1350: AVIF 137 KB, WebP 195 KB;
+- mobile (below 640 px), a 7:8 crop from the trophy cup to the back of the head, 1176×1344: AVIF 100 KB, WebP 136 KB. At 390 px the face, the kiss and the trophy stay in the frame.
+
+`<picture>` picks the crop with `media` and AVIF before WebP. The photo is lazy-loaded (it is far below the fold), so it adds nothing to the first load. Alt text: "Lionel Messi kissing the FIFA World Cup trophy, 2022".
 
 **Badges in photos:** the hero photo shows the Argentina (AFA) badge and a FIFA World Cup patch on the shirt. They are part of the photo and kept as is (owner's decision, not blurred or cropped). The site itself draws no crest or logo.
 
@@ -177,6 +185,12 @@ To measure the page without the optional photos (they stay in place): `MESSI_NO_
 **Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution).
 
 **Credit on the page:** none. The photo credit caption and the photo-credits block were removed at the owner's request; the Sources section lists only the data sources. Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
+
+**Photo credits (record, not rendered):** `PHOTO_CREDITS` in `src/data/photos.js`.
+
+| Photo | Source |
+| --- | --- |
+| `log-01-worldcup-2022` | Source: [akan saya isi] |
 
 ## Architecture
 
@@ -200,6 +214,7 @@ src/
     HonoursSummary.jsx       count-up summary cards (totals counted from the verified lists)
     TrophyTimeline.jsx       honours timeline: Team trophies / Individual awards tabs + type filters
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
+    VisualLog.jsx            zoom parallax: pinned stage, centre frame opens to full screen (clip-path), moment tiles drift out
     Closing.jsx              closing (optional photo) and the data sources
     Footer.jsx               disclaimer
   three/ballScene.js         three.js scene: faceted icosphere with white/blau/grana panels, ink seams, white cage, pointer/scroll reactive
@@ -210,6 +225,10 @@ src/
 `three` is loaded with a dynamic `import()` on the visitor's **first interaction** (mouse move, touch, scroll, wheel, key), or after 6 s idle, and only while the hero is near the viewport. It never competes with the first load (separate ~130 KB gzip chunk); the static SVG ball shows until then. The scene pauses when off screen or when the tab is hidden. Without WebGL the static SVG ball stays. The ball is geometry and lighting only, no textures or model files.
 
 Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion, three.js (lazy); sharp (devDependency, photo optimisation script only). A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
+
+### Visual Log
+
+Section 04, between the shot map and the closing. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. Seven moment tiles drift outwards and fade. Every tile is a fact from `src/data/messi.js`: U-20 World Cup 2005, Olympic gold 2008, 4× Champions League, Copa América 2021 and 2024, MLS Cup 2025, Golden Ball 2022. They are typography only, until a photo exists for them. Below 640 px the frame opens to the full width in the 7:8 crop, and the Golden Ball tile is hidden. With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it.
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
