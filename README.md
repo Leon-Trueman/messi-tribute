@@ -15,19 +15,20 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
 - **Closing:** "Gracias, 10", the full source list (plus photo credits when photos are present), and the disclaimer in the footer. The base-code credit lives in this README only.
 
-Feel: dark background with a fine animated film grain (inline SVG noise), blaugrana glows and a faint vertical blaugrana stripe motif (pattern only, no crest).
+Feel: light FC Barcelona-style theme. White / off-white background with very dark navy text; blau and grana dominate in balance ("LIONEL" blau, "MESSI" grana, a large vertical blaugrana stripe block in the hero, a blau/grana 3D ball, blue chart bars with a grana highlight). Sections alternate with full colour blocks: marquee and career on **blau**, closing on **grana**, footer on blau, everything else on white. A fine film grain (dark inline SVG noise, multiply) and soft blau/grana glows sit on the white. No crest or logo anywhere.
 
-Palette (FC Barcelona Pantone conversions, on a dark background):
+Palette (FC Barcelona Pantone conversions):
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `blau` | `#004D98` | fills, stripes, glows, pressed buttons (white text on it ≈ 8.4:1) |
-| `grana` | `#A50044` | fills, stripes, glows, photo tints |
-| `gold` | `#EDBB00` | accent: focus ring, loader, "10", trophy markers (≈ 10:1 on night) |
-| `blau-light` | `#5EA2EA` | text and chart marks on dark (≈ 7:1) |
-| `grana-light` | `#E8508A` | text, outlines and chart marks on dark (≈ 5.3:1) |
+| `blau` | `#004D98` | text and fills on white (≈ 8.4:1), blau blocks, stripes, chart bars |
+| `grana` | `#A50044` | text and fills on white (≈ 7.8:1), grana blocks, stripes, selected chart bar |
+| `gold` | `#EDBB00` | **only on blau or grana**: on blau ≈ 4.65:1 (any size); on grana ≈ 4.4:1, so only large display text |
+| `gold-light` | `#FFD75E` | small accent text on grana (≈ 5.6:1) |
+| `ink` | `#0A1730` | main text on white (≈ 17:1) |
+| `blau-2` / `blau-3` | `#2F6FB5` / `#5E86B8` | chart shades for PSG / Inter Miami (≈ 5.2:1 / 3.8:1 against white, graphics only) |
 
-The Pantone blau and grana reach only ≈ 2.3:1 on the dark background, so they are never used for text; the `-light` variants are the AA-safe versions. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
+Components use **semantic tokens** (`surface`, `card`, `fg`, `muted`, `line`, `accent`, `accent-2`, `focus`, `on-accent`). They default to the light theme and are switched per section by `.surface-blau`, `.surface-grana` and `.surface-light` (a white panel inside a colour block). On blau: white text (≈ 8.4:1), muted white/82 (≈ 5.2:1), gold accents and focus ring. On grana: white text (≈ 7.4:1), muted white/85 (≈ 4.9:1), gold-light accents. Gold is never used on white. Tokens live in [`src/index.css`](src/index.css).
 
 ## Data and sources
 
@@ -158,14 +159,20 @@ Six slots read from `public/photos/`. When a file is missing, that slot keeps th
 
 | File | Slot | Recommended |
 | --- | --- | --- |
-| `messi-hero.png` | Hero cutout (replaces the 3D ball) | Transparent PNG, portrait 4:5, min 1200×1500 |
+| `messi-hero.png` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), light parallax, preloaded, alt text, credit shown on it | Transparent PNG, portrait 4:5, about 1200×1500, **under ~400 KB** |
 | `messi-barcelona.jpg` | Scroll story: Barcelona | Landscape 16:9, min 2400×1350 |
 | `messi-paris.jpg` | Scroll story: Paris | Landscape 16:9, min 2400×1350 |
 | `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
 | `messi-ballondor.jpg` | Scroll story: 8× Ballon d'Or | Landscape 16:9, min 2400×1350 |
 | `messi-closing.jpg` | Closing "Gracias, 10" background | Wide landscape 21:9, min 2400×1030 |
 
-Story and closing photos are shown greyscale with a blaugrana tint and darkened so the text stays readable.
+Story and closing photos are shown greyscale under a strong blau/grana tint, with white text on top.
+
+**Size matters:** the hero photo is the largest element on the first screen (the LCP element). An 8 MB, 6666×3750 PNG pushed LCP to ~6.9 s and Lighthouse Performance to 68–75 in testing; the same page without it scores 100. Export the hero at about 1200×1500 and compress it (or use an optimised PNG/WebP under ~400 KB).
+
+**No crests or logos:** pick photos where club, national-team or sponsor badges are not visible (or crop/blur them), in line with the "no logos" rule.
+
+To measure the page without the optional photos (they stay in place): `MESSI_NO_PHOTOS=1 npm run build`.
 
 **Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); credits of present photos are listed under Sources on the page. Avoid photos dominated by club badges or sponsor logos.
 
@@ -193,7 +200,7 @@ src/
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
     Closing.jsx              closing (optional photo), sources, photo credits
     Footer.jsx               disclaimer
-  three/ballScene.js         three.js scene: faceted icosphere + seams + grana cage, blau/grana lights, pointer/scroll reactive
+  three/ballScene.js         three.js scene: faceted icosphere with white/blau/grana panels, ink seams, white cage, pointer/scroll reactive
 ```
 
 ### 3D ball
@@ -208,7 +215,7 @@ Motion reused from the base: the iris-aperture preloader with a GSAP counter, Le
 
 - Full keyboard use: skip link, section links move focus, chart bars use roving focus (arrow keys, Home/End) with a live readout and a table alternative, filters are `aria-pressed` buttons, and the shot map canvas is focusable (arrows aim, Shift for bigger steps, Enter shoots).
 - `prefers-reduced-motion: reduce`: no preloader, no Lenis smooth scroll, no pinning or scroll/entrance animations, no marquee or grain animation, the 3D ball renders one static frame (no rotation, no cursor follow), instant shot replay.
-- AA contrast for all text (blau-light ≈ 7:1, grana-light ≈ 5.3:1, gold ≈ 10:1, muted text ≈ 8.5:1 on the dark background).
+- AA contrast for all text: ink ≈ 17:1, muted ≈ 7:1, blau ≈ 8.4:1, grana ≈ 7.8:1 on white; white ≈ 8.4:1 on blau and ≈ 7.4:1 on grana; gold only on blau (≈ 4.65:1) or as large text on grana (≈ 4.4:1). Lighthouse colour-contrast audit: 100.
 - Responsive down to 390px with no horizontal scroll.
 
 ## Embedding
