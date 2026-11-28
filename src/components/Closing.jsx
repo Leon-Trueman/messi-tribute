@@ -1,5 +1,5 @@
 import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/messi';
-import { photo, photoCredits } from '../data/photos';
+import { photo, photoCredits, PHOTO_NOTE } from '../data/photos';
 import PitchPattern from './PitchPattern';
 
 export default function Closing() {
@@ -64,6 +64,7 @@ export default function Closing() {
                   <li key={c.slot}>{c.credit}</li>
                 ))}
               </ul>
+              <p className="mt-2 text-sm text-muted">{PHOTO_NOTE}</p>
             </div>
           )}
         </div>

@@ -5,9 +5,10 @@ import PitchPattern from './PitchPattern';
 import Ball3D from './Ball3D';
 import { prefersReducedMotion } from '../lib/motion';
 import { STATS_AS_OF } from '../data/messi';
-import { photo, PHOTO_CREDITS } from '../data/photos';
+import { photo, photoAvif, PHOTO_ALT, PHOTO_CREDITS } from '../data/photos';
 
 const HERO_PHOTO = photo('hero');
+const HERO_AVIF = photoAvif('hero');
 const HERO_CREDIT = PHOTO_CREDITS.hero;
 
 gsap.registerPlugin(ScrollTrigger);
@@ -75,17 +76,19 @@ export default function Hero({ ready }) {
         </div>
         {HERO_PHOTO ? (
           <>
-            {/* Optional cutout (public/photos/messi-hero.png), preloaded in index.html at build time. */}
+            {/* Optimised cutout (npm run photos:hero): AVIF first, WebP fallback; preloaded at build time. */}
             <div className="hero-photo-wrap pointer-events-none absolute inset-0 origin-bottom">
-            <img
-              src={HERO_PHOTO}
-              alt="Lionel Messi"
-              fetchpriority="high"
-              decoding="async"
-              width="1200"
-              height="1500"
-              className="hero-photo hero-ball absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
-            />
+              <picture>
+                {HERO_AVIF && <source type="image/avif" srcSet={HERO_AVIF} />}
+                <img
+                  src={HERO_PHOTO}
+                  alt={PHOTO_ALT.hero}
+                  fetchpriority="high"
+                  width="1200"
+                  height="1500"
+                  className="hero-photo hero-ball absolute bottom-0 left-1/2 h-auto max-h-[96%] w-auto max-w-full -translate-x-1/2 object-contain object-bottom"
+                />
+              </picture>
             </div>
             {HERO_CREDIT && (
               <p className="absolute bottom-2 right-2 max-w-[90%] bg-ink/85 px-2 py-1 font-mono text-[10px] text-paper">
