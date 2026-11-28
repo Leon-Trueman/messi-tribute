@@ -23,14 +23,15 @@ function FallbackBall() {
         <polygon points="100,62 136,88 122,130 78,130 64,88" />
         <path d="M100 62 L100 24 M136 88 L172 76 M122 130 L144 162 M78 130 L56 162 M64 88 L28 76" />
       </g>
-      <circle cx="100" cy="100" r="96" className="fill-none stroke-sky" strokeWidth="1.5" strokeOpacity="0.5" />
+      <circle cx="100" cy="100" r="96" className="fill-none stroke-grana-light" strokeWidth="1.5" strokeOpacity="0.5" />
     </svg>
   );
 }
 
 /**
- * Interactive 3D ball. three.js is imported only when the element is near the viewport and the
- * browser is idle, so it never blocks the first paint. Falls back to a static SVG without WebGL.
+ * Interactive 3D ball. three.js is imported on the visitor's first interaction (or after 6 s), while
+ * the hero is near the viewport, so it never competes with the first load. Static SVG until then,
+ * and as the fallback without WebGL.
  */
 export default function Ball3D({ className = '' }) {
   const host = useRef(null);
@@ -49,7 +50,12 @@ export default function Ball3D({ className = '' }) {
           if (cancelled) return;
           cleanup = mount(el, {
             reduced: prefersReducedMotion(),
-            colors: { chalk: cssVar('--color-chalk'), night: cssVar('--color-night'), sky: cssVar('--color-sky') },
+            colors: {
+              chalk: cssVar('--color-chalk'),
+              night: cssVar('--color-night'),
+              blau: cssVar('--color-blau-light'),
+              grana: cssVar('--color-grana-light'),
+            },
           });
           setReady(true);
         })
@@ -57,18 +63,36 @@ export default function Ball3D({ className = '' }) {
           /* keep the static fallback */
         });
 
+    // Load three.js on the first interaction (or after a few idle seconds), and only while the
+    // hero is near the viewport. Until then the static SVG ball is shown.
+    const EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+    let near = false;
+    let wanted = false;
+    let started = false;
+    const go = () => {
+      if (started || cancelled || !near || !wanted) return;
+      started = true;
+      idle(start, { timeout: 1500 });
+    };
+    const onInteract = () => {
+      wanted = true;
+      EVENTS.forEach((e) => window.removeEventListener(e, onInteract));
+      go();
+    };
+    EVENTS.forEach((e) => window.addEventListener(e, onInteract, { passive: true }));
+    const fallback = window.setTimeout(onInteract, 6000);
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          io.disconnect();
-          idle(start, { timeout: 2000 });
-        }
+        near = entry.isIntersecting;
+        go();
       },
       { rootMargin: '200px' },
     );
     io.observe(el);
     return () => {
       cancelled = true;
+      clearTimeout(fallback);
+      EVENTS.forEach((e) => window.removeEventListener(e, onInteract));
       io.disconnect();
       cleanup?.();
     };
