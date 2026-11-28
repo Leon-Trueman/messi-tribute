@@ -63,7 +63,7 @@ export default function Loader({ onDone }) {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-night"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-surface"
       role="status"
       aria-label="Loading tribute"
     >
@@ -76,17 +76,17 @@ export default function Loader({ onDone }) {
               cx="50%"
               cy="50%"
               r="38"
-              className="fill-none stroke-gold"
+              className="fill-none stroke-accent"
               strokeWidth="2.5"
               strokeDasharray={CIRC}
               strokeDashoffset={CIRC}
               strokeLinecap="round"
             />
           </svg>
-          <span className="display absolute text-4xl text-chalk">10</span>
+          <span className="display absolute text-4xl text-accent-2">10</span>
         </div>
-        <p className="mt-4 font-mono text-xs uppercase tracking-[0.25em] text-mute">
-          Kick-off <span className="text-blau-light">{value}%</span>
+        <p className="mt-4 font-mono text-xs uppercase tracking-[0.25em] text-muted">
+          Kick-off <span className="text-accent">{value}%</span>
         </p>
         <p className="label mt-2">Press any key to skip</p>
       </div>

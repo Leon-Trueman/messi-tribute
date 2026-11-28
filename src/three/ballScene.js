@@ -1,4 +1,4 @@
-// Self-made 3D ball (three.js): a faceted icosphere with panel seams and a grana orbit cage, lit in blau and grana.
+// Self-made 3D ball (three.js): a faceted icosphere with panel seams and blau/grana panels, ink seams and a white orbit cage.
 // Follows the pointer (mouse or touch) and spins with scroll. Loaded lazily by Ball3D.jsx.
 import {
   WebGLRenderer,
@@ -15,6 +15,7 @@ import {
   DirectionalLight,
   PointLight,
   Color,
+  Float32BufferAttribute,
 } from 'three';
 
 export function mount(el, { colors, reduced }) {
@@ -29,14 +30,24 @@ export function mount(el, { colors, reduced }) {
 
   const ball = new Group();
   const core = new IcosahedronGeometry(1.45, 1);
-  const coreMat = new MeshStandardMaterial({ color: new Color(colors.chalk), flatShading: true, roughness: 0.5, metalness: 0.05 });
+  // Panels: mostly white, with blau and grana faces (per-triangle vertex colours).
+  const white = new Color(colors.white);
+  const blau = new Color(colors.blau);
+  const grana = new Color(colors.grana);
+  const faceColors = [];
+  for (let f = 0; f < core.attributes.position.count / 3; f++) {
+    const c = f % 5 === 0 ? blau : f % 5 === 3 ? grana : white;
+    for (let v = 0; v < 3; v++) faceColors.push(c.r, c.g, c.b);
+  }
+  core.setAttribute('color', new Float32BufferAttribute(faceColors, 3));
+  const coreMat = new MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.5, metalness: 0.05 });
   ball.add(new Mesh(core, coreMat));
   const seams = new EdgesGeometry(core);
-  const seamMat = new LineBasicMaterial({ color: new Color(colors.night), transparent: true, opacity: 0.55 });
+  const seamMat = new LineBasicMaterial({ color: new Color(colors.ink), transparent: true, opacity: 0.6 });
   ball.add(new LineSegments(seams, seamMat));
 
   const cageGeo = new EdgesGeometry(new IcosahedronGeometry(1.95, 0));
-  const cageMat = new LineBasicMaterial({ color: new Color(colors.grana), transparent: true, opacity: 0.5 });
+  const cageMat = new LineBasicMaterial({ color: new Color(colors.white), transparent: true, opacity: 0.75 });
   const cage = new LineSegments(cageGeo, cageMat);
 
   scene.add(ball, cage);

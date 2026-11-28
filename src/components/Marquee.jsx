@@ -27,15 +27,15 @@ export default function Marquee({ reverse = false, outline = false }) {
     <span className="flex shrink-0 items-center">
       {WORDS.map((w) => (
         <span key={w} className="flex items-center">
-          <span className={`display px-4 text-6xl sm:px-6 sm:text-8xl ${outline ? 'outline-blau' : 'text-chalk'}`}>{w}</span>
-          <span className={`display text-4xl sm:text-6xl ${outline ? 'text-gold' : 'text-grana-light'}`}>·</span>
+          <span className={`display px-4 text-6xl sm:px-6 sm:text-8xl ${outline ? 'outline-accent-2' : 'text-fg'}`}>{w}</span>
+          <span className={`display text-4xl sm:text-6xl text-accent`}>·</span>
         </span>
       ))}
     </span>
   );
 
   return (
-    <div className="marquee relative overflow-hidden border-y border-line py-5" aria-hidden="true">
+    <div className={`marquee relative overflow-hidden border-y border-line py-5 ${outline ? 'bg-surface' : 'surface-blau'}`} aria-hidden="true">
       <div ref={track} className={`marquee-track flex w-max ${reverse ? 'marquee-reverse' : ''}`}>
         {text}
         {text}

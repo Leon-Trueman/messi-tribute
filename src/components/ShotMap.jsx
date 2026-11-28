@@ -87,12 +87,12 @@ export default function ShotMap() {
     const oy = pad;
     const P = (x, y) => [ox + x * s, oy + y * s];
 
-    const blau = cssVar('--color-blau-light');
-    const pale = cssVar('--color-chalk');
-    const chalk = cssVar('--color-chalk');
-    const line = cssVar('--color-line');
-    const gold = cssVar('--color-gold');
-    const night2 = cssVar('--color-night-2');
+    const blau = cssVar('--color-accent'); // goals
+    const pale = cssVar('--color-muted'); // saved / off target
+    const chalk = cssVar('--color-fg'); // goal mouth
+    const line = `${cssVar('--color-muted')}66`; // pitch lines
+    const gold = cssVar('--color-accent-2'); // aim + your shot (grana)
+    const night2 = cssVar('--color-card'); // pitch
 
     ctx.clearRect(0, 0, cw, ch);
     ctx.fillStyle = night2;
@@ -226,13 +226,13 @@ export default function ShotMap() {
     <section id="shotmap" aria-labelledby="shotmap-title" className="scroll-mt-16 border-t border-line py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">03 // Interactive</p>
-        <h2 id="shotmap-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          Abstract <span className="text-blau-light">shot map</span>
+        <h2 id="shotmap-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
+          Abstract <span className="text-accent">shot map</span>
         </h2>
-        <p className="mt-4 inline-flex items-center gap-2 border border-gold px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-gold">
+        <p className="mt-4 inline-flex items-center gap-2 border border-accent-2 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent-2">
           Illustrative data · not real match data
         </p>
-        <p className="mt-4 max-w-2xl text-mute">
+        <p className="mt-4 max-w-2xl text-muted">
           A generated set of 60 shots, drawn on a real-size half pitch, to play with the idea of a shot map. Then take your
           own: click the pitch, or focus it and aim with the arrow keys (Shift for bigger steps), Enter to shoot.
         </p>
@@ -261,31 +261,31 @@ export default function ShotMap() {
             <button type="button" className="chip-btn" onClick={replay}>
               Replay shots
             </button>
-            <dl className="border border-line bg-night-2 p-4 font-mono text-sm" aria-live="polite">
+            <dl className="border border-line bg-card p-4 font-mono text-sm" aria-live="polite">
               <div className="flex justify-between">
-                <dt className="text-mute">Shots shown</dt>
+                <dt className="text-muted">Shots shown</dt>
                 <dd>{visible.length}</dd>
               </div>
               <div className="mt-1 flex justify-between">
-                <dt className="text-mute">Goals (illustrative)</dt>
-                <dd className="text-blau-light">{goals}</dd>
+                <dt className="text-muted">Goals (illustrative)</dt>
+                <dd className="text-accent">{goals}</dd>
               </div>
               <div className="mt-4 border-t border-line pt-3">
                 <dt className="label">Your shot</dt>
-                <dd className="mt-2 text-chalk">
+                <dd className="mt-2 text-fg">
                   {taken ? `${dist.toFixed(1)} m from goal centre · ${angle.toFixed(0)}° goal angle` : 'Click the pitch or press Enter'}
                 </dd>
               </div>
             </dl>
-            <ul className="space-y-1 font-mono text-xs text-mute">
+            <ul className="space-y-1 font-mono text-xs text-muted">
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-blau-light" aria-hidden="true" /> Goal
+                <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" /> Goal
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full border border-chalk" aria-hidden="true" /> Saved / off target
+                <span className="h-2.5 w-2.5 rounded-full border border-muted" aria-hidden="true" /> Saved / off target
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" /> Your shot
+                <span className="h-2.5 w-2.5 rounded-full bg-accent-2" aria-hidden="true" /> Your shot
               </li>
             </ul>
           </div>

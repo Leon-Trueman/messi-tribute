@@ -9,21 +9,21 @@ const TABS = [
 
 const DOT = {
   // team
-  league: 'bg-grana-light',
-  cup: 'bg-chalk',
-  ucl: 'bg-blau-light',
-  intlclub: 'bg-mute',
-  mls: 'bg-chalk',
-  argentina: 'bg-gold',
+  league: 'bg-accent-2',
+  cup: 'bg-fg',
+  ucl: 'bg-accent',
+  intlclub: 'bg-muted',
+  mls: 'bg-fg',
+  argentina: 'bg-blau-3',
   // awards
-  ballon: 'bg-gold',
-  fifa: 'bg-gold',
-  goldenshoe: 'bg-blau-light',
-  pichichi: 'bg-grana-light',
-  laureus: 'bg-chalk',
-  uefa: 'bg-blau-light',
-  tournament: 'bg-gold',
-  iffhs: 'bg-mute',
+  ballon: 'bg-grana',
+  fifa: 'bg-blau',
+  goldenshoe: 'bg-accent',
+  pichichi: 'bg-accent-2',
+  laureus: 'bg-fg',
+  uefa: 'bg-accent',
+  tournament: 'bg-blau-2',
+  iffhs: 'bg-muted',
 };
 
 export default function TrophyTimeline() {
@@ -63,13 +63,13 @@ export default function TrophyTimeline() {
   };
 
   return (
-    <section id="trophies" aria-labelledby="trophies-title" className="scroll-mt-16 border-t border-line py-24">
+    <section id="trophies" aria-labelledby="trophies-title" className="scroll-mt-16 bg-surface py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">02 // Honours timeline</p>
-        <h2 id="trophies-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          The <span className="text-blau-light">silverware</span>
+        <h2 id="trophies-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
+          The <span className="text-accent">silverware</span>
         </h2>
-        <p className="mt-4 max-w-2xl text-mute">
+        <p className="mt-4 max-w-2xl text-muted">
           Team trophies (club and national team) and individual awards, by the year they were won (season end year for
           leagues). Every item is confirmed by at least two sources.
         </p>
@@ -89,10 +89,10 @@ export default function TrophyTimeline() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => selectTab(i)}
                 className={`display px-5 py-3 text-2xl transition-colors duration-150 sm:text-3xl ${
-                  on ? 'bg-blau text-chalk' : 'border border-line text-mute hover:text-chalk'
+                  on ? 'bg-blau text-paper' : 'border border-line bg-surface text-muted hover:border-blau hover:text-blau'
                 }`}
               >
-                {t.label} <span className={on ? 'text-gold' : 'text-mute'}>{t.items.length}</span>
+                {t.label} <span className={on ? 'text-gold' : 'text-muted'}>{t.items.length}</span>
               </button>
             );
           })}
@@ -121,16 +121,16 @@ export default function TrophyTimeline() {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span
-                  className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-night bg-blau-light sm:-left-[2.85rem]"
+                  className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-surface bg-accent sm:-left-[2.85rem]"
                   aria-hidden="true"
                 />
-                <p className="display text-4xl text-chalk sm:text-5xl">{year}</p>
+                <p className="display text-4xl text-fg sm:text-5xl">{year}</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {items.map((x) => (
-                    <li key={`${x.type}-${x.label}-${x.when}`} className="flex items-center gap-2 border border-line bg-night-2 px-3 py-1.5 text-sm">
+                    <li key={`${x.type}-${x.label}-${x.when}`} className="flex items-center gap-2 border border-line bg-card px-3 py-1.5 text-sm">
                       <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${DOT[x.type]}`} aria-hidden="true" />
-                      <span className="text-chalk">{x.label}</span>
-                      {x.when !== String(x.year) && <span className="font-mono text-xs text-mute">{x.when}</span>}
+                      <span className="text-fg">{x.label}</span>
+                      {x.when !== String(x.year) && <span className="font-mono text-xs text-muted">{x.when}</span>}
                     </li>
                   ))}
                 </ul>
@@ -141,7 +141,7 @@ export default function TrophyTimeline() {
 
         <div className="mt-10 border border-dashed border-line p-4">
           <p className="label">Honours not shown, on purpose</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
             {honoursNotShown.map((n) => (
               <li key={n}>{n}</li>
             ))}

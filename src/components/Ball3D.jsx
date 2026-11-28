@@ -18,12 +18,15 @@ function cssVar(name) {
 function FallbackBall() {
   return (
     <svg viewBox="0 0 200 200" className="absolute inset-0 m-auto h-[70%] w-[70%]" aria-hidden="true" focusable="false">
-      <circle cx="100" cy="100" r="78" className="fill-chalk" />
-      <g className="fill-none stroke-night" strokeWidth="2" strokeOpacity="0.55">
+      <circle cx="100" cy="100" r="78" className="fill-paper" />
+      <polygon points="100,62 136,88 122,130 78,130 64,88" className="fill-blau" />
+      <polygon points="40,112 58,100 66,122 52,140 36,132" className="fill-grana" />
+      <polygon points="160,112 142,100 134,122 148,140 164,132" className="fill-grana" />
+      <g className="fill-none stroke-ink" strokeWidth="2" strokeOpacity="0.6">
         <polygon points="100,62 136,88 122,130 78,130 64,88" />
         <path d="M100 62 L100 24 M136 88 L172 76 M122 130 L144 162 M78 130 L56 162 M64 88 L28 76" />
       </g>
-      <circle cx="100" cy="100" r="96" className="fill-none stroke-grana-light" strokeWidth="1.5" strokeOpacity="0.5" />
+      <circle cx="100" cy="100" r="96" className="fill-none stroke-paper" strokeWidth="1.5" strokeOpacity="0.8" />
     </svg>
   );
 }
@@ -51,10 +54,10 @@ export default function Ball3D({ className = '' }) {
           cleanup = mount(el, {
             reduced: prefersReducedMotion(),
             colors: {
-              chalk: cssVar('--color-chalk'),
-              night: cssVar('--color-night'),
-              blau: cssVar('--color-blau-light'),
-              grana: cssVar('--color-grana-light'),
+              white: cssVar('--color-paper'),
+              ink: cssVar('--color-ink'),
+              blau: cssVar('--color-blau'),
+              grana: cssVar('--color-grana'),
             },
           });
           setReady(true);

@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MAX = Math.max(...leagueSeasons.map((s) => s.goals));
 const CLUB_STYLE = {
-  Barcelona: 'bg-blau-light',
-  'Paris Saint-Germain': 'bg-grana-light',
-  'Inter Miami': 'bg-gold',
+  Barcelona: 'bg-blau',
+  'Paris Saint-Germain': 'bg-blau-2',
+  'Inter Miami': 'bg-blau-3',
 };
 
 function describe(s) {
@@ -77,20 +77,20 @@ export default function CareerTelemetry() {
   };
 
   return (
-    <section id="career" ref={root} aria-labelledby="career-title" className="scroll-mt-16 border-t border-line py-24">
+    <section id="career" ref={root} aria-labelledby="career-title" className="surface-blau scroll-mt-16 py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <p className="label">01 // Career telemetry</p>
-        <h2 id="career-title" className="display mt-3 text-6xl text-chalk sm:text-8xl">
-          Goals, season <span className="text-blau-light">by season</span>
+        <h2 id="career-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
+          Goals, season <span className="text-accent">by season</span>
         </h2>
-        <p className="mt-4 max-w-2xl text-mute">
+        <p className="mt-4 max-w-2xl text-muted">
           League goals per season for Barcelona, Paris Saint-Germain and Inter Miami. Each number is matched in at least
           two sources. Stats as of {STATS_AS_OF}.
         </p>
 
         {/* readout */}
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_18rem]">
-          <div className="min-w-0 border border-line bg-night-2 p-4 sm:p-6">
+          <div className="surface-light min-w-0 p-4 sm:p-6">
             <div
               className="bar-chart flex h-64 items-end gap-[3px] sm:h-80 sm:gap-1.5"
               role="group"
@@ -113,16 +113,16 @@ export default function CareerTelemetry() {
                     className="group relative flex h-full min-w-0 flex-1 items-end"
                   >
                     <span
-                      className={`bar-fill block w-full origin-bottom ${CLUB_STYLE[x.club]} ${on ? 'opacity-100' : 'opacity-55 group-hover:opacity-85'}`}
+                      className={`bar-fill block w-full origin-bottom ${on ? 'bg-grana' : `${CLUB_STYLE[x.club]} group-hover:opacity-80`}`}
                       style={{ height: `${Math.max(2, (x.goals / MAX) * 100)}%` }}
                     />
-                    {on && <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-chalk" aria-hidden="true" />}
+                    {on && <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-fg" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
             {/* axis labels sit under their exact bar (same flex layout as the bars) */}
-            <div className="mt-3 flex gap-[3px] font-mono text-[10px] text-mute sm:gap-1.5" aria-hidden="true">
+            <div className="mt-3 flex gap-[3px] font-mono text-[10px] text-muted sm:gap-1.5" aria-hidden="true">
               {leagueSeasons.map((x, i) => {
                 const first = i === 0;
                 const last = i === leagueSeasons.length - 1;
@@ -140,32 +140,35 @@ export default function CareerTelemetry() {
                 );
               })}
             </div>
-            <ul className="mt-4 flex flex-wrap gap-4 font-mono text-xs text-mute">
+            <ul className="mt-4 flex flex-wrap gap-4 font-mono text-xs text-muted">
               {Object.entries(CLUB_STYLE).map(([club, cls]) => (
                 <li key={club} className="flex items-center gap-2">
                   <span className={`h-3 w-3 ${cls}`} aria-hidden="true" /> {club}
                 </li>
               ))}
+              <li className="flex items-center gap-2">
+                <span className="h-3 w-3 bg-grana" aria-hidden="true" /> Selected season
+              </li>
             </ul>
           </div>
 
-          <div className="border border-line bg-night-2 p-5" aria-live="polite">
+          <div className="surface-light p-5" aria-live="polite">
             <p className="label">Readout</p>
-            <p className="display mt-3 text-5xl text-blau-light">{s.season}</p>
-            <p className="mt-1 font-mono text-sm text-chalk">
+            <p className="display mt-3 text-5xl text-accent-2">{s.season}</p>
+            <p className="mt-1 font-mono text-sm text-fg">
               {s.club} · {s.league}
             </p>
             <dl className="mt-5 grid grid-cols-2 gap-4">
               <div>
                 <dt className="label">League goals</dt>
-                <dd className="display mt-1 text-6xl text-chalk">{s.goals}</dd>
+                <dd className="display mt-1 text-6xl text-fg">{s.goals}</dd>
               </div>
               <div>
                 <dt className="label">Apps</dt>
-                <dd className="display mt-1 text-6xl text-chalk">{s.apps ?? '—'}</dd>
+                <dd className="display mt-1 text-6xl text-fg">{s.apps ?? '—'}</dd>
               </div>
             </dl>
-            {s.apps == null && <p className="mt-2 font-mono text-[11px] text-mute">Appearances not verified in two sources.</p>}
+            {s.apps == null && <p className="mt-2 font-mono text-[11px] text-muted">Appearances not verified in two sources.</p>}
           </div>
         </div>
 
@@ -173,10 +176,10 @@ export default function CareerTelemetry() {
           {showTable ? 'Hide table' : 'Show as table'}
         </button>
         {showTable && (
-          <div className="mt-4 overflow-x-auto border border-line">
+          <div className="surface-light mt-4 overflow-x-auto">
             <table className="w-full min-w-[30rem] text-left font-mono text-sm">
               <caption className="sr-only">League appearances and goals per season</caption>
-              <thead className="bg-night-3 text-mute">
+              <thead className="bg-card-2 text-muted">
                 <tr>
                   {['Season', 'Club', 'League', 'Apps', 'Goals'].map((h) => (
                     <th key={h} scope="col" className="px-3 py-2 font-normal">
@@ -188,13 +191,13 @@ export default function CareerTelemetry() {
               <tbody>
                 {leagueSeasons.map((x) => (
                   <tr key={x.season} className="border-t border-line">
-                    <th scope="row" className="px-3 py-2 font-normal text-chalk">
+                    <th scope="row" className="px-3 py-2 font-normal text-fg">
                       {x.season}
                     </th>
                     <td className="px-3 py-2">{x.club}</td>
                     <td className="px-3 py-2">{x.league}</td>
                     <td className="px-3 py-2">{x.apps ?? '—'}</td>
-                    <td className="px-3 py-2 text-blau-light">{x.goals}</td>
+                    <td className="px-3 py-2 text-accent">{x.goals}</td>
                   </tr>
                 ))}
               </tbody>
@@ -206,12 +209,12 @@ export default function CareerTelemetry() {
         <h3 className="label mt-16">All competitions</h3>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {clubTotals.map((c) => (
-            <li key={c.label} className="border-t-2 border-blau-light bg-night-2 p-5">
-              <p className="font-mono text-sm text-chalk">{c.label}</p>
-              <p className="display mt-3 text-7xl text-blau-light">
+            <li key={c.label} className="border-t-2 border-accent bg-card p-5">
+              <p className="font-mono text-sm text-fg">{c.label}</p>
+              <p className="display mt-3 text-7xl text-accent">
                 <Counter value={c.goals} />
               </p>
-              <p className="mt-1 font-mono text-xs text-mute">
+              <p className="mt-1 font-mono text-xs text-muted">
                 goals in {c.apps} games · {c.detail}
               </p>
             </li>
@@ -220,7 +223,7 @@ export default function CareerTelemetry() {
 
         <div className="mt-8 border border-dashed border-line p-4">
           <p className="label">Not shown, on purpose</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
             {notShown.map((n) => (
               <li key={n}>{n}</li>
             ))}
