@@ -81,9 +81,19 @@ export default function App() {
       ),
     );
 
-    const refresh = () => ScrollTrigger.refresh();
+    // Recalculate pinned sections once fonts and images (e.g. optional photos) have loaded,
+    // so pin spacing matches the final layout (no stray empty space at the end of the page).
+    // Debounced: fonts.ready and load usually fire close together, so this is one refresh.
+    let refreshTimer;
+    const refresh = () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+    };
     document.fonts?.ready.then(refresh);
+    window.addEventListener('load', refresh);
     return () => {
+      clearTimeout(refreshTimer);
+      window.removeEventListener('load', refresh);
       reveals.forEach((t) => t.kill());
       document.removeEventListener('click', onClick);
       lenis.off('scroll', ScrollTrigger.update);
@@ -93,12 +103,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-night text-chalk">
+    <div className="relative min-h-screen bg-surface text-fg">
       <Nav />
       <main>
         <Hero ready={!loading} />
         {/* slides over the pinned hero */}
-        <div className="slide-panel relative z-10 rounded-t-[2rem] bg-night sm:rounded-t-[3rem]">
+        <div className="slide-panel relative z-10 rounded-t-[2rem] bg-surface sm:rounded-t-[3rem]">
           <Marquee />
           <HonoursSummary />
           <ScrollStory />
