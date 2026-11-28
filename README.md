@@ -1,6 +1,6 @@
 # MESSI 10 · A fan tribute
 
-A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vectors and verified numbers. **No photos, no logos, no crests**, and no affiliation:
+A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vectors and verified numbers. **No logos or crests**, photos only through optional, licensed slots (see below), and no affiliation:
 
 > Fan tribute. Not affiliated with Lionel Messi, any club, federation, or sponsor.
 
@@ -12,9 +12,21 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 - **01 Career telemetry:** league goals per season (Barcelona → Paris Saint-Germain → Inter Miami) as an animated bar chart with a live readout, a table view and all-competition totals with count-up numbers.
 - **02 Trophy timeline:** Ballon d'Or, World Cup, Copa América, league titles, Champions League and Inter Miami honours, by year, with filters.
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
-- **Closing:** "Gracias, 10", the full source list, credits and the disclaimer.
+- **Closing:** "Gracias, 10", the full source list (plus photo credits when photos are present), and the disclaimer in the footer. The base-code credit lives in this README only.
 
-Feel: dark background with a fine animated film grain (inline SVG noise) and one sky-blue accent glow. Identity: albiceleste. Sky blue `#75AADB` and white on a deep night blue, gold only for trophy markers. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
+Feel: dark background with a fine animated film grain (inline SVG noise), blaugrana glows and a faint vertical blaugrana stripe motif (pattern only, no crest).
+
+Palette (FC Barcelona Pantone conversions, on a dark background):
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `blau` | `#004D98` | fills, stripes, glows, pressed buttons (white text on it ≈ 8.4:1) |
+| `grana` | `#A50044` | fills, stripes, glows, photo tints |
+| `gold` | `#EDBB00` | accent: focus ring, loader, "10", trophy markers (≈ 10:1 on night) |
+| `blau-light` | `#5EA2EA` | text and chart marks on dark (≈ 7:1) |
+| `grana-light` | `#E8508A` | text, outlines and chart marks on dark (≈ 5.3:1) |
+
+The Pantone blau and grana reach only ≈ 2.3:1 on the dark background, so they are never used for text; the `-light` variants are the AA-safe versions. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
 
 ## Data and sources
 
@@ -56,6 +68,23 @@ Source URLs:
 
 To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
 
+## Optional photo slots
+
+Six slots read from `public/photos/`. When a file is missing, that slot keeps the typography/vector design. `vite.config.js` checks which files exist **at build time**, so a missing photo is never requested (no 404, no console error). Restart `npm run dev` after adding a photo.
+
+| File | Slot | Recommended |
+| --- | --- | --- |
+| `messi-hero.png` | Hero cutout (replaces the 3D ball) | Transparent PNG, portrait 4:5, min 1200×1500 |
+| `messi-barcelona.jpg` | Scroll story: Barcelona | Landscape 16:9, min 2400×1350 |
+| `messi-paris.jpg` | Scroll story: Paris | Landscape 16:9, min 2400×1350 |
+| `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
+| `messi-ballondor.jpg` | Scroll story: 8× Ballon d'Or | Landscape 16:9, min 2400×1350 |
+| `messi-closing.jpg` | Closing "Gracias, 10" background | Wide landscape 21:9, min 2400×1030 |
+
+Story and closing photos are shown greyscale with a blaugrana tint and darkened so the text stays readable.
+
+**Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); credits of present photos are listed under Sources on the page. Avoid photos dominated by club badges or sponsor logos.
+
 ## Architecture
 
 ```
@@ -64,6 +93,7 @@ src/
   App.jsx                    sections, Lenis smooth scroll on the GSAP ticker, anchor links with focus
   index.css                  Tailwind v4 @theme tokens, base styles, reduced-motion overrides
   data/messi.js              all numbers, with source ids per entry; SOURCES list; STATS_AS_OF
+  data/photos.js             optional photo slot names + credits; photo(slot) returns a URL or null
   lib/motion.js              prefers-reduced-motion helpers
   components/
     Loader.jsx               iris preloader (GSAP counter ring, mask opens onto the page)
@@ -76,14 +106,14 @@ src/
     CareerTelemetry.jsx      bar chart (keyboard roving focus), readout, table view, count-ups
     TrophyTimeline.jsx       filterable timeline (framer-motion whileInView)
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
-    Closing.jsx              closing, sources, credits
+    Closing.jsx              closing (optional photo), sources, photo credits
     Footer.jsx               disclaimer
-  three/ballScene.js         three.js scene: faceted icosphere + seams + sky-blue cage, pointer/scroll reactive
+  three/ballScene.js         three.js scene: faceted icosphere + seams + grana cage, blau/grana lights, pointer/scroll reactive
 ```
 
 ### 3D ball
 
-`three` is loaded with a dynamic `import()` only when the hero is near the viewport **and** the browser is idle, so it never blocks the first paint (separate ~130 KB gzip chunk). The scene pauses when off screen or when the tab is hidden. Without WebGL the static SVG ball stays. The ball is geometry and lighting only, no textures or model files.
+`three` is loaded with a dynamic `import()` on the visitor's **first interaction** (mouse move, touch, scroll, wheel, key), or after 6 s idle, and only while the hero is near the viewport. It never competes with the first load (separate ~130 KB gzip chunk); the static SVG ball shows until then. The scene pauses when off screen or when the tab is hidden. Without WebGL the static SVG ball stays. The ball is geometry and lighting only, no textures or model files.
 
 Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion, three.js (lazy). A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
 
@@ -93,7 +123,7 @@ Motion reused from the base: the iris-aperture preloader with a GSAP counter, Le
 
 - Full keyboard use: skip link, section links move focus, chart bars use roving focus (arrow keys, Home/End) with a live readout and a table alternative, filters are `aria-pressed` buttons, and the shot map canvas is focusable (arrows aim, Shift for bigger steps, Enter shoots).
 - `prefers-reduced-motion: reduce`: no preloader, no Lenis smooth scroll, no pinning or scroll/entrance animations, no marquee or grain animation, the 3D ball renders one static frame (no rotation, no cursor follow), instant shot replay.
-- AA contrast for all text (sky blue on night ≈ 7.6:1, muted text ≈ 8:1).
+- AA contrast for all text (blau-light ≈ 7:1, grana-light ≈ 5.3:1, gold ≈ 10:1, muted text ≈ 8.5:1 on the dark background).
 - Responsive down to 390px with no horizontal scroll.
 
 ## Embedding
@@ -113,7 +143,7 @@ npm run preview
 
 - Based on [FerrelHD/leclerc-redline](https://github.com/FerrelHD/leclerc-redline), used with permission. Only source code was imported; no images, video, audio or fonts from the base are in this repository or its history. All F1, driver and team content was removed.
 - Fonts: Big Shoulders Display, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1) via Fontsource.
-- All graphics are hand-made SVG/Canvas and type. No photos, logos or crests.
+- All graphics are hand-made SVG/Canvas and type. No logos or crests. Photos only via the optional slots, each with its own credit.
 
 ## License
 
