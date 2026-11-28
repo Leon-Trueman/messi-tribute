@@ -177,7 +177,7 @@ Slots read from `public/photos/`. When a file is missing, that slot keeps the ty
 | `messi-hero.avif` + `messi-hero.webp` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), always below the fixed header so face and hair stay fully visible, light parallax, AVIF preloaded, alt text | Made by `npm run photos:hero` from the original `messi-hero.png` (see below) |
 | `messi-barcelona` · `messi-paris` · `messi-miami` · `messi-ballondor` (.avif + .webp) | Scroll story chapters, behind the giant words | Made by `npm run photos` from the `.jpg` originals |
 | `split-barca` · `split-argentina` (.avif + .webp) | Club / Country split, 4:5 frames | Made by `npm run photos` |
-| `log-02-debut-2004` … `log-07-bebas` (.avif + .webp) | Visual Log tiles | Made by `npm run photos` from the `.png` originals |
+| `log-02-debut-2004` … `log-11-goldenball` (.avif + .webp) | Visual Log tiles (10) | Made by `npm run photos` from the `.png` / `.jpg` originals |
 | `messi-closing` (.avif + .webp) | Closing "Gracias, 10" background: **no photo yet**, the closing keeps its typography | Made by `npm run photos` once `messi-closing.jpg` exists (wide landscape 21:9, min 2400×1030) |
 | `log-01-worldcup-2022.avif` / `.webp` + `-m.avif` / `-m.webp` | Visual Log centre frame (World Cup 2022), zooms to full screen; lazy-loaded | Made by `npm run photos:log` from the original `log-01-worldcup-2022.png` (see below) |
 
@@ -202,6 +202,10 @@ Story and closing photos are shown greyscale under a strong blau/grana tint, wit
 | log-05-ballondor-2023 (600×900) | 26 KB | 33 KB |
 | log-06-msn (600×749) | 43 KB | 56 KB |
 | log-07-bebas (600×801) | 55 KB | 67 KB |
+| log-08-laureus (600×600) | 21 KB | 24 KB |
+| log-09-goldenshoe (600×709) | 25 KB | 28 KB |
+| log-10-iffhs (517×600) | 35 KB | 48 KB |
+| log-11-goldenball (600×586) | 30 KB | 40 KB |
 | split-barca (736×1308) | 125 KB | 162 KB |
 | split-argentina (736×1103) | 149 KB | 199 KB |
 | messi-barcelona (736×440) | 24 KB | 27 KB |
@@ -226,7 +230,7 @@ To measure the page without the optional photos (they stay in place): `MESSI_NO_
 | Photo | Source |
 | --- | --- |
 | `log-01-worldcup-2022` | Source: [akan saya isi] |
-| `log-02-debut-2004` … `log-07-bebas` | Source: [akan saya isi] (each) |
+| `log-02-debut-2004` … `log-11-goldenball` | Source: [akan saya isi] (each) |
 | `split-barca`, `split-argentina` | Source: [akan saya isi] (each) |
 | `messi-barcelona`, `messi-paris`, `messi-miami` | Source: [akan saya isi] (each) |
 | `messi-ballondor` | Source: [akan saya isi] (watermark on the original: © AFP/Getty Images) |
@@ -251,7 +255,7 @@ Design: a giant grana quote mark, the Drury call in large blau display type with
 
 ## Sources section
 
-Big "SOURCES" title, a "Verified status · Stats as of … · Checked …" badge with a status square, and the rule sentence with a grana bar on the left. Then numbered cards (01–49) in the shot map's style (square corners, blau top rule, no soft shadow): domain in small mono, the source title, one specific sentence about what was taken from it, a topic tag (Stats, Honours, Awards, MLS, Internationals, Quotes, Captions) and ↗. Everything comes from `SOURCES` in `src/data/messi.js` (48 unique URLs: data, quotes and the Visual Log caption facts: Guinness + ESPN for 91 goals in 2012, Planet Football + 90min for MSN). Card 49 is "Photos and signature": "Signature reproduced for tribute purposes", and the photo sources are recorded per photo in the project while credits are still being added (no link, nothing invented).
+Big "SOURCES" title, a "Verified status · Stats as of … · Checked …" badge with a status square, and the rule sentence with a grana bar on the left. Then numbered cards (01–49; the first 8 are shown, the rest open with a "Show all sources (49)" button with `aria-expanded` / `aria-controls`; opening moves focus to card 09, closing keeps focus on the button) in the shot map's style (square corners, blau top rule, no soft shadow): domain in small mono, the source title, one specific sentence about what was taken from it, a topic tag (Stats, Honours, Awards, MLS, Internationals, Quotes, Captions) and ↗. Everything comes from `SOURCES` in `src/data/messi.js` (48 unique URLs: data, quotes and the Visual Log caption facts: Guinness + ESPN for 91 goals in 2012, Planet Football + 90min for MSN). Card 49 is "Photos and signature": "Signature reproduced for tribute purposes", and the photo sources are recorded per photo in the project while credits are still being added (no link, nothing invented).
 
 Performance: each card uses `content-visibility: auto` with a size estimate a little taller than any real card, so the ~50 cards at the end of the page are not laid out until they get near the viewport (and a skipped card never overflows into the footer).
 
@@ -300,7 +304,9 @@ Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-m
 
 ### Visual Log
 
-Section 05, between the Club / Country split and the commentary. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. When open, the whole photo is shown below the header (contained, with a blurred copy of the same file filling the sides). Six photo tiles drift outwards and fade: 2004–05 first season, 91 goals in 2012, Copa América 2021, 8th Ballon d'Or 2023, MSN 2014–2017, El Clásico. A tile without a photo falls back to typography. Below 640 px the frame opens to the full width in the 7:8 crop, with three tiles above and three below. With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it.
+Section 05, between the Club / Country split and the commentary. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. When open, the whole photo is shown below the header (contained, with a blurred copy of the same file filling the sides). Ten photo tiles (four per side, one above and one below the frame, all inside 3–97 % across and 8–94 % down, so none touches the screen edge or the header; checked for edges and overlaps at 1280×800, 1366×768, 1440×900 and 1920×1080) drift outwards and fade: 2004–05 first season, 91 goals in 2012, MSN 2014–2017, 2× Laureus, Copa América 2021, El Clásico, 8th Ballon d'Or, 6× Golden Shoe, 3× IFFHS Playmaker, 2× Golden Ball. The four award captions (counts and years) are computed from `individualAwards` in `src/data/messi.js`, so they follow the verified list. A tile without a photo falls back to typography. Below 640 px the frame opens to the full width in the 7:8 crop and the ten tiles follow as a 2-column grid under the stage (only the tile set the screen needs is rendered). With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it (5 columns from 640 px).
+
+Note on log-10: the trophies in that photo are IFFHS "World's Best Player 2022" and "World's best International Goal Scorer 2022" awards, not Playmaker awards. The tile caption is the Playmaker record (as requested); the alt text describes only what the photo shows ("holding two IFFHS award trophies").
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
