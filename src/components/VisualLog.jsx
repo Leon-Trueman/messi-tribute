@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
 import { photo, photoAvif, PHOTO_ALT } from '../data/photos';
+import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,17 +18,18 @@ const FOCUS = { desktop: { x: 0.5, y: 0.3 }, mobile: { x: 0.45, y: 0.28 } };
 const SIZE = { desktop: [2400, 1350], mobile: [1176, 1344] };
 const START_SCALE = 1.2;
 
-// Tiles around the centre. Facts only, all from src/data/messi.js (teamTrophies / individualAwards).
-// Typography and vectors until a photo exists for a slot. Positions are % of the stage:
+// Tiles around the centre: one photo per moment (public/photos/log-0N-*.avif/.webp), with a short
+// caption. Facts only: years and titles from src/data/messi.js, plus two checked facts (91 goals in
+// calendar year 2012: Guinness World Records + ESPN; MSN together 2014–2017 with the 2014–15 treble).
+// Without a photo a tile falls back to typography (look). Positions are % of the stage:
 // m = below 640 px, d = from 640 px.
 const TILES = [
-  { year: '2005', title: 'U-20 World Cup', note: 'Argentina U20', look: 'light', m: [4, 9, 44, 10], d: [6, 13, 24, 21] },
-  { year: '2008', title: 'Olympic gold', note: 'Argentina U23', look: 'grana', m: [52, 10, 44, 10], d: [39, 10, 21, 18] },
-  { year: '2006–2015', title: '4× Champions League', note: 'Barcelona', look: 'stripes', m: [10, 21, 56, 10], d: [69, 12, 25, 22] },
-  { year: '2021', title: 'Copa América', note: 'Argentina', look: 'outline', m: [4, 69, 52, 10], d: [4, 43, 28, 21] },
-  { year: '2024', title: 'Copa América', note: 'Argentina', look: 'light', m: [60, 70, 36, 10], d: [68, 41, 27, 20] },
-  { year: '2025', title: 'MLS Cup', note: 'Inter Miami', look: 'grana', m: [18, 81, 62, 10], d: [20, 71, 24, 21] },
-  { year: '2022', title: 'Golden Ball', note: 'World Cup best player', look: 'outline', m: null, d: [55, 70, 27, 22] },
+  { slot: 'log02', year: '2004–05', title: 'First season', note: 'Barcelona first team', look: 'light', m: [4, 8, 30, 23], d: [4, 12, 14, 40] },
+  { slot: 'log03', year: '2012', title: '91 goals', note: 'In one calendar year', look: 'grana', m: [36, 9, 28, 20], d: [21, 8, 13, 25] },
+  { slot: 'log04', year: '2021', title: 'Copa América', note: 'Argentina', look: 'outline', m: [67, 8, 29, 23], d: [67, 8, 13, 26] },
+  { slot: 'log05', year: '2023', title: "8th Ballon d'Or", note: 'Eight wins, 2009–2023', look: 'light', m: [4, 69, 29, 23], d: [83, 14, 13, 36] },
+  { slot: 'log06', year: '2014–2017', title: 'MSN', note: 'Messi, Suárez, Neymar · treble 2014–15', look: 'stripes', m: [36, 70, 28, 20], d: [20, 66, 15, 28] },
+  { slot: 'log07', year: 'El Clásico', title: 'Barcelona v Real Madrid', note: 'La Liga', look: 'grana', m: [67, 69, 29, 23], d: [66, 62, 15, 30] },
 ];
 
 const LOOKS = {
@@ -106,7 +108,7 @@ export default function VisualLog() {
   return (
     <section ref={root} id="visual-log" aria-labelledby="visual-log-title" className="surface-blau scroll-mt-16 bg-surface text-fg">
       <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-8">
-        <p className="label">04 // Visual log</p>
+        <p className="label">05 // Visual log</p>
         <h2 id="visual-log-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           Moments <span className="text-accent">that stayed</span>
         </h2>
@@ -162,8 +164,10 @@ export default function VisualLog() {
             const d = pos(t.d);
             return (
               <li
-                key={`${t.year}-${t.title}`}
-                className={`vl-tile absolute flex flex-col justify-between rounded-2xl p-3 sm:p-5 ${LOOKS[t.look]} ${m ? '' : 'max-sm:hidden'}`}
+                key={t.slot}
+                className={`vl-tile absolute flex flex-col justify-between overflow-hidden rounded-2xl p-2.5 sm:p-4 ${
+                  photo(t.slot) ? 'text-paper' : LOOKS[t.look]
+                } ${m ? '' : 'max-sm:hidden'}`}
                 style={{
                   '--l': m?.l,
                   '--t': m?.t,
@@ -175,12 +179,24 @@ export default function VisualLog() {
                   '--hd': d.h,
                 }}
               >
-                <span className={`font-mono text-[0.7rem] uppercase tracking-[0.16em] sm:text-xs ${t.look === 'stripes' ? 'text-paper' : 'text-accent'}`}>
+                {photo(t.slot) && (
+                  <>
+                    <Photo slot={t.slot} className="absolute inset-0 block" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/40" aria-hidden="true" />
+                  </>
+                )}
+                <span
+                  className={`relative font-mono text-[0.65rem] uppercase tracking-[0.14em] sm:text-xs ${
+                    photo(t.slot) || t.look === 'stripes' ? 'text-paper' : 'text-accent'
+                  }`}
+                >
                   {t.year}
                 </span>
-                <span>
-                  <span className="display block text-lg leading-none sm:text-[min(2.6vw,2.4rem)]">{t.title}</span>
-                  <span className={`mt-1 block text-[0.7rem] sm:text-sm ${t.look === 'stripes' ? 'text-paper' : 'text-muted'}`}>{t.note}</span>
+                <span className="relative">
+                  <span className="display block text-base leading-none sm:text-[min(1.9vw,1.9rem)]">{t.title}</span>
+                  <span className={`mt-1 block text-[0.65rem] leading-snug sm:text-xs ${photo(t.slot) || t.look === 'stripes' ? 'text-paper' : 'text-muted'}`}>
+                    {t.note}
+                  </span>
                 </span>
               </li>
             );

@@ -284,11 +284,12 @@ body::after {
     padding: 1.5rem 1rem 0;
   }
   .vl-tile {
-    position: static;
+    position: relative;
+    inset: auto;
     display: flex !important;
     width: auto;
     height: auto;
-    min-height: 7rem;
+    min-height: 13rem;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 640px) {
@@ -296,7 +297,7 @@ body::after {
     height: calc(100svh - 3.75rem);
   }
   .vl-tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     padding: 2rem 2rem 0;
   }
 }
