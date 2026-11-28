@@ -1,6 +1,7 @@
 import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/messi';
 import { photo } from '../data/photos';
 import PitchPattern from './PitchPattern';
+import Signature from './Signature';
 
 export default function Closing() {
   const closingPhoto = photo('closing');
@@ -31,6 +32,7 @@ export default function Closing() {
           <p className="body-text mx-auto mt-6">
             For the dribbles, the free kicks, and two decades of making football look easy. A small tribute made by a fan.
           </p>
+          <Signature className="mx-auto mt-10 block h-auto w-[min(26rem,78vw)] text-paper" />
         </div>
       </section>
 
