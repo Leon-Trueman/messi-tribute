@@ -153,18 +153,17 @@ Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and
 
 To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
 
-## Optional photo slots
+## Photo slots
 
-Seven slots read from `public/photos/`. When a file is missing, that slot keeps the typography/vector design. `vite.config.js` checks which files exist **at build time**, so a missing photo is never requested (no 404, no console error). Restart `npm run dev` after adding a photo.
+Slots read from `public/photos/`. When a file is missing, that slot keeps the typography/vector design. `vite.config.js` checks which files exist **at build time**, so a missing photo is never requested (no 404, no console error). Restart `npm run dev` after adding a photo.
 
 | File | Slot | Recommended |
 | --- | --- | --- |
 | `messi-hero.avif` + `messi-hero.webp` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), always below the fixed header so face and hair stay fully visible, light parallax, AVIF preloaded, alt text | Made by `npm run photos:hero` from the original `messi-hero.png` (see below) |
-| `messi-barcelona.jpg` | Scroll story: Barcelona | Landscape 16:9, min 2400×1350 |
-| `messi-paris.jpg` | Scroll story: Paris | Landscape 16:9, min 2400×1350 |
-| `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
-| `messi-ballondor.jpg` | Scroll story: 8× Ballon d'Or | Landscape 16:9, min 2400×1350 |
-| `messi-closing.jpg` | Closing "Gracias, 10" background | Wide landscape 21:9, min 2400×1030 |
+| `messi-barcelona` · `messi-paris` · `messi-miami` · `messi-ballondor` (.avif + .webp) | Scroll story chapters, behind the giant words | Made by `npm run photos` from the `.jpg` originals |
+| `split-barca` · `split-argentina` (.avif + .webp) | Club / Country split, 4:5 frames | Made by `npm run photos` |
+| `log-02-debut-2004` … `log-07-bebas` (.avif + .webp) | Visual Log tiles | Made by `npm run photos` from the `.png` originals |
+| `messi-closing` (.avif + .webp) | Closing "Gracias, 10" background: **no photo yet**, the closing keeps its typography | Made by `npm run photos` once `messi-closing.jpg` exists (wide landscape 21:9, min 2400×1030) |
 | `log-01-worldcup-2022.avif` / `.webp` + `-m.avif` / `-m.webp` | Visual Log centre frame (World Cup 2022), zooms to full screen; lazy-loaded | Made by `npm run photos:log` from the original `log-01-worldcup-2022.png` (see below) |
 
 Story and closing photos are shown greyscale under a strong blau/grana tint, with white text on top.
@@ -178,19 +177,61 @@ Story and closing photos are shown greyscale under a strong blau/grana tint, wit
 
 `<picture>` picks the crop with `media` and AVIF before WebP. The photo is lazy-loaded (it is far below the fold), so it adds nothing to the first load. Alt text: "Lionel Messi kissing the FIFA World Cup trophy, 2022".
 
+**Slot photos pipeline:** `npm run photos` ([`scripts/optimize-photos.mjs`](scripts/optimize-photos.mjs)) makes an AVIF and a WebP copy of every slot photo, each under 350 KB. All originals (`.png` / `.jpg` in `public/photos/`) are git-ignored and removed from `dist/` at build. The originals are small (about 460–736 px wide), so nothing is upscaled: Visual Log tiles are capped at 600 px, split and story photos stay at their original width. Mobile framing uses a focal point per photo (`PHOTO_FOCUS` in `src/data/photos.js`, applied as `object-position`), so faces stay in narrow crops. Every slot photo except the hero is lazy-loaded and has its own alt text (`PHOTO_ALT`).
+
+| Copy | AVIF | WebP |
+| --- | --- | --- |
+| log-02-debut-2004 (600×1066) | 55 KB | 62 KB |
+| log-03-91goals-2012 (461×594) | 37 KB | 43 KB |
+| log-04-copa-2021 (600×902) | 65 KB | 88 KB |
+| log-05-ballondor-2023 (600×900) | 26 KB | 33 KB |
+| log-06-msn (600×749) | 43 KB | 56 KB |
+| log-07-bebas (600×801) | 55 KB | 67 KB |
+| split-barca (736×1308) | 125 KB | 162 KB |
+| split-argentina (736×1103) | 149 KB | 199 KB |
+| messi-barcelona (736×440) | 24 KB | 27 KB |
+| messi-paris (735×490) | 27 KB | 33 KB |
+| messi-miami (735×490) | 26 KB | 35 KB |
+| messi-ballondor (736×503) | 39 KB | 50 KB |
+
+**Watermark:** the original `messi-ballondor.jpg` carries a small agency watermark (© AFP/Getty Images) in the bottom-left corner, over the black pedestal. The optimiser cuts the bottom 14 px, which removes it without changing the composition (736×517 → 736×503). The watermark is noted in `PHOTO_CREDITS`.
+
+**Captions** use only checked facts: years and titles from `src/data/messi.js`; "91 goals in one calendar year" (2012, Guinness World Records + ESPN); MSN 2014–2017 with the 2014–15 treble. The log-02 photo (Ronaldinho carrying Messi) is captioned "2004–05 · First season" and does not claim a specific match.
+
 **Badges in photos:** the hero photo shows the Argentina (AFA) badge and a FIFA World Cup patch on the shirt. They are part of the photo and kept as is (owner's decision, not blurred or cropped). The site itself draws no crest or logo.
 
 To measure the page without the optional photos (they stay in place): `MESSI_NO_PHOTOS=1 npm run build`.
 
 **Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution).
 
-**Credit on the page:** none. The photo credit caption and the photo-credits block were removed at the owner's request; the Sources section lists only the data sources. Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
+**Credit on the page:** none. The photo credit caption and the photo-credits block were removed at the owner's request; the Sources section lists only the data and quote sources. Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
 
 **Photo credits (record, not rendered):** `PHOTO_CREDITS` in `src/data/photos.js`.
 
 | Photo | Source |
 | --- | --- |
 | `log-01-worldcup-2022` | Source: [akan saya isi] |
+| `log-02-debut-2004` … `log-07-bebas` | Source: [akan saya isi] (each) |
+| `split-barca`, `split-argentina` | Source: [akan saya isi] (each) |
+| `messi-barcelona`, `messi-paris`, `messi-miami` | Source: [akan saya isi] (each) |
+| `messi-ballondor` | Source: [akan saya isi] (watermark on the original: © AFP/Getty Images) |
+
+## Club / Country split
+
+Section 04. Barcelona (blau half) and Argentina (white half) side by side, stacked on mobile. Every number is counted from the verified data at render time: 17 seasons, 672 goals / 778 appearances (all competitions, `clubTotals`), 27 Barcelona trophies and 6 Argentina titles (youth teams included) from `teamTrophies`. The photos open with a scrubbed clip reveal and the giant words slide in. Reduced motion: no reveal.
+
+## Commentary quotes
+
+Section 06, right after the Visual Log's World Cup photo. Rule: a quote is shown only when **at least two sources print the same words**.
+
+| Quote | Who / when | Sources |
+| --- | --- | --- |
+| "Lionel Messi has conquered his final peak. Lionel Messi has shaken hands with paradise. The little boy from Rosario, Santa Fe, has just pitched up in heaven. He climbs into a galaxy of his own." | Peter Drury, 2022 FIFA World Cup final, after Montiel's penalty | Sentences 1–2: Planet Football (exact) + Qatar Tribune. Sentences 3–4: SPORTbible (exact) + Qatar Tribune. Qatar Tribune prints all four with small typos ("pick", "Sante Fe", "into galaxy"). |
+| "It's absolutely world class!" | Martin Tyler, Barcelona v Bayern Munich, Champions League semi-final, 6 May 2015 | Sports Illustrated ("It's astonishing! It's absolutely world-class!") + Planet Football ("…that's ASTONISHING! IT'S ABSOLUTELY WORLD CLASS"). Only the words both print are shown. |
+
+**Searched, not shown** (no wording found in two sources): Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 (free kick), Ecuador v Argentina 2017 (hat-trick). A Ray Hudson line on El Clásico 2017 ("…sinks his flaming spear into the hearts of Real Madrid") appears in Planet Football and Paste Magazine with different opening words; it is not one of the requested moments and is not shown.
+
+Design: a giant grana quote mark, the Drury call in large blau display type with one sentence per line rising out of a mask (no low-opacity text, so contrast holds throughout), and Tyler's call in a blau card. Reduced motion: shown in full.
 
 ## Architecture
 
@@ -214,7 +255,10 @@ src/
     HonoursSummary.jsx       count-up summary cards (totals counted from the verified lists)
     TrophyTimeline.jsx       honours timeline: Team trophies / Individual awards tabs + type filters
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
-    VisualLog.jsx            zoom parallax: pinned stage, centre frame opens to full screen (clip-path), moment tiles drift out
+    VisualLog.jsx            zoom parallax: pinned stage, centre frame opens to full screen (clip-path), photo tiles drift out
+    SplitEditorial.jsx       Club / Country split, counted facts, clip reveal
+    Commentary.jsx           commentator quotes (two-source rule), masked line reveal
+    Photo.jsx                slot photo: AVIF + WebP, lazy, focal point, alt text
     Closing.jsx              closing (optional photo) and the data sources
     Footer.jsx               disclaimer
   three/ballScene.js         three.js scene: faceted icosphere with white/blau/grana panels, ink seams, white cage, pointer/scroll reactive
@@ -228,7 +272,7 @@ Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-m
 
 ### Visual Log
 
-Section 04, between the shot map and the closing. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. Seven moment tiles drift outwards and fade. Every tile is a fact from `src/data/messi.js`: U-20 World Cup 2005, Olympic gold 2008, 4× Champions League, Copa América 2021 and 2024, MLS Cup 2025, Golden Ball 2022. They are typography only, until a photo exists for them. Below 640 px the frame opens to the full width in the 7:8 crop, and the Golden Ball tile is hidden. With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it.
+Section 05, between the Club / Country split and the commentary. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. When open, the whole photo is shown below the header (contained, with a blurred copy of the same file filling the sides). Six photo tiles drift outwards and fade: 2004–05 first season, 91 goals in 2012, Copa América 2021, 8th Ballon d'Or 2023, MSN 2014–2017, El Clásico. A tile without a photo falls back to typography. Below 640 px the frame opens to the full width in the 7:8 crop, with three tiles above and three below. With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it.
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
