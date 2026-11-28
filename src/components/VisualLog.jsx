@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
@@ -69,6 +69,16 @@ const LOOKS = {
   outline: 'border border-line text-fg',
 };
 
+// Only the tile set the screen needs is rendered: tiles around the frame from 640 px, the 2-column
+// grid below that (keeps the DOM and the scroll setup small).
+const WIDE = '(min-width: 640px)';
+const subscribeWide = (cb) => {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const getWide = () => window.matchMedia(WIDE).matches;
+
 const pos = ([l, t, w, h]) => ({ '--ld': `${l}%`, '--td': `${t}%`, '--wd': `${w}%`, '--hd': `${h}%` });
 
 /** Caption + photo of one tile (shared by the desktop stage and the mobile grid). */
@@ -102,6 +112,7 @@ function TileBody({ t }) {
 export default function VisualLog() {
   const root = useRef(null);
   const stage = useRef(null);
+  const wide = useSyncExternalStore(subscribeWide, getWide, () => true);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -155,7 +166,7 @@ export default function VisualLog() {
       });
     }, root);
     return () => ctx.revert();
-  }, []);
+  }, [wide]);
 
   return (
     <section ref={root} id="visual-log" aria-labelledby="visual-log-title" className="surface-blau scroll-mt-16 bg-surface text-fg">
@@ -210,6 +221,7 @@ export default function VisualLog() {
         </figure>
 
         {/* moment tiles around the frame (from 640 px; the mobile grid below replaces them) */}
+        {wide && (
         <ul className="vl-tiles pointer-events-none absolute inset-0 max-sm:hidden" aria-label="More moments">
           {TILES.map((t) => (
             <li
@@ -221,9 +233,11 @@ export default function VisualLog() {
             </li>
           ))}
         </ul>
+        )}
       </div>
 
       {/* below 640 px: the same moments as a tidy 2-column grid under the stage */}
+      {!wide && (
       <ul className="grid grid-cols-2 gap-3 px-4 pt-6 pb-16 sm:hidden" aria-label="More moments">
         {TILES.map((t) => (
           <li
@@ -234,6 +248,7 @@ export default function VisualLog() {
           </li>
         ))}
       </ul>
+      )}
     </section>
   );
 }
