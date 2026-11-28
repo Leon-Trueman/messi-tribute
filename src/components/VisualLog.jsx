@@ -112,7 +112,7 @@ export default function VisualLog() {
         <h2 id="visual-log-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           Moments <span className="text-accent">that stayed</span>
         </h2>
-        <p className="mt-4 max-w-xl text-muted">The night the last trophy missing from the list arrived, and the moments around it.</p>
+        <p className="body-text mt-4">The night the last trophy missing from the list arrived, and the moments around it.</p>
       </div>
 
       <div ref={stage} className="vl-stage relative h-[100svh] overflow-hidden">

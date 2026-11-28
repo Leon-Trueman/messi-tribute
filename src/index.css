@@ -35,7 +35,7 @@
   --color-on-accent: #ffffff;
 
   --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
   --breakpoint-xs: 380px;
@@ -90,7 +90,15 @@
     background-color: var(--color-paper);
     color: var(--color-fg);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+  }
+  /* Numbers in mono (stats, labels, readouts) line up in columns. */
+  .font-mono,
+  .label,
+  kbd {
+    font-variant-numeric: tabular-nums;
   }
   body {
     margin: 0;
@@ -116,6 +124,31 @@
 }
 
 @layer components {
+  /* Body paragraphs: Archivo 16px / 1.6, about 62 characters per line, navy (white on colour blocks). */
+  .body-text {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 62ch;
+    color: var(--color-fg);
+  }
+  /* Keyboard keys, styled like physical keycaps. */
+  kbd {
+    display: inline-flex;
+    min-width: 1.9em;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1em 0.45em 0.15em;
+    border: 1px solid var(--color-line);
+    border-bottom-width: 3px;
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
   .label {
     font-family: var(--font-mono);
     font-size: 11px;

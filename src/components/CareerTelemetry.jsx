@@ -83,7 +83,7 @@ export default function CareerTelemetry() {
         <h2 id="career-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           Goals, season <span className="text-accent">by season</span>
         </h2>
-        <p className="mt-4 max-w-2xl text-muted">
+        <p className="body-text mt-4">
           League goals per season for Barcelona, Paris Saint-Germain and Inter Miami. Each number is matched in at least
           two sources. Stats as of {STATS_AS_OF}.
         </p>

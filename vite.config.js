@@ -24,7 +24,7 @@ const PHOTOS = Object.fromEntries(
 );
 
 // Preload the three woff2 files used above the fold, so the font swap does not shift the hero.
-const FONT_RE = /(big-shoulders-display-latin-900|space-grotesk-latin-400|jetbrains-mono-latin-400)-normal-[\w-]+\.woff2$/;
+const FONT_RE = /(big-shoulders-display-latin-900|archivo-latin-400|jetbrains-mono-latin-400)-normal-[\w-]+\.woff2$/;
 
 function preloadAssets() {
   return {

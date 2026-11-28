@@ -69,7 +69,7 @@ export default function TrophyTimeline() {
         <h2 id="trophies-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           The <span className="text-accent">silverware</span>
         </h2>
-        <p className="mt-4 max-w-2xl text-muted">
+        <p className="body-text mt-4">
           Team trophies (club and national team) and individual awards, by the year they were won (season end year for
           leagues). Every item is confirmed by at least two sources.
         </p>

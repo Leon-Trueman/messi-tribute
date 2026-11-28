@@ -28,7 +28,7 @@ export default function Closing() {
           <h2 id="closing-title" className="display mt-4 text-[22vw] text-fg sm:text-[12rem]">
             Gracias<span className="text-gold">,</span> <span className="text-gold">10</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-fg">
+          <p className="body-text mx-auto mt-6">
             For the dribbles, the free kicks, and two decades of making football look easy. A small tribute made by a fan.
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function Closing() {
           <h2 id="sources-title" className="display mt-3 text-5xl text-fg sm:text-7xl">
             Sources
           </h2>
-          <p className="mt-4 max-w-2xl text-muted">
+          <p className="body-text mt-4">
             Stats as of {STATS_AS_OF} (latest match covered). Sources checked on {CHECKED_ON}. A number is shown only when at
             least two of these sources agree; the shot map uses illustrative data.
           </p>
