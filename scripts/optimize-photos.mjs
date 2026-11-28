@@ -21,6 +21,10 @@ const JOBS = [
   { src: 'log-05-ballondor-2023.png', maxW: 600 },
   { src: 'log-06-msn.png', maxW: 600 },
   { src: 'log-07-bebas.png', maxW: 600 },
+  { src: 'log-08-laureus.jpg', maxW: 600 },
+  { src: 'log-09-goldenshoe.jpg', maxW: 600 },
+  { src: 'log-10-iffhs.jpg', maxW: 600 },
+  { src: 'log-11-goldenball.jpg', maxW: 600 },
   // Split (half the width on desktop, full width on mobile)
   { src: 'split-barca.jpg', maxW: 736 },
   { src: 'split-argentina.jpg', maxW: 736 },

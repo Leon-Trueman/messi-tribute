@@ -22,13 +22,17 @@ export const PHOTO_FILES = {
   // Visual Log centre: desktop full frame 2400×1350, mobile 7:8 crop on the face + trophy.
   log01: 'log-01-worldcup-2022.webp',
   log01Mobile: 'log-01-worldcup-2022-m.webp',
-  // Visual Log tiles, portrait, up to 600 px wide.
+  // Visual Log tiles, up to 600 px wide (log-08 and log-11 are square: tiles frame them via PHOTO_FOCUS).
   log02: 'log-02-debut-2004.webp',
   log03: 'log-03-91goals-2012.webp',
   log04: 'log-04-copa-2021.webp',
   log05: 'log-05-ballondor-2023.webp',
   log06: 'log-06-msn.webp',
   log07: 'log-07-bebas.webp',
+  log08: 'log-08-laureus.webp',
+  log09: 'log-09-goldenshoe.webp',
+  log10: 'log-10-iffhs.webp',
+  log11: 'log-11-goldenball.webp',
 };
 
 export const PHOTO_ALT = {
@@ -46,6 +50,10 @@ export const PHOTO_ALT = {
   log05: "Lionel Messi in a tuxedo holding the Ballon d'Or trophy",
   log06: 'Luis Suárez, Neymar and Lionel Messi celebrating together in Barcelona kits',
   log07: 'Lionel Messi in a Barcelona kit dribbling past Cristiano Ronaldo of Real Madrid',
+  log08: 'Lionel Messi in a tuxedo holding two Laureus statuettes',
+  log09: 'Lionel Messi in a Barcelona shirt waving and holding up the Golden Shoe',
+  log10: 'Lionel Messi smiling and holding two IFFHS award trophies',
+  log11: 'Lionel Messi in an Argentina shirt kissing the World Cup trophy, with the Golden Ball beside him',
 };
 
 // Focal point per photo (CSS object-position): keeps the face in frame when a slot is cropped
@@ -63,6 +71,10 @@ export const PHOTO_FOCUS = {
   log05: '50% 20%',
   log06: '55% 40%',
   log07: '40% 55%',
+  log08: '50% 30%',
+  log09: '45% 30%',
+  log10: '50% 30%',
+  log11: '70% 40%',
 };
 
 // Record of where each photo comes from (not rendered on the page).
@@ -81,6 +93,10 @@ export const PHOTO_CREDITS = {
   log05: 'Source: [akan saya isi]',
   log06: 'Source: [akan saya isi]',
   log07: 'Source: [akan saya isi]',
+  log08: 'Source: [akan saya isi]',
+  log09: 'Source: [akan saya isi]',
+  log10: 'Source: [akan saya isi]',
+  log11: 'Source: [akan saya isi]',
 };
 
 /* global __PHOTOS__ */
