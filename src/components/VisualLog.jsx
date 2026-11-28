@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
 import { photo, photoAvif, PHOTO_ALT } from '../data/photos';
+import { individualAwards } from '../data/messi';
 import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,18 +19,47 @@ const FOCUS = { desktop: { x: 0.5, y: 0.3 }, mobile: { x: 0.45, y: 0.28 } };
 const SIZE = { desktop: [2400, 1350], mobile: [1176, 1344] };
 const START_SCALE = 1.2;
 
-// Tiles around the centre: one photo per moment (public/photos/log-0N-*.avif/.webp), with a short
+// Award tiles: counts and years are counted from the verified awards list (src/data/messi.js),
+// never typed by hand.
+const byType = (type, re) => individualAwards.filter((a) => a.type === type && (!re || re.test(a.label)));
+const laureus = byType('laureus');
+const goldenShoe = byType('goldenshoe');
+const playmaker = byType('iffhs', /World's Best Playmaker/);
+const playmakerDecade = byType('iffhs', /Playmaker of the Decade/);
+const goldenBall = byType('tournament', /World Cup Golden Ball/);
+const years = (list) => list.map((a) => a.when).join(' · ');
+const shared = (list) => list.filter((a) => /shared/i.test(a.label)).map((a) => a.when);
+const span = (list) => (list.length > 1 ? `${list[0].when} to ${list[list.length - 1].when}` : list[0]?.when);
+
+// Tiles around the centre: one photo per moment (public/photos/log-NN-*.avif/.webp), with a short
 // caption. Facts only: years and titles from src/data/messi.js, plus two checked facts (91 goals in
-// calendar year 2012: Guinness World Records + ESPN; MSN together 2014–2017 with the 2014–15 treble).
-// Without a photo a tile falls back to typography (look). Positions are % of the stage:
-// m = below 640 px, d = from 640 px.
+// calendar year 2012: Guinness World Records + ESPN; MSN 2014–2017 with the 2014–15 treble:
+// Planet Football + 90min). Without a photo a tile falls back to typography (look).
+// d = desktop position, % of the stage [left, top, width, height]: four tiles per side, one above
+// and one below the centre frame (36–64 %), all inside 3–97 % across and 8–94 % down, so nothing
+// touches the screen edge or the header at 1280 or 1920. Below 640 px the tiles are a 2-column
+// grid under the stage instead.
 const TILES = [
-  { slot: 'log02', year: '2004–05', title: 'First season', note: 'Barcelona first team', look: 'light', m: [4, 8, 30, 23], d: [4, 12, 14, 40] },
-  { slot: 'log03', year: '2012', title: '91 goals', note: 'In one calendar year', look: 'grana', m: [36, 9, 28, 20], d: [21, 8, 13, 25] },
-  { slot: 'log04', year: '2021', title: 'Copa América', note: 'Argentina', look: 'outline', m: [67, 8, 29, 23], d: [67, 8, 13, 26] },
-  { slot: 'log05', year: '2023', title: "8th Ballon d'Or", note: 'Eight wins, 2009–2023', look: 'light', m: [4, 69, 29, 23], d: [83, 14, 13, 36] },
-  { slot: 'log06', year: '2014–2017', title: 'MSN', note: 'Messi, Suárez, Neymar · treble 2014–15', look: 'stripes', m: [36, 70, 28, 20], d: [20, 66, 15, 28] },
-  { slot: 'log07', year: 'El Clásico', title: 'Barcelona v Real Madrid', note: 'La Liga', look: 'grana', m: [67, 69, 29, 23], d: [66, 62, 15, 30] },
+  // left side
+  { slot: 'log02', year: '2004–05', title: 'First season', note: 'Barcelona first team', look: 'light', d: [3, 10, 13, 34] },
+  { slot: 'log03', year: '2012', title: '91 goals', note: 'In one calendar year', look: 'grana', d: [18, 20, 12, 26] },
+  { slot: 'log06', year: '2014–2017', title: 'MSN', note: 'Messi, Suárez, Neymar · treble 2014–15', look: 'stripes', d: [4, 52, 16, 30] },
+  { slot: 'log08', year: years(laureus), title: `${laureus.length}× Laureus`, note: `World Sportsman of the Year${shared(laureus).length ? ` · ${shared(laureus).join(', ')} shared` : ''}`, look: 'grana', d: [23, 58, 12, 28] },
+  // above / below the frame
+  { slot: 'log04', year: '2021', title: 'Copa América', note: 'Argentina', look: 'outline', d: [42, 8, 16, 25] },
+  { slot: 'log07', year: 'El Clásico', title: 'Barcelona v Real Madrid', note: 'La Liga', look: 'grana', d: [42, 68, 16, 26] },
+  // right side
+  { slot: 'log05', year: '2023', title: "8th Ballon d'Or", note: 'Eight wins, 2009–2023', look: 'light', d: [84, 10, 13, 34] },
+  { slot: 'log09', year: span(goldenShoe), title: `${goldenShoe.length}× Golden Shoe`, note: 'European Golden Shoe', look: 'light', d: [70, 20, 12, 26] },
+  {
+    slot: 'log10',
+    year: years(playmaker),
+    title: `${playmaker.length}× IFFHS Playmaker`,
+    note: playmakerDecade.length ? `World's Best Playmaker · Playmaker of the Decade ${playmakerDecade[0].when}` : "World's Best Playmaker",
+    look: 'outline',
+    d: [80, 52, 16, 30],
+  },
+  { slot: 'log11', year: years(goldenBall), title: `${goldenBall.length}× Golden Ball`, note: 'FIFA World Cup best player', look: 'grana', d: [65, 58, 12, 28] },
 ];
 
 const LOOKS = {
@@ -39,7 +69,29 @@ const LOOKS = {
   outline: 'border border-line text-fg',
 };
 
-const pos = ([l, t, w, h]) => ({ l: `${l}%`, t: `${t}%`, w: `${w}%`, h: `${h}%` });
+const pos = ([l, t, w, h]) => ({ '--ld': `${l}%`, '--td': `${t}%`, '--wd': `${w}%`, '--hd': `${h}%` });
+
+/** Caption + photo of one tile (shared by the desktop stage and the mobile grid). */
+function TileBody({ t }) {
+  const has = Boolean(photo(t.slot));
+  return (
+    <>
+      {has && (
+        <>
+          <Photo slot={t.slot} className="absolute inset-0 block" />
+          <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-ink/65" aria-hidden="true" />
+        </>
+      )}
+      <span className={`relative font-mono text-[0.65rem] uppercase tracking-[0.14em] sm:text-xs ${has || t.look === 'stripes' ? 'text-paper' : 'text-accent'}`}>
+        {t.year}
+      </span>
+      <span className="relative">
+        <span className="display block text-lg leading-none sm:text-[min(1.7vw,1.8rem)]">{t.title}</span>
+        <span className={`mt-1 block text-[0.7rem] leading-snug sm:text-xs ${has || t.look === 'stripes' ? 'text-paper' : 'text-muted'}`}>{t.note}</span>
+      </span>
+    </>
+  );
+}
 
 /**
  * Visual Log: zoom parallax. While the stage is pinned, the centre frame opens from a small tile
@@ -157,52 +209,31 @@ export default function VisualLog() {
           </figcaption>
         </figure>
 
-        {/* moment tiles */}
-        <ul className="vl-tiles pointer-events-none absolute inset-0" aria-label="More moments">
-          {TILES.map((t) => {
-            const m = t.m ? pos(t.m) : null;
-            const d = pos(t.d);
-            return (
-              <li
-                key={t.slot}
-                className={`vl-tile absolute flex flex-col justify-between overflow-hidden rounded-2xl p-2.5 sm:p-4 ${
-                  photo(t.slot) ? 'text-paper' : LOOKS[t.look]
-                } ${m ? '' : 'max-sm:hidden'}`}
-                style={{
-                  '--l': m?.l,
-                  '--t': m?.t,
-                  '--w': m?.w,
-                  '--h': m?.h,
-                  '--ld': d.l,
-                  '--td': d.t,
-                  '--wd': d.w,
-                  '--hd': d.h,
-                }}
-              >
-                {photo(t.slot) && (
-                  <>
-                    <Photo slot={t.slot} className="absolute inset-0 block" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/40" aria-hidden="true" />
-                  </>
-                )}
-                <span
-                  className={`relative font-mono text-[0.65rem] uppercase tracking-[0.14em] sm:text-xs ${
-                    photo(t.slot) || t.look === 'stripes' ? 'text-paper' : 'text-accent'
-                  }`}
-                >
-                  {t.year}
-                </span>
-                <span className="relative">
-                  <span className="display block text-base leading-none sm:text-[min(1.9vw,1.9rem)]">{t.title}</span>
-                  <span className={`mt-1 block text-[0.65rem] leading-snug sm:text-xs ${photo(t.slot) || t.look === 'stripes' ? 'text-paper' : 'text-muted'}`}>
-                    {t.note}
-                  </span>
-                </span>
-              </li>
-            );
-          })}
+        {/* moment tiles around the frame (from 640 px; the mobile grid below replaces them) */}
+        <ul className="vl-tiles pointer-events-none absolute inset-0 max-sm:hidden" aria-label="More moments">
+          {TILES.map((t) => (
+            <li
+              key={t.slot}
+              className={`vl-tile absolute flex flex-col justify-between overflow-hidden rounded-2xl p-4 ${photo(t.slot) ? 'text-paper' : LOOKS[t.look]}`}
+              style={pos(t.d)}
+            >
+              <TileBody t={t} />
+            </li>
+          ))}
         </ul>
       </div>
+
+      {/* below 640 px: the same moments as a tidy 2-column grid under the stage */}
+      <ul className="grid grid-cols-2 gap-3 px-4 pt-6 pb-16 sm:hidden" aria-label="More moments">
+        {TILES.map((t) => (
+          <li
+            key={t.slot}
+            className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-2xl p-3 ${photo(t.slot) ? 'text-paper' : LOOKS[t.look]}`}
+          >
+            <TileBody t={t} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

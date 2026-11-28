@@ -284,21 +284,16 @@ body::after {
 .vl-frame {
   clip-path: inset(calc(var(--vl-inset) * var(--vl-p)) round calc(1.25rem * var(--vl-p)));
 }
+/* tiles around the frame exist from 640 px only (a separate 2-column grid is used below that) */
 .vl-tile {
-  left: var(--l);
-  top: var(--t);
-  width: var(--w);
-  height: var(--h);
+  left: var(--ld);
+  top: var(--td);
+  width: var(--wd);
+  height: var(--hd);
 }
 @media (min-width: 640px) {
   .vl-stage {
     --vl-inset: 36%;
-  }
-  .vl-tile {
-    left: var(--ld);
-    top: var(--td);
-    width: var(--wd);
-    height: var(--hd);
   }
 }
 /* Reduced motion: no pin; photo open, tiles in a grid below it. */
@@ -314,29 +309,24 @@ body::after {
     inset: auto;
     height: min(114.29vw, 100svh);
   }
-  .vl-tiles {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    padding: 1.5rem 1rem 0;
-  }
-  .vl-tile {
-    position: relative;
-    inset: auto;
-    display: flex !important;
-    width: auto;
-    height: auto;
-    min-height: 13rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 640px) {
   .vl-frame {
     height: calc(100svh - 3.75rem);
   }
   .vl-tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
     padding: 2rem 2rem 0;
+  }
+  .vl-tile {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    min-height: 15rem;
   }
 }
 
