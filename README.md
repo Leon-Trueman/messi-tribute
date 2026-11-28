@@ -1,6 +1,6 @@
 # MESSI 10 · A fan tribute
 
-A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vectors and verified numbers. **No logos or crests**, photos only through optional, licensed slots (see below), and no affiliation:
+A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vectors and verified numbers. **The site draws no logos or crests**; photos only through optional slots (see below; the hero photo shows shirt badges as part of the photo), and no affiliation:
 
 > Fan tribute. Not affiliated with Lionel Messi, any club, federation, or sponsor.
 
@@ -15,7 +15,7 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
 - **Closing:** "Gracias, 10", the full source list (plus photo credits when photos are present), and the disclaimer in the footer. The base-code credit lives in this README only.
 
-Feel: light FC Barcelona-style theme. White / off-white background with very dark navy text; blau and grana dominate in balance ("LIONEL" blau, "MESSI" grana, a large vertical blaugrana stripe block in the hero, a blau/grana 3D ball, blue chart bars with a grana highlight). Sections alternate with full colour blocks: marquee and career on **blau**, closing on **grana**, footer on blau, everything else on white. A fine film grain (dark inline SVG noise, multiply) and soft blau/grana glows sit on the white. No crest or logo anywhere.
+Feel: light FC Barcelona-style theme. White / off-white background with very dark navy text; blau and grana dominate in balance ("LIONEL" blau, "MESSI" grana, a large vertical blaugrana stripe block in the hero, a blau/grana 3D ball, blue chart bars with a grana highlight). Sections alternate with full colour blocks: marquee and career on **blau**, closing on **grana**, footer on blau, everything else on white. A fine film grain (dark inline SVG noise, multiply) and soft blau/grana glows sit on the white. The site itself draws no crest or logo.
 
 Palette (FC Barcelona Pantone conversions):
 
@@ -159,7 +159,7 @@ Six slots read from `public/photos/`. When a file is missing, that slot keeps th
 
 | File | Slot | Recommended |
 | --- | --- | --- |
-| `messi-hero.png` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), light parallax, preloaded, alt text, credit shown on it | Transparent PNG, portrait 4:5, about 1200×1500, **under ~400 KB** |
+| `messi-hero.avif` + `messi-hero.webp` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), light parallax, AVIF preloaded, alt text, credit shown on it | Made by `npm run photos:hero` from the original `messi-hero.png` (see below) |
 | `messi-barcelona.jpg` | Scroll story: Barcelona | Landscape 16:9, min 2400×1350 |
 | `messi-paris.jpg` | Scroll story: Paris | Landscape 16:9, min 2400×1350 |
 | `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
@@ -168,13 +168,15 @@ Six slots read from `public/photos/`. When a file is missing, that slot keeps th
 
 Story and closing photos are shown greyscale under a strong blau/grana tint, with white text on top.
 
-**Size matters:** the hero photo is the largest element on the first screen (the LCP element). An 8 MB, 6666×3750 PNG pushed LCP to ~6.9 s and Lighthouse Performance to 68–75 in testing; the same page without it scores 100. Export the hero at about 1200×1500 and compress it (or use an optimised PNG/WebP under ~400 KB).
+**Hero photo pipeline:** the original cutout `public/photos/messi-hero.png` (6666×3750, 8.2 MB) is **git-ignored and never shipped** (a Vite step removes it from `dist/`). `npm run photos:hero` ([`scripts/optimize-hero.mjs`](scripts/optimize-hero.mjs), uses the `sharp` devDependency) makes the copy the page uses: trim the transparent border → keep the figure from the hair to just below the crossed arms → pad the sides with transparency to 4:5 → 1200×1500 → AVIF (126 KB) and WebP (210 KB), both transparent and under the 400 KB budget. `<picture>` serves AVIF first with WebP as the fallback; only the AVIF is preloaded (with its type), so nothing downloads twice. Re-run the script after replacing the original. Lighthouse desktop with the photo: Performance 99, Accessibility / Best Practices / SEO 100 (LCP 0.6 s). With the raw 8 MB PNG it was 68–75.
 
-**No crests or logos:** pick photos where club, national-team or sponsor badges are not visible (or crop/blur them), in line with the "no logos" rule.
+**Badges in photos:** the hero photo shows the Argentina (AFA) badge and a FIFA World Cup patch on the shirt. They are part of the photo and kept as is (owner's decision, not blurred or cropped). The site itself draws no crest or logo.
 
 To measure the page without the optional photos (they stay in place): `MESSI_NO_PHOTOS=1 npm run build`.
 
 **Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); credits of present photos are listed under Sources on the page. Avoid photos dominated by club badges or sponsor logos.
+
+**Credit and note on the page:** the hero shows "Source: [akan saya isi]" (placeholder in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js), to be filled in by the owner), and the Sources section lists the photo credits followed by "Photos belong to their respective owners. Contact for removal." Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
 
 ## Architecture
 
@@ -207,7 +209,7 @@ src/
 
 `three` is loaded with a dynamic `import()` on the visitor's **first interaction** (mouse move, touch, scroll, wheel, key), or after 6 s idle, and only while the hero is near the viewport. It never competes with the first load (separate ~130 KB gzip chunk); the static SVG ball shows until then. The scene pauses when off screen or when the tab is hidden. Without WebGL the static SVG ball stays. The ball is geometry and lighting only, no textures or model files.
 
-Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion, three.js (lazy). A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
+Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion, three.js (lazy); sharp (devDependency, photo optimisation script only). A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
@@ -235,7 +237,7 @@ npm run preview
 
 - Based on [FerrelHD/leclerc-redline](https://github.com/FerrelHD/leclerc-redline), used with permission. Only source code was imported; no images, video, audio or fonts from the base are in this repository or its history. All F1, driver and team content was removed.
 - Fonts: Big Shoulders Display, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1) via Fontsource.
-- All graphics are hand-made SVG/Canvas and type. No logos or crests. Photos only via the optional slots, each with its own credit.
+- All graphics are hand-made SVG/Canvas and type. No drawn logos or crests. Photos only via the optional slots, each with its own credit (the hero photo shows the AFA badge and a World Cup patch on the shirt, kept as part of the photo).
 
 ## License
 
