@@ -3,12 +3,15 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
 import { SOURCES } from '../data/messi';
+import { photo } from '../data/photos';
+import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Commentary quotes. Rule: a quote is shown only when at least two sources print the same words.
 // Checked 29 Nov 2026. Moments searched without a match in two sources (so not shown):
 // Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 free kick, Ecuador v Argentina 2017.
+// El Clásico 2017 (Ray Hudson) was added later at the owner's request, with only the words both sources print.
 const MAIN = {
   // Peter Drury after Montiel's winning penalty. Sentences 1–2: Planet Football (exact) and Qatar
   // Tribune; 3–4: SPORTbible (exact) and Qatar Tribune (all four, printed with small typos).
@@ -30,6 +33,16 @@ const SECOND = {
   who: 'Martin Tyler',
   when: 'Barcelona v Bayern Munich, Champions League semi-final, 6 May 2015',
   sources: ['si-tyler', 'pf-tyler'],
+};
+
+const THIRD = {
+  // Ray Hudson (beIN Sports) on Messi's last-kick winner. Only the words both sources print:
+  // Planet Football: "The menacing man arrives and sinks his flaming spear into the hearts of Real Madrid."
+  // Paste Magazine:  "Again, the medicine man arrives, and sinks his flaming spear into the hearts of Real Madrid."
+  text: 'sinks his flaming spear into the hearts of Real Madrid.',
+  who: 'Ray Hudson',
+  when: 'Real Madrid v Barcelona, El Clásico, Santiago Bernabéu, 23 April 2017',
+  sources: ['pf-hudson', 'paste-hudson'],
 };
 
 const src = (id) => SOURCES.find((s) => s.id === id);
@@ -108,23 +121,46 @@ export default function Commentary() {
           </figcaption>
         </figure>
 
-        <figure className="surface-blau mt-20 rounded-3xl bg-surface p-6 text-fg sm:mt-28 sm:p-10">
-          <blockquote>
-            <p className="display text-5xl leading-none sm:text-7xl">
-              <span className="text-accent" aria-hidden="true">“</span>
-              {SECOND.text}
-              <span className="text-accent" aria-hidden="true">”</span>
-            </p>
-          </blockquote>
-          <figcaption className="mt-5 space-y-1">
-            <span className="block font-mono text-xs uppercase tracking-[0.16em] text-fg sm:text-sm">
-              <span className="text-accent">{SECOND.who}</span>, {SECOND.when}
-            </span>
-            <span className="block text-sm text-muted">
-              <SourceLinks ids={SECOND.sources} />
-            </span>
-          </figcaption>
-        </figure>
+        <div className="mt-20 grid gap-6 sm:mt-28 lg:grid-cols-2">
+          <figure className="surface-blau flex flex-col justify-between rounded-3xl bg-surface p-6 text-fg sm:p-10">
+            <blockquote>
+              <p className="display text-5xl leading-none sm:text-6xl">
+                <span className="text-accent" aria-hidden="true">“</span>
+                {SECOND.text}
+                <span className="text-accent" aria-hidden="true">”</span>
+              </p>
+            </blockquote>
+            <figcaption className="mt-5 space-y-1">
+              <span className="block font-mono text-xs uppercase tracking-[0.16em] text-fg sm:text-sm">
+                <span className="text-accent">{SECOND.who}</span>, {SECOND.when}
+              </span>
+              <span className="block text-sm text-muted">
+                <SourceLinks ids={SECOND.sources} />
+              </span>
+            </figcaption>
+          </figure>
+
+          {/* El Clásico 2017, next to the log-07 photo */}
+          <figure className="surface-blau grid overflow-hidden rounded-3xl bg-surface text-fg sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            {photo('log07') && <Photo slot="log07" className="block aspect-[4/3] sm:aspect-auto sm:h-full" />}
+            <div className="flex flex-col justify-between p-6 sm:p-8">
+              <blockquote>
+                <p className="display text-4xl leading-none sm:text-5xl">
+                  <span className="text-accent" aria-hidden="true">“</span>…{THIRD.text}
+                  <span className="text-accent" aria-hidden="true">”</span>
+                </p>
+              </blockquote>
+              <figcaption className="mt-5 space-y-1">
+                <span className="block font-mono text-xs uppercase tracking-[0.16em] text-fg sm:text-sm">
+                  <span className="text-accent">{THIRD.who}</span>, {THIRD.when}
+                </span>
+                <span className="block text-sm text-muted">
+                  <SourceLinks ids={THIRD.sources} />
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
 
         <p className="mt-8 max-w-2xl text-sm text-muted">
           A commentary quote is shown only when at least two sources print the same words.

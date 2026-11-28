@@ -259,6 +259,18 @@ export const SOURCES = [
     url: 'https://www.planetfootball.com/quick-reads/martin-tyler-greatest-pieces-commentary-martial-aguero-macheda',
     note: 'Martin Tyler on the Messi goal v Bayern Munich.',
   },
+  {
+    id: 'pf-hudson',
+    name: "Planet Football: Seven of Ray Hudson's best pieces of commentary about Lionel Messi (14 Jul 2020)",
+    url: 'https://www.planetfootball.com/quick-reads/seven-of-ray-hudsons-best-pieces-of-commentary-about-lionel-messi',
+    note: 'Ray Hudson on Messi\'s El Clásico winner: "…sinks his flaming spear into the hearts of Real Madrid."',
+  },
+  {
+    id: 'paste-hudson',
+    name: "Paste Magazine: Hudson and Phil's El Clasico Messi Call Excerpts, Ranked (28 Apr 2017)",
+    url: 'https://pastemagazine.com/soccer/hudson-and-phils-el-clasico-messi-call-excerpts-ra',
+    note: "Ray Hudson and Phil Schoen's call of Messi's last-kick winner at the Bernabéu, April 2017.",
+  },
 ];
 
 // League appearances and goals per season (league only, not cups).
