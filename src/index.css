@@ -1,21 +1,38 @@
 @import "tailwindcss";
 
-/* Blaugrana identity on a dark background (FC Barcelona Pantone conversions; no crest or logo).
-   The Pantone blau and grana are too dark for text on night (~2.3:1), so they are used for fills,
-   stripes and glows; the -light variants are the AA-safe versions for text and chart marks.
-   Components use these tokens only. */
+/* Light blaugrana theme (FC Barcelona Pantone conversions; no crest or logo).
+   Components use SEMANTIC tokens (surface, card, fg, muted, line, accent, accent-2, focus,
+   on-accent). They default to the light theme and are overridden per section by
+   .surface-blau / .surface-grana (full colour blocks) and .surface-light (white card inside a
+   colour block). Contrast (WCAG):
+   - light:  fg #0A1730 on white ~17:1 · muted #4A5468 ~7:1 · blau #004D98 ~8.4:1 · grana #A50044 ~7.8:1
+   - blau:   white ~8.4:1 · white/82 ~5.2:1 · gold #EDBB00 ~4.65:1 (all text sizes)
+   - grana:  white ~7.4:1 · white/85 ~4.9:1 · gold-light #FFD75E ~5.6:1; Pantone gold #EDBB00
+             (~4.4:1) only for large display text on grana
+   Gold is never used on white. */
 @theme {
-  --color-night: #0b0c14; /* page background */
-  --color-night-2: #12141f;
-  --color-night-3: #1b1e2c;
-  --color-line: #2b2f42;
-  --color-blau: #004d98; /* Pantone blau: fills (white text on it 8.4:1) */
-  --color-blau-light: #5ea2ea; /* text + marks on night, ~7:1 */
-  --color-grana: #a50044; /* Pantone grana: fills (white text on it 7.4:1) */
-  --color-grana-light: #e8508a; /* text + marks on night, ~5.3:1 */
-  --color-gold: #edbb00; /* accent, ~10:1 on night */
-  --color-chalk: #f6f7fb; /* white */
-  --color-mute: #a9afbf; /* secondary text, ~8.5:1 on night */
+  /* raw palette */
+  --color-blau: #004d98;
+  --color-blau-2: #2f6fb5; /* chart shade, 5.2:1 on white */
+  --color-blau-3: #5e86b8; /* chart shade, 3.8:1 on white (graphics only) */
+  --color-grana: #a50044;
+  --color-gold: #edbb00;
+  --color-gold-light: #ffd75e;
+  --color-ink: #0a1730;
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f7f5;
+
+  /* semantic tokens, light default */
+  --color-surface: #ffffff;
+  --color-card: #f7f7f5;
+  --color-card-2: #ecece8;
+  --color-fg: #0a1730;
+  --color-muted: #4a5468;
+  --color-line: #d6d6d0;
+  --color-accent: #004d98;
+  --color-accent-2: #a50044;
+  --color-focus: #004d98;
+  --color-on-accent: #ffffff;
 
   --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
@@ -24,10 +41,54 @@
   --breakpoint-xs: 380px;
 }
 
+/* Full colour blocks. Setting the semantic tokens re-themes every component inside. */
+.surface-blau {
+  --color-surface: #004d98;
+  --color-card: #003f7d;
+  --color-card-2: #00366c;
+  --color-fg: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.82);
+  --color-line: rgb(255 255 255 / 0.3);
+  --color-accent: #edbb00;
+  --color-accent-2: #ffffff;
+  --color-focus: #edbb00;
+  --color-on-accent: #0a1730;
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+}
+.surface-grana {
+  --color-surface: #a50044;
+  --color-card: #8c003a;
+  --color-card-2: #760031;
+  --color-fg: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.85);
+  --color-line: rgb(255 255 255 / 0.32);
+  --color-accent: #ffd75e;
+  --color-accent-2: #ffffff;
+  --color-focus: #ffd75e;
+  --color-on-accent: #0a1730;
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+}
+.surface-light {
+  --color-surface: #ffffff;
+  --color-card: #f7f7f5;
+  --color-card-2: #ecece8;
+  --color-fg: #0a1730;
+  --color-muted: #4a5468;
+  --color-line: #d6d6d0;
+  --color-accent: #004d98;
+  --color-accent-2: #a50044;
+  --color-focus: #004d98;
+  --color-on-accent: #ffffff;
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+}
+
 @layer base {
   html {
-    background-color: var(--color-night);
-    color: var(--color-chalk);
+    background-color: var(--color-paper);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -37,10 +98,10 @@
   }
   ::selection {
     background: var(--color-grana);
-    color: var(--color-chalk);
+    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -60,7 +121,7 @@
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-mute);
+    color: var(--color-muted);
   }
   .display {
     font-family: var(--font-display);
@@ -69,13 +130,17 @@
     line-height: 0.85;
     letter-spacing: -0.01em;
   }
-  .outline-grana {
+  .outline-accent {
     color: transparent;
-    -webkit-text-stroke: 2px var(--color-grana-light);
+    -webkit-text-stroke: 2px var(--color-accent);
   }
-  .outline-blau {
+  .outline-accent-2 {
     color: transparent;
-    -webkit-text-stroke: 2px var(--color-blau-light);
+    -webkit-text-stroke: 2px var(--color-accent-2);
+  }
+  .outline-white {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-paper);
   }
   /* Vertical blaugrana stripes motif (pattern only, no crest). */
   .stripes-blaugrana {
@@ -92,16 +157,17 @@
     letter-spacing: 0.08em;
     border: 1px solid var(--color-line);
     padding: 0.45rem 0.8rem;
-    color: var(--color-chalk);
+    color: var(--color-fg);
+    background: var(--color-surface);
     transition: background-color 150ms, color 150ms, border-color 150ms;
   }
   .chip-btn:hover {
-    border-color: var(--color-blau-light);
+    border-color: var(--color-accent);
   }
   .chip-btn[aria-pressed="true"] {
-    background: var(--color-blau);
-    border-color: var(--color-blau-light);
-    color: var(--color-chalk);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 }
 
@@ -116,15 +182,16 @@
   }
 }
 
-/* Fine film grain over the dark background (inline SVG noise, no image file). */
+/* Fine film grain over the light background (dark inline SVG noise, no image file). */
 body::after {
   content: "";
   position: fixed;
   inset: -50%;
   z-index: 45;
   pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.09 0 0 0 0 0.19 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain {
@@ -136,16 +203,16 @@ body::after {
   100% { transform: translate(0, 0); }
 }
 
-/* Hero glows: radial gradients (cheaper than a big blur filter) */
+/* Hero glows: soft blau/grana radial tints on white (no blur filter) */
 .hero-glow {
   background:
-    radial-gradient(45vmax 45vmax at 100% 0%, color-mix(in srgb, var(--color-blau) 45%, transparent), transparent 70%),
-    radial-gradient(40vmax 40vmax at 0% 100%, color-mix(in srgb, var(--color-grana) 35%, transparent), transparent 70%);
+    radial-gradient(45vmax 45vmax at 0% 0%, color-mix(in srgb, var(--color-blau) 10%, transparent), transparent 70%),
+    radial-gradient(40vmax 40vmax at 30% 100%, color-mix(in srgb, var(--color-grana) 8%, transparent), transparent 70%);
 }
 
 /* Slide-over panel after the pinned hero */
 .slide-panel {
-  box-shadow: 0 -30px 80px color-mix(in srgb, var(--color-night) 85%, black);
+  box-shadow: 0 -24px 60px color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
 
 /* Text marquee */
