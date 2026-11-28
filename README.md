@@ -159,7 +159,7 @@ Six slots read from `public/photos/`. When a file is missing, that slot keeps th
 
 | File | Slot | Recommended |
 | --- | --- | --- |
-| `messi-hero.avif` + `messi-hero.webp` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), light parallax, AVIF preloaded, alt text, credit shown on it | Made by `npm run photos:hero` from the original `messi-hero.png` (see below) |
+| `messi-hero.avif` + `messi-hero.webp` | Hero: shown large in the blaugrana stripe block (replaces the 3D ball), always below the fixed header so face and hair stay fully visible, light parallax, AVIF preloaded, alt text | Made by `npm run photos:hero` from the original `messi-hero.png` (see below) |
 | `messi-barcelona.jpg` | Scroll story: Barcelona | Landscape 16:9, min 2400×1350 |
 | `messi-paris.jpg` | Scroll story: Paris | Landscape 16:9, min 2400×1350 |
 | `messi-miami.jpg` | Scroll story: Miami | Landscape 16:9, min 2400×1350 |
@@ -174,9 +174,9 @@ Story and closing photos are shown greyscale under a strong blau/grana tint, wit
 
 To measure the page without the optional photos (they stay in place): `MESSI_NO_PHOTOS=1 npm run build`.
 
-**Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution). Fill in the credit for each photo in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js); the hero credit is shown on the photo itself.
+**Rights:** only use photos you own or have a license for (for example CC BY / CC BY-SA from Wikimedia Commons, with attribution).
 
-**Credit on the page:** the hero shows "Source: [akan saya isi]" on the photo (placeholder in `PHOTO_CREDITS` in [`src/data/photos.js`](src/data/photos.js), to be filled in by the owner). The Sources section lists only the data sources (no photo-credit block, owner's decision). Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
+**Credit on the page:** none. The photo credit caption and the photo-credits block were removed at the owner's request; the Sources section lists only the data sources. Alt text: "Lionel Messi in an Argentina shirt with arms crossed".
 
 ## Architecture
 
@@ -186,7 +186,7 @@ src/
   App.jsx                    sections, Lenis smooth scroll on the GSAP ticker, anchor links with focus
   index.css                  Tailwind v4 @theme tokens, base styles, reduced-motion overrides
   data/messi.js              all numbers, with source ids per entry; SOURCES list; STATS_AS_OF
-  data/photos.js             optional photo slot names + credits; photo(slot) returns a URL or null
+  data/photos.js             optional photo slot names + alt text; photo(slot) / photoAvif(slot) return a URL or null
   lib/motion.js              prefers-reduced-motion helpers
   components/
     Loader.jsx               iris preloader (GSAP counter ring, mask opens onto the page)
@@ -237,7 +237,7 @@ npm run preview
 
 - Based on [FerrelHD/leclerc-redline](https://github.com/FerrelHD/leclerc-redline), used with permission. Only source code was imported; no images, video, audio or fonts from the base are in this repository or its history. All F1, driver and team content was removed.
 - Fonts: Big Shoulders Display, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1) via Fontsource.
-- All graphics are hand-made SVG/Canvas and type. No drawn logos or crests. Photos only via the optional slots, each with its own credit (the hero photo shows the AFA badge and a World Cup patch on the shirt, kept as part of the photo).
+- All graphics are hand-made SVG/Canvas and type. No drawn logos or crests. Photos only via the optional slots (the hero photo shows the AFA badge and a World Cup patch on the shirt, kept as part of the photo).
 
 ## License
 

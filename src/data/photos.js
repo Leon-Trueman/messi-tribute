@@ -2,7 +2,7 @@
 // vite.config.js checks which files exist at build time (__PHOTOS__), so a missing photo never
 // triggers a request or a 404: the slot simply keeps the typography/vector design.
 // If a .avif with the same name sits next to a file, it is offered first via <picture>.
-// Only use photos you own or have a license for, and fill in the credit (the hero credit is shown on the photo).
+// Only use photos you own or have a license for. No photo credit is shown on the page (owner's decision).
 
 export const PHOTO_FILES = {
   // Optimised copy made by `npm run photos:hero` from the original messi-hero.png
@@ -20,16 +20,6 @@ export const PHOTO_ORIGINALS = ['messi-hero.png'];
 
 export const PHOTO_ALT = {
   hero: 'Lionel Messi in an Argentina shirt with arms crossed',
-};
-
-// Credit line per photo, e.g. 'Source: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons'.
-export const PHOTO_CREDITS = {
-  hero: 'Source: [akan saya isi]',
-  barcelona: '',
-  paris: '',
-  miami: '',
-  ballondor: '',
-  closing: '',
 };
 
 /* global __PHOTOS__ */

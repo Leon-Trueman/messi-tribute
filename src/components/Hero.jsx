@@ -5,11 +5,10 @@ import PitchPattern from './PitchPattern';
 import Ball3D from './Ball3D';
 import { prefersReducedMotion } from '../lib/motion';
 import { STATS_AS_OF } from '../data/messi';
-import { photo, photoAvif, PHOTO_ALT, PHOTO_CREDITS } from '../data/photos';
+import { photo, photoAvif, PHOTO_ALT } from '../data/photos';
 
 const HERO_PHOTO = photo('hero');
 const HERO_AVIF = photoAvif('hero');
-const HERO_CREDIT = PHOTO_CREDITS.hero;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,7 +36,7 @@ export default function Hero({ ready }) {
         .to('.hero-ten-wrap', { yPercent: -12, scale: 1.1 }, 0)
         .to('.hero-dim', { opacity: 0.85 }, 0)
         .to('.hero-pitch', { yPercent: 12 }, 0);
-      if (HERO_PHOTO) tl.to('.hero-photo-wrap', { yPercent: -8, scale: 1.04 }, 0);
+      if (HERO_PHOTO) tl.to('.hero-photo-wrap', { yPercent: -4, scale: 1.03 }, 0);
 
       // Pinned hero: the next section slides over it (pinSpacing false).
       ScrollTrigger.create({
@@ -86,15 +85,10 @@ export default function Hero({ ready }) {
                   fetchpriority="high"
                   width="1200"
                   height="1500"
-                  className="hero-photo hero-ball absolute bottom-0 left-1/2 h-auto max-h-[96%] w-auto max-w-full -translate-x-1/2 object-contain object-bottom"
+                  className="hero-photo hero-ball absolute bottom-0 left-1/2 h-auto max-h-[calc(100%-4.5rem)] w-auto max-w-full -translate-x-1/2 object-contain object-bottom"
                 />
               </picture>
             </div>
-            {HERO_CREDIT && (
-              <p className="absolute bottom-2 right-2 max-w-[90%] bg-ink/85 px-2 py-1 font-mono text-[10px] text-paper">
-                {HERO_CREDIT}
-              </p>
-            )}
           </>
         ) : (
           <Ball3D className="hero-ball absolute left-1/2 top-1/2 h-[min(36svh,80vw)] w-[min(36svh,80vw)] -translate-x-1/2 -translate-y-1/2 sm:h-[min(30vw,26rem)] sm:w-[min(30vw,26rem)]" />
