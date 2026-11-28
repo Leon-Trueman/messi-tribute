@@ -17,18 +17,21 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 
 Feel: light FC Barcelona-style theme. White / off-white background with very dark navy text; blau and grana dominate in balance ("LIONEL" blau, "MESSI" grana, a large vertical blaugrana stripe block in the hero, a blau/grana 3D ball, blue chart bars with a grana highlight). Sections alternate with full colour blocks: marquee and career on **blau**, closing on **grana**, footer on blau, everything else on white. A fine film grain (dark inline SVG noise, multiply) and soft blau/grana glows sit on the white. The site itself draws no crest or logo.
 
-Palette (FC Barcelona Pantone conversions):
+Palette (blau is FC Barcelona's current web blue):
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `blau` | `#004D98` | text and fills on white (≈ 8.4:1), blau blocks, stripes, chart bars |
+| `blau` | `#0018B4` | text and fills on white (≈ 11.7:1), blau blocks, stripes, chart bars, 3D ball panels |
+| `blau-dark` / `blau-darker` | `#00139A` / `#001084` | cards inside a blau block (white ≈ 13.5:1, gold ≈ 7.5:1) |
 | `grana` | `#A50044` | text and fills on white (≈ 7.8:1), grana blocks, stripes, selected chart bar |
-| `gold` | `#EDBB00` | **only on blau or grana**: on blau ≈ 4.65:1 (any size); on grana ≈ 4.4:1, so only large display text |
-| `gold-light` | `#FFD75E` | small accent text on grana (≈ 5.6:1) |
-| `ink` | `#0A1730` | main text on white (≈ 17:1) |
-| `blau-2` / `blau-3` | `#2F6FB5` / `#5E86B8` | chart shades for PSG / Inter Miami (≈ 5.2:1 / 3.8:1 against white, graphics only) |
+| `grana-dark` | `#850038` | lines and accents (≈ 10.2:1 on white): scoreboard cut line, source topic tags |
+| `cta` | `#BE1428` | call-to-action red (≈ 6.3:1 on white; white on it ≈ 6.3:1): hero link bar, Replay hover, source card hover |
+| `gold` | `#EDBB00` | **only on blau or grana**: on blau ≈ 6.5:1 (any size); on grana ≈ 4.4:1, so only large display text |
+| `gold-light` | `#FFD75E` | small accent text on grana (≈ 5.6:1), signature nib |
+| `ink` | `#0A1730` | main text on white (≈ 17.8:1) |
+| `blau-2` / `blau-3` | `#4A5CCF` / `#7D8BE0` | chart shades for PSG / Inter Miami (≈ 5.6:1 / 3.2:1 against white, graphics only) |
 
-Components use **semantic tokens** (`surface`, `card`, `fg`, `muted`, `line`, `accent`, `accent-2`, `focus`, `on-accent`). They default to the light theme and are switched per section by `.surface-blau`, `.surface-grana` and `.surface-light` (a white panel inside a colour block). On blau: white text (≈ 8.4:1), muted white/82 (≈ 5.2:1), gold accents and focus ring. On grana: white text (≈ 7.4:1), muted white/85 (≈ 4.9:1), gold-light accents. Gold is never used on white. Tokens live in [`src/index.css`](src/index.css).
+Components use **semantic tokens** (`surface`, `card`, `fg`, `muted`, `line`, `accent`, `accent-2`, `focus`, `on-accent`). They default to the light theme and are switched per section by `.surface-blau`, `.surface-grana` and `.surface-light` (a white panel inside a colour block). On blau: white text (≈ 11.7:1), muted white/82 (≈ 8.1:1), gold accents (≈ 6.5:1) and focus ring. On grana: white text (≈ 7.4:1), muted white/85 (≈ 4.9:1), gold-light accents. Gold is never used on white. Tokens live in [`src/index.css`](src/index.css).
 
 ## Data and sources
 
@@ -113,43 +116,55 @@ Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and
 
 ### Source list
 
-- Wikipedia: Lionel Messi (Career statistics, Honours): https://en.wikipedia.org/wiki/Lionel_Messi
-- Wikipedia: List of career achievements by Lionel Messi: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
-- StatsCrew: Lionel Messi scoring table: https://www.statscrew.com/worldfootball/stats/p-messilio001
-- ESPN: Lionel Messi MLS stats: https://www.espn.com/soccer/player/stats/_/id/45843/lionel-messi
-- ESPN: "Lionel Messi hits 900th career goal" (18 Mar 2026): https://www.espn.com/soccer/story/_/id/47220729/
-- ESPN: Lionel Messi career stats, accolades, honors (19 Mar 2026): https://global.espn.com/football/story/_/id/40624256/lionel-messi-soccer-career-stats-accolades-honors
-- ESPN: Who has won the Ballon d'Or? All-time winners list (26 Oct 2026): https://global.espn.com/football/story/_/id/42055052/ballon-dor-winners-list-messi-ronaldo-ronaldinho-more
-- Khel Now: Lionel Messi trophies and individual honours (updated 2 Apr 2025): https://khelnow.com/football/2022-12-world-football-lionel-messi-trophies-individual
-- Al Jazeera: Messi, Inter Miami defeat Vancouver to win first MLS Cup title (7 Dec 2025): https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title
-- MLSsoccer.com: Lionel Messi player page: https://www.mlssoccer.com/players/lionel-messi/
-- UEFA.com: Ballon d'Or laureates (26 Oct 2026): https://www.uefa.com/ballondor/news/0292-1c27056169a7-bc88d1fdba43-1000--ballon-d-or-laureates-who-has-won-football-s-most-prestig
-- Inside FIFA: The Best FIFA Men's Player in stats (8 Jan 2022): https://inside.fifa.com/news/the-best-fifa-mens-player-in-stats
-- Wikipedia: FIFA World Player of the Year: https://en.wikipedia.org/wiki/FIFA_World_Player_of_the_Year
-- Wikipedia: The Best FIFA Men's Player: https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player
-- ESPN: Messi beats Haaland to Best FIFA men's award (15 Jan 2024): https://global.espn.com/football/story/_/id/39315385/lionel-messi-beats-erling-haaland-best-fifa-men-award
-- Al Jazeera: Messi edges Haaland at FIFA awards (16 Jan 2024): https://www.aljazeera.com/sports/2024/1/16/messi-fifa-best-award-bonmati-2023
-- ESPN: European Golden Boot winners list (26 May 2025): https://global.espn.com/soccer/story/_/id/41177877/who-won-most-golden-boots-european-winners-list
-- Guinness World Records: Most European Golden Shoe wins: https://www.guinnessworldrecords.com/world-records/595514-most-wins-of-the-european-golden-shoe-award
-- FC Barcelona: Messi receives 2020/21 Pichichi (29 Nov 2021): https://www.fcbarcelona.com/en/news/2377471/leo-messi-receives-202021-pichichi-trophy
-- Guinness World Records: Most Pichichi Trophy wins: https://www.guinnessworldrecords.com/world-records/624199-most-wins-of-the-la-liga-top-scorer-award-pichichi-trophy
-- ESPN/Reuters: Messi wins Laureus Sportsman of the Year (8 May 2023): https://global.espn.com/football/story/_/id/37638680/lionel-messi-wins-laureus-sportsman-year-argentina-take-best-team-award
-- Al Jazeera: Messi, Hamilton jointly crowned Laureus sportsman (18 Feb 2020): https://www.aljazeera.com/sports/2020/2/18/messi-hamilton-jointly-crowned-laureus-sportsman-of-the-year
-- UEFA.com: Who has won UEFA Men's Player of the Year? (19 Aug 2019): https://uefa.com/uefachampionsleague/news/0254-0e99d68ce583-a9362a08b3eb-1000--who-has-won-the-uefa-men-s-player-of-the-year-award
-- Wikipedia: UEFA Men's Player of the Year Award: https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award
-- Wikipedia: FIFA World Cup awards: https://en.wikipedia.org/wiki/FIFA_World_Cup_awards
-- beIN SPORTS: Messi makes history with second Golden Ball: https://beinsports.com/en-us/articles-video/messi-makes-history-with-second-golden-ball-2
-- CONMEBOL Copa América: stars of Copa América 2021 (11 Jul 2021): https://copaamerica.com/news/mejor-jugador-goleador-mejor-arquero-los-destacados-de-la-conmebol-copa-america-2021/?lang=en
-- Wikipedia: 2021 Copa América: https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica
-- Wikipedia: IFFHS World's Best Playmaker: https://en.wikipedia.org/wiki/IFFHS_World%27s_Best_Playmaker
-- IFFHS: World's Best Man Playmaker of the Decade 2011–2020 (11 Jan 2021): https://portal.iffhs.com/posts/893
-- MLSsoccer.com: Messi named 2025 MLS MVP (9 Dec 2025): https://www.mlssoccer.com/news/inter-miami-cf-forward-lionel-messi-named-2025-landon-donovan-mls-most-valuable-player-for-second-consecutive-season
-- MLSsoccer.com: Messi wins 2026 MLS Golden Boot: https://www.mlssoccer.com/news/inter-miami-s-lionel-messi-wins-2026-mls-golden-boot-presented-by-audi
-- MLSsoccer.com: Inter Miami win 2024 Supporters' Shield: https://www.mlssoccer.com/news/inter-miami-win-2024-mls-supporters-shield
-- Al Jazeera: Messi double helps Inter Miami clinch Supporters' Shield (3 Oct 2024): https://www.aljazeera.com/sports/2024/10/3/messi-double-helps-inter-miami-edge-columbus-3-2-for-mls-supporters-shield
-- MLSsoccer.com: Messi's 100th Inter Miami goal delivers Campeones Cup: https://www.mlssoccer.com/competitions/campeones-cup/news/lionel-messi-s-100th-inter-miami-goal-delivers-campeones-cup-trophy
-- Yahoo Sports: Messi lifts 48th trophy as Inter Miami win Campeones Cup (17 Sep 2026): https://sports.yahoo.com/articles/lionel-messi-lifts-record-48th-024900408.html
-- RSSSF: Lionel Messi international goals (updated 7 Oct 2026): https://www.rsssf.org/miscellaneous/messi-intlg.html
+- Wikipedia: Lionel Messi (Career statistics, Honours) [Stats]: https://en.wikipedia.org/wiki/Lionel_Messi
+- Wikipedia: List of career achievements by Lionel Messi [Honours]: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
+- StatsCrew: Lionel Messi scoring table [Stats]: https://www.statscrew.com/worldfootball/stats/p-messilio001
+- ESPN: Lionel Messi MLS stats [MLS]: https://www.espn.com/soccer/player/stats/_/id/45843/lionel-messi
+- ESPN: "Lionel Messi hits 900th career goal" (18 Mar 2026) [Stats]: https://www.espn.com/soccer/story/_/id/47220729/
+- ESPN: Lionel Messi career stats, accolades, honors (19 Mar 2026) [Honours]: https://global.espn.com/football/story/_/id/40624256/lionel-messi-soccer-career-stats-accolades-honors
+- ESPN: Who has won the Ballon d'Or? All-time winners list (26 Oct 2026) [Awards]: https://global.espn.com/football/story/_/id/42055052/ballon-dor-winners-list-messi-ronaldo-ronaldinho-more
+- Khel Now: Lionel Messi trophies and individual honours (updated 2 Apr 2025) [Honours]: https://khelnow.com/football/2022-12-world-football-lionel-messi-trophies-individual
+- Al Jazeera: Messi, Inter Miami defeat Vancouver to win first MLS Cup title (7 Dec 2025) [MLS]: https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title
+- MLSsoccer.com: Lionel Messi player page [MLS]: https://www.mlssoccer.com/players/lionel-messi/
+- UEFA.com: Ballon d'Or laureates (26 Oct 2026) [Awards]: https://www.uefa.com/ballondor/news/0292-1c27056169a7-bc88d1fdba43-1000--ballon-d-or-laureates-who-has-won-football-s-most-prestig
+- Inside FIFA: The Best FIFA Men's Player in stats (8 Jan 2022) [Awards]: https://inside.fifa.com/news/the-best-fifa-mens-player-in-stats
+- Wikipedia: FIFA World Player of the Year [Awards]: https://en.wikipedia.org/wiki/FIFA_World_Player_of_the_Year
+- Wikipedia: The Best FIFA Men's Player [Awards]: https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player
+- ESPN: Messi beats Haaland to Best FIFA men's award (15 Jan 2024) [Awards]: https://global.espn.com/football/story/_/id/39315385/lionel-messi-beats-erling-haaland-best-fifa-men-award
+- Al Jazeera: Messi edges Haaland at FIFA awards (16 Jan 2024) [Awards]: https://www.aljazeera.com/sports/2024/1/16/messi-fifa-best-award-bonmati-2023
+- ESPN: European Golden Boot winners list (26 May 2025) [Awards]: https://global.espn.com/soccer/story/_/id/41177877/who-won-most-golden-boots-european-winners-list
+- Guinness World Records: Most European Golden Shoe wins [Awards]: https://www.guinnessworldrecords.com/world-records/595514-most-wins-of-the-european-golden-shoe-award
+- FC Barcelona: Messi receives 2020/21 Pichichi (29 Nov 2021) [Awards]: https://www.fcbarcelona.com/en/news/2377471/leo-messi-receives-202021-pichichi-trophy
+- Guinness World Records: Most Pichichi Trophy wins [Awards]: https://www.guinnessworldrecords.com/world-records/624199-most-wins-of-the-la-liga-top-scorer-award-pichichi-trophy
+- ESPN/Reuters: Messi wins Laureus Sportsman of the Year (8 May 2023) [Awards]: https://global.espn.com/football/story/_/id/37638680/lionel-messi-wins-laureus-sportsman-year-argentina-take-best-team-award
+- Al Jazeera: Messi, Hamilton jointly crowned Laureus sportsman (18 Feb 2020) [Awards]: https://www.aljazeera.com/sports/2020/2/18/messi-hamilton-jointly-crowned-laureus-sportsman-of-the-year
+- UEFA.com: Who has won UEFA Men's Player of the Year? (19 Aug 2019) [Awards]: https://uefa.com/uefachampionsleague/news/0254-0e99d68ce583-a9362a08b3eb-1000--who-has-won-the-uefa-men-s-player-of-the-year-award
+- Wikipedia: UEFA Men's Player of the Year Award [Awards]: https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award
+- Wikipedia: FIFA World Cup awards [Awards]: https://en.wikipedia.org/wiki/FIFA_World_Cup_awards
+- beIN SPORTS: Messi makes history with second Golden Ball [Awards]: https://beinsports.com/en-us/articles-video/messi-makes-history-with-second-golden-ball-2
+- CONMEBOL Copa América: stars of Copa América 2021 (11 Jul 2021) [Awards]: https://copaamerica.com/news/mejor-jugador-goleador-mejor-arquero-los-destacados-de-la-conmebol-copa-america-2021/?lang=en
+- Wikipedia: 2021 Copa América [Awards]: https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica
+- Wikipedia: IFFHS World's Best Playmaker [Awards]: https://en.wikipedia.org/wiki/IFFHS_World%27s_Best_Playmaker
+- IFFHS: World's Best Man Playmaker of the Decade 2011–2020 (11 Jan 2021) [Awards]: https://portal.iffhs.com/posts/893
+- MLSsoccer.com: Messi named 2025 MLS MVP (9 Dec 2025) [MLS]: https://www.mlssoccer.com/news/inter-miami-cf-forward-lionel-messi-named-2025-landon-donovan-mls-most-valuable-player-for-second-consecutive-season
+- MLSsoccer.com: Messi wins 2026 MLS Golden Boot [MLS]: https://www.mlssoccer.com/news/inter-miami-s-lionel-messi-wins-2026-mls-golden-boot-presented-by-audi
+- MLSsoccer.com: Inter Miami win 2024 Supporters' Shield [MLS]: https://www.mlssoccer.com/news/inter-miami-win-2024-mls-supporters-shield
+- Al Jazeera: Messi double helps Inter Miami clinch Supporters' Shield (3 Oct 2024) [MLS]: https://www.aljazeera.com/sports/2024/10/3/messi-double-helps-inter-miami-edge-columbus-3-2-for-mls-supporters-shield
+- MLSsoccer.com: Messi's 100th Inter Miami goal delivers Campeones Cup [MLS]: https://www.mlssoccer.com/competitions/campeones-cup/news/lionel-messi-s-100th-inter-miami-goal-delivers-campeones-cup-trophy
+- Yahoo Sports: Messi lifts 48th trophy as Inter Miami win Campeones Cup (17 Sep 2026) [MLS]: https://sports.yahoo.com/articles/lionel-messi-lifts-record-48th-024900408.html
+- RSSSF: Lionel Messi international goals (updated 7 Oct 2026) [Internationals]: https://www.rsssf.org/miscellaneous/messi-intlg.html
+- Qatar Tribune: 'Messi has conquered his final peak and shaken hands with paradise' (20 Dec 2022) [Quotes]: https://qatar-tribune.com/article/39931/sports/messi-has-conquered-his-final-peak-and-shaken-hands-with-paradise
+- Planet Football: Peter Drury on Lionel Messi's World Cup glory (18 Dec 2022) [Quotes]: https://www.planetfootball.com/videos/lionel-messi-peter-drury-world-cup-final-final-peak-spine-tingling-commentary
+- SPORTbible: Peter Drury's commentary for Lionel Messi finally winning the World Cup (18 Dec 2022) [Quotes]: https://www.sportbible.com/football/lionel-messi-world-cup-final-commentary-025356-20221218
+- Sports Illustrated: One year ago: Messi torched Boateng with Champions League goal (6 May 2016) [Quotes]: https://www.si.com/soccer/2016/05/06/messi-boateng-goal-champions-league-barcelona-bayern
+- Planet Football: 11 of Martin Tyler's greatest pieces of commentary (17 Jun 2023) [Quotes]: https://www.planetfootball.com/quick-reads/martin-tyler-greatest-pieces-commentary-martial-aguero-macheda
+- Planet Football: Seven of Ray Hudson's best pieces of commentary about Lionel Messi (14 Jul 2020) [Quotes]: https://www.planetfootball.com/quick-reads/seven-of-ray-hudsons-best-pieces-of-commentary-about-lionel-messi
+- Paste Magazine: Hudson and Phil's El Clasico Messi Call Excerpts, Ranked (28 Apr 2017) [Quotes]: https://pastemagazine.com/soccer/hudson-and-phils-el-clasico-messi-call-excerpts-ra
+- Guinness World Records: Most football goals scored in a calendar year [Captions]: https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year
+- ESPN: Recapping Messi's record-breaking 2012 (30 May 2014) [Captions]: https://www.espn.com/soccer/story/_/id/37387746/recapping-messi-record-breaking-2012
+- Planet Football: Barcelona's XI from the MSN trio's last game together in 2017 (9 Jan 2025) [Captions]: https://www.planetfootball.com/barcelona/barcelona-messi-neymar-suarez-last-game-together-2017-revisited-where-now
+- 90min: When Lionel Messi, Neymar and Luis Suarez fired Barcelona to the Champions League (6 Jun 2021) [Captions]: https://www.90min.com/posts/when-lionel-messi-neymar-and-luis-suarez-fired-barcelona-to-the-champions-league
+- Photos and signature: signature reproduced for tribute purposes; photo sources are recorded in PHOTO_CREDITS (src/data/photos.js), credits still being added.
 
 To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
 
@@ -228,10 +243,23 @@ Section 06, right after the Visual Log's World Cup photo. Rule: a quote is shown
 | --- | --- | --- |
 | "Lionel Messi has conquered his final peak. Lionel Messi has shaken hands with paradise. The little boy from Rosario, Santa Fe, has just pitched up in heaven. He climbs into a galaxy of his own." | Peter Drury, 2022 FIFA World Cup final, after Montiel's penalty | Sentences 1–2: Planet Football (exact) + Qatar Tribune. Sentences 3–4: SPORTbible (exact) + Qatar Tribune. Qatar Tribune prints all four with small typos ("pick", "Sante Fe", "into galaxy"). |
 | "It's absolutely world class!" | Martin Tyler, Barcelona v Bayern Munich, Champions League semi-final, 6 May 2015 | Sports Illustrated ("It's astonishing! It's absolutely world-class!") + Planet Football ("…that's ASTONISHING! IT'S ABSOLUTELY WORLD CLASS"). Only the words both print are shown. |
+| "…sinks his flaming spear into the hearts of Real Madrid." | Ray Hudson, Real Madrid v Barcelona, El Clásico, Santiago Bernabéu, 23 April 2017 | Planet Football ("The menacing man arrives and sinks his flaming spear…") + Paste Magazine ("Again, the medicine man arrives, and sinks his flaming spear…"). The opening words differ, so only the identical part is shown, next to the log-07 photo. |
 
-**Searched, not shown** (no wording found in two sources): Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 (free kick), Ecuador v Argentina 2017 (hat-trick). A Ray Hudson line on El Clásico 2017 ("…sinks his flaming spear into the hearts of Real Madrid") appears in Planet Football and Paste Magazine with different opening words; it is not one of the requested moments and is not shown.
+**Searched, not shown** (no wording found in two sources): Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 (free kick), Ecuador v Argentina 2017 (hat-trick). The Ray Hudson El Clásico 2017 line was added later at the owner's request (see the table).
 
-Design: a giant grana quote mark, the Drury call in large blau display type with one sentence per line rising out of a mask (no low-opacity text, so contrast holds throughout), and Tyler's call in a blau card. Reduced motion: shown in full.
+Design: a giant grana quote mark, the Drury call in large blau display type with one sentence per line rising out of a mask (no low-opacity text, so contrast holds throughout), and the Tyler and Hudson calls in blau cards (Hudson's next to the log-07 photo). Reduced motion: shown in full.
+
+## Sources section
+
+Big "SOURCES" title, a "Verified status · Stats as of … · Checked …" badge with a status square, and the rule sentence with a grana bar on the left. Then numbered cards (01–49) in the shot map's style (square corners, blau top rule, no soft shadow): domain in small mono, the source title, one specific sentence about what was taken from it, a topic tag (Stats, Honours, Awards, MLS, Internationals, Quotes, Captions) and ↗. Everything comes from `SOURCES` in `src/data/messi.js` (48 unique URLs: data, quotes and the Visual Log caption facts: Guinness + ESPN for 91 goals in 2012, Planet Football + 90min for MSN). Card 49 is "Photos and signature": "Signature reproduced for tribute purposes", and the photo sources are recorded per photo in the project while credits are still being added (no link, nothing invented).
+
+Performance: each card uses `content-visibility: auto` with a size estimate a little taller than any real card, so the ~50 cards at the end of the page are not laid out until they get near the viewport (and a skipped card never overflows into the footer).
+
+## Signature
+
+`public/photos/messi-signature.png` (330×250, git-ignored, not shipped) is vectorised by `npm run signature` ([`scripts/vectorize-signature.mjs`](scripts/vectorize-signature.mjs)): alpha → 4× upscale → threshold → potrace (specks under 40 px² dropped) → `src/data/signature.js` (one compound path for the fill, drawn with `fill-rule="evenodd"` so loops stay open, plus each contour on its own, ordered left to right). `potrace` (GPL-2.0) is a devDependency used only by that script; nothing from it is shipped.
+
+In the closing block it is white on grana, about 26 rem wide. When it enters the viewport it is written on once (≈ 3 s): thick mask strokes follow each contour and reveal the fill, a thin gold-light nib traces ahead and fades out. Paths use `pathLength="1"`, so the hidden start needs no measuring; the path data is a separate 8 KB (gzip) chunk loaded only when the closing section is about one screen away. The SVG is `aria-hidden`, with no "signed by" text. Reduced motion: shown complete.
 
 ## Architecture
 
@@ -280,7 +308,7 @@ Motion reused from the base: the iris-aperture preloader with a GSAP counter, Le
 
 - Full keyboard use: skip link, section links move focus, chart bars use roving focus (arrow keys, Home/End) with a live readout and a table alternative, filters are `aria-pressed` buttons, and the shot map canvas is focusable (arrows aim, Shift for bigger steps, Enter shoots).
 - `prefers-reduced-motion: reduce`: no preloader, no Lenis smooth scroll, no pinning or scroll/entrance animations, no marquee or grain animation, the 3D ball renders one static frame (no rotation, no cursor follow), instant shot replay.
-- AA contrast for all text: ink ≈ 17:1, muted ≈ 7:1, blau ≈ 8.4:1, grana ≈ 7.8:1 on white; white ≈ 8.4:1 on blau and ≈ 7.4:1 on grana; gold only on blau (≈ 4.65:1) or as large text on grana (≈ 4.4:1). Lighthouse colour-contrast audit: 100.
+- AA contrast for all text: ink ≈ 17.8:1, muted ≈ 7.6:1, blau ≈ 11.7:1, grana ≈ 7.8:1, grana-dark ≈ 10.2:1, cta ≈ 6.3:1 on white; white ≈ 11.7:1 on blau and ≈ 7.8:1 on grana; gold only on blau (≈ 6.5:1) or as large text on grana (≈ 4.4:1). Rechecked after the blau change (#0018B4) across blocks, charts, shot map, chips and quotes; Lighthouse colour-contrast audit passes.
 - Responsive down to 390px with no horizontal scroll.
 
 ## Embedding
@@ -294,6 +322,10 @@ npm install
 npm run dev       # http://localhost:5174
 npm run build
 npm run preview
+npm run photos       # slot photos -> AVIF + WebP
+npm run photos:hero  # hero cutout
+npm run photos:log   # Visual Log centre photo
+npm run signature    # signature PNG -> src/data/signature.js
 ```
 
 ## Credits
