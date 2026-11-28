@@ -1,0 +1,110 @@
+# MESSI 10 · A fan tribute
+
+A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vectors and verified numbers. **No photos, no logos, no crests**, and no affiliation:
+
+> Fan tribute. Not affiliated with Lionel Messi, any club, federation, or sponsor.
+
+## Concept
+
+- **Hero:** full-viewport kinetic "LIONEL / MESSI" with a giant outlined "10", abstract albiceleste stripes and a vector pitch, animated on load and on scroll.
+- **01 Career telemetry:** league goals per season (Barcelona → Paris Saint-Germain → Inter Miami) as an animated bar chart with a live readout, a table view and all-competition totals with count-up numbers.
+- **02 Trophy timeline:** Ballon d'Or, World Cup, Copa América, league titles, Champions League and Inter Miami honours, by year, with filters.
+- **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
+- **Closing:** "Gracias, 10", the full source list, credits and the disclaimer.
+
+Identity: albiceleste. Sky blue `#75AADB` and white on a deep night blue, gold only for trophy markers. Tokens live in the `@theme` block of [`src/index.css`](src/index.css).
+
+## Data and sources
+
+**Stats as of 21 November 2026** (latest match covered). Sources checked on **28 November 2026**.
+
+Rule: a number is shown only when **at least two independent sources agree**. Anything that could not be matched is not shown and is listed on the page under "Not shown, on purpose". No results were guessed.
+
+| Data | Sources that agree |
+| --- | --- |
+| League apps + goals per season, Barcelona 2004–05 to PSG 2022–23 | Wikipedia (Career statistics) · StatsCrew |
+| MLS goals 2023–2026 | Wikipedia · ESPN MLS stats (2026 also MLSsoccer.com: "league-best 26 goals") |
+| MLS apps 2025 (28) and 2026 (31) | Wikipedia · ESPN (2025: ESPN article "29 goals in 28 regular-season games"; 2026: 29 starts + 2 sub) |
+| All-competition totals: Barcelona 672 in 778, PSG 32 in 75, Inter Miami 2024 23 in 25, 2025 43 in 49 | Wikipedia · ESPN "900th career goal" (18 Mar 2026) |
+| Ballon d'Or 2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023 | Wikipedia (List of career achievements) · ESPN Ballon d'Or winners list (26 Oct 2026) |
+| La Liga ×10, Champions League ×4, Ligue 1 ×2 (seasons) | Wikipedia · Khel Now (2 Apr 2025) · ESPN honours counts (19 Mar 2026) |
+| World Cup 2022, Copa América 2021 and 2024 | Wikipedia · Khel Now · ESPN honours counts |
+| Leagues Cup 2023 | Wikipedia · ESPN "900th career goal" |
+| MLS Cup 2025 | Wikipedia · Al Jazeera (7 Dec 2025) · ESPN honours counts |
+
+Source URLs:
+
+- Wikipedia, Lionel Messi: https://en.wikipedia.org/wiki/Lionel_Messi
+- Wikipedia, List of career achievements by Lionel Messi: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
+- StatsCrew, Lionel Messi: https://www.statscrew.com/worldfootball/stats/p-messilio001
+- ESPN, Lionel Messi MLS stats: https://www.espn.com/soccer/player/stats/_/id/45843/lionel-messi
+- ESPN, "Lionel Messi hits 900th career goal": https://www.espn.com/soccer/story/_/id/47220729/
+- ESPN, career stats, accolades, honors: https://global.espn.com/football/story/_/id/40624256/lionel-messi-soccer-career-stats-accolades-honors
+- ESPN, Ballon d'Or winners list: https://global.espn.com/football/story/_/id/42055052/ballon-dor-winners-list-messi-ronaldo-ronaldinho-more
+- Khel Now, Messi trophies: https://khelnow.com/football/2022-12-world-football-lionel-messi-trophies-individual
+- Al Jazeera, MLS Cup 2025: https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title
+- MLSsoccer.com, Lionel Messi: https://www.mlssoccer.com/players/lionel-messi/
+
+**Not shown, and why:**
+
+- **Assists.** The sources that could be checked disagree for most seasons (different counting rules; one source has gaps), so no assist numbers are shown.
+- **Inter Miami career total and overall career total.** The two sources cover different dates.
+- **Inter Miami league apps 2023 and 2024.** Only one source lists them.
+- Transfermarkt, FBref, Britannica and worldfootball.net could not be used: they block automated access.
+
+To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
+
+## Architecture
+
+```
+src/
+  main.jsx                   fonts (Fontsource, latin subset) + CSS entry
+  App.jsx                    sections, Lenis smooth scroll on the GSAP ticker, anchor links with focus
+  index.css                  Tailwind v4 @theme tokens, base styles, reduced-motion overrides
+  data/messi.js              all numbers, with source ids per entry; SOURCES list; STATS_AS_OF
+  lib/motion.js              prefers-reduced-motion helpers
+  components/
+    Loader.jsx               iris preloader (GSAP counter ring, mask opens onto the page)
+    Nav.jsx                  skip link + section nav
+    Hero.jsx                 kinetic headline, giant 10, stripes, pitch (GSAP + ScrollTrigger)
+    PitchPattern.jsx         hand-drawn SVG pitch
+    CareerTelemetry.jsx      bar chart (keyboard roving focus), readout, table view, count-ups
+    TrophyTimeline.jsx       filterable timeline (framer-motion whileInView)
+    ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
+    Closing.jsx              closing, sources, credits
+    Footer.jsx               disclaimer
+```
+
+Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-motion. A small Vite plugin in `vite.config.js` preloads the three above-the-fold font files, so the font swap does not shift the hero.
+
+Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
+
+## Accessibility
+
+- Full keyboard use: skip link, section links move focus, chart bars use roving focus (arrow keys, Home/End) with a live readout and a table alternative, filters are `aria-pressed` buttons, and the shot map canvas is focusable (arrows aim, Shift for bigger steps, Enter shoots).
+- `prefers-reduced-motion: reduce`: no preloader, no Lenis, no scroll or entrance animations, instant shot replay.
+- AA contrast for all text (sky blue on night ≈ 7.6:1, muted text ≈ 8:1).
+- Responsive down to 390px with no horizontal scroll.
+
+## Embedding
+
+`vercel.json` sends `Content-Security-Policy: frame-ancestors 'self' https://leon-trueman.vercel.app http://localhost:3000`, so the portfolio can show it in a click-to-load iframe.
+
+## Development
+
+```bash
+npm install
+npm run dev       # http://localhost:5174
+npm run build
+npm run preview
+```
+
+## Credits
+
+- Based on [FerrelHD/leclerc-redline](https://github.com/FerrelHD/leclerc-redline), used with permission. Only source code was imported; no images, video, audio or fonts from the base are in this repository or its history. All F1, driver and team content was removed.
+- Fonts: Big Shoulders Display, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1) via Fontsource.
+- All graphics are hand-made SVG/Canvas and type. No photos, logos or crests.
+
+## License
+
+Not set (base code by FerrelHD, used with permission).
