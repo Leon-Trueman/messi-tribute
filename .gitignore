@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Unoptimised photo originals (used only by `npm run photos:hero`, never committed or shipped)
+public/photos/messi-hero.png
