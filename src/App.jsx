@@ -10,6 +10,8 @@ import TrophyTimeline from './components/TrophyTimeline';
 import ShotMap from './components/ShotMap';
 import Closing from './components/Closing';
 import Footer from './components/Footer';
+import Marquee from './components/Marquee';
+import ScrollStory from './components/ScrollStory';
 import { prefersReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,9 +64,26 @@ export default function App() {
     };
     document.addEventListener('click', onClick);
 
+    // Section titles: clip reveal + rise on scroll.
+    const titles = gsap.utils.toArray('main section h2.display');
+    const reveals = titles.map((el) =>
+      gsap.fromTo(
+        el,
+        { clipPath: 'inset(0 0 100% 0)', yPercent: 30 },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          yPercent: 0,
+          duration: 0.9,
+          ease: 'power4.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        },
+      ),
+    );
+
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     return () => {
+      reveals.forEach((t) => t.kill());
       document.removeEventListener('click', onClick);
       lenis.off('scroll', ScrollTrigger.update);
       gsap.ticker.remove(raf);
@@ -77,10 +96,16 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={!loading} />
-        <CareerTelemetry />
-        <TrophyTimeline />
-        <ShotMap />
-        <Closing />
+        {/* slides over the pinned hero */}
+        <div className="slide-panel relative z-10 rounded-t-[2rem] bg-night sm:rounded-t-[3rem]">
+          <Marquee />
+          <ScrollStory />
+          <CareerTelemetry />
+          <Marquee reverse outline />
+          <TrophyTimeline />
+          <ShotMap />
+          <Closing />
+        </div>
       </main>
       <Footer />
       {loading && <Loader onDone={done} />}
