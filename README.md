@@ -10,7 +10,8 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 - **Marquee:** "BARCELONA · PARIS · MIAMI · ARGENTINA · 10", text only, skewing with scroll speed.
 - **Scroll story:** a pinned section where giant chapter words (Barcelona, Paris, Miami, 8× Ballon d'Or) slide horizontally and scale in as you scroll.
 - **01 Career telemetry:** league goals per season (Barcelona → Paris Saint-Germain → Inter Miami) as an animated bar chart with a live readout, a table view and all-competition totals with count-up numbers.
-- **02 Trophy timeline:** Ballon d'Or, World Cup, Copa América, league titles, Champions League and Inter Miami honours, by year, with filters.
+- **Honours at a glance:** count-up summary cards: total team trophies, total individual awards, Ballon d'Or, European Golden Shoe, The Best FIFA Men's Player, Pichichi (all counted from the verified lists).
+- **02 Honours timeline:** two tabs, "Team trophies" and "Individual awards", each filterable by type, by year.
 - **03 Abstract shot map:** a Canvas half pitch with a generated set of shots, clearly labelled **illustrative (not real match data)**. Visitors can take their own shot with the mouse or keyboard and get the distance and goal angle (plain geometry).
 - **Closing:** "Gracias, 10", the full source list (plus photo credits when photos are present), and the disclaimer in the footer. The base-code credit lives in this README only.
 
@@ -30,41 +31,124 @@ The Pantone blau and grana reach only ≈ 2.3:1 on the dark background, so they 
 
 ## Data and sources
 
-**Stats as of 21 November 2026** (latest match covered). Sources checked on **28 November 2026**.
+**Stats as of 21 November 2026** (latest match covered). All sources checked on **28 November 2026**.
 
-Rule: a number is shown only when **at least two independent sources agree**. Anything that could not be matched is not shown and is listed on the page under "Not shown, on purpose". No results were guessed.
+Rule: a number or honour is shown only when **at least two independent sources agree** (Wikipedia pages count as one source together). Anything that could not be matched is not shown and is listed on the page under "Not shown, on purpose". No results were guessed. Each entry in [`src/data/messi.js`](src/data/messi.js) carries the ids of the sources that confirm it.
+
+### Statistics
 
 | Data | Sources that agree |
 | --- | --- |
 | League apps + goals per season, Barcelona 2004–05 to PSG 2022–23 | Wikipedia (Career statistics) · StatsCrew |
-| MLS goals 2023–2026 | Wikipedia · ESPN MLS stats (2026 also MLSsoccer.com: "league-best 26 goals") |
-| MLS apps 2025 (28) and 2026 (31) | Wikipedia · ESPN (2025: ESPN article "29 goals in 28 regular-season games"; 2026: 29 starts + 2 sub) |
+| MLS goals 2023–2026 | Wikipedia · ESPN MLS stats (2026 also MLSsoccer.com) |
+| MLS apps 2025 (28) and 2026 (31) | Wikipedia · ESPN |
 | All-competition totals: Barcelona 672 in 778, PSG 32 in 75, Inter Miami 2024 23 in 25, 2025 43 in 49 | Wikipedia · ESPN "900th career goal" (18 Mar 2026) |
-| Ballon d'Or 2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023 | Wikipedia (List of career achievements) · ESPN Ballon d'Or winners list (26 Oct 2026) |
-| La Liga ×10, Champions League ×4, Ligue 1 ×2 (seasons) | Wikipedia · Khel Now (2 Apr 2025) · ESPN honours counts (19 Mar 2026) |
-| World Cup 2022, Copa América 2021 and 2024 | Wikipedia · Khel Now · ESPN honours counts |
-| Leagues Cup 2023 | Wikipedia · ESPN "900th career goal" |
-| MLS Cup 2025 | Wikipedia · Al Jazeera (7 Dec 2025) · ESPN honours counts |
 
-Source URLs:
+### Team trophies (40)
 
-- Wikipedia, Lionel Messi: https://en.wikipedia.org/wiki/Lionel_Messi
-- Wikipedia, List of career achievements by Lionel Messi: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
-- StatsCrew, Lionel Messi: https://www.statscrew.com/worldfootball/stats/p-messilio001
-- ESPN, Lionel Messi MLS stats: https://www.espn.com/soccer/player/stats/_/id/45843/lionel-messi
-- ESPN, "Lionel Messi hits 900th career goal": https://www.espn.com/soccer/story/_/id/47220729/
-- ESPN, career stats, accolades, honors: https://global.espn.com/football/story/_/id/40624256/lionel-messi-soccer-career-stats-accolades-honors
-- ESPN, Ballon d'Or winners list: https://global.espn.com/football/story/_/id/42055052/ballon-dor-winners-list-messi-ronaldo-ronaldinho-more
-- Khel Now, Messi trophies: https://khelnow.com/football/2022-12-world-football-lionel-messi-trophies-individual
-- Al Jazeera, MLS Cup 2025: https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title
-- MLSsoccer.com, Lionel Messi: https://www.mlssoccer.com/players/lionel-messi/
+| Trophy | Years / seasons | Sources |
+| --- | --- | --- |
+| La Liga ×10 | 2004–05, 2005–06, 2008–09, 2009–10, 2010–11, 2012–13, 2014–15, 2015–16, 2017–18, 2018–19 | Wikipedia · Khel Now · ESPN (count) |
+| Copa del Rey ×7 | 2008–09, 2011–12, 2014–15, 2015–16, 2016–17, 2017–18, 2020–21 | Wikipedia · Khel Now |
+| UEFA Champions League ×4 | 2005–06, 2008–09, 2010–11, 2014–15 | Wikipedia · Khel Now · ESPN (count) |
+| UEFA Super Cup ×3 | 2009, 2011, 2015 | Wikipedia · Khel Now |
+| FIFA Club World Cup ×3 | 2009, 2011, 2015 | Wikipedia · Khel Now |
+| Ligue 1 ×2 | 2021–22, 2022–23 | Wikipedia · Khel Now · ESPN (count) |
+| Trophée des Champions ×1 | 2022 (Khel Now labels it 2022–23, the same edition) | Wikipedia · Khel Now |
+| Leagues Cup ×1 | 2023 | Wikipedia · Khel Now · ESPN |
+| Supporters' Shield ×1 | 2024 | Wikipedia · MLSsoccer.com · Al Jazeera |
+| MLS Cup ×1 | 2025 | Wikipedia · Al Jazeera · ESPN (count) |
+| Campeones Cup ×1 | 2026 | Wikipedia · MLSsoccer.com · Yahoo Sports |
+| FIFA World Cup ×1 | 2022 | Wikipedia · Khel Now · ESPN (count) |
+| Copa América ×2 | 2021, 2024 | Wikipedia · Khel Now · ESPN (count) |
+| Finalissima ×1 | 2022 | Wikipedia · Khel Now |
+| Olympic gold (Argentina U23) ×1 | 2008 | Wikipedia · Khel Now |
+| FIFA U-20 World Cup (Argentina U20) ×1 | 2005 | Wikipedia · Khel Now |
 
-**Not shown, and why:**
+### Individual awards (42)
 
-- **Assists.** The sources that could be checked disagree for most seasons (different counting rules; one source has gaps), so no assist numbers are shown.
-- **Inter Miami career total and overall career total.** The two sources cover different dates.
-- **Inter Miami league apps 2023 and 2024.** Only one source lists them.
-- Transfermarkt, FBref, Britannica and worldfootball.net could not be used: they block automated access.
+| Award | Years / seasons | Sources |
+| --- | --- | --- |
+| Ballon d'Or ×8 | 2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023 | Wikipedia · ESPN · UEFA.com |
+| FIFA World Player of the Year ×1 | 2009 | Wikipedia · Inside FIFA |
+| The Best FIFA Men's Player ×3 | 2019, 2022, 2023 | Wikipedia · ESPN (15 Jan 2024) · Al Jazeera (2023) · Inside FIFA (2019) |
+| European Golden Shoe ×6 | 2009–10, 2011–12, 2012–13, 2016–17, 2017–18, 2018–19 | Wikipedia · ESPN · Guinness World Records |
+| Pichichi (La Liga top scorer) ×8 | 2009–10, 2011–12, 2012–13, 2016–17, 2017–18, 2018–19, 2019–20, 2020–21 | Wikipedia · FC Barcelona · Guinness World Records |
+| Laureus World Sportsman of the Year ×2 | 2020 (shared with Lewis Hamilton), 2023 | ESPN/Reuters · Al Jazeera |
+| UEFA Men's Player of the Year ×2 | 2010–11, 2014–15 | UEFA.com · Wikipedia |
+| FIFA World Cup Golden Ball ×2 | 2014, 2022 | Wikipedia · beIN SPORTS |
+| Copa América Best Player ×1 | 2021 (joint with Neymar per Wikipedia) | CONMEBOL Copa América · Wikipedia |
+| Copa América top scorer ×1 | 2021 (shared with Luis Díaz) | CONMEBOL Copa América · Wikipedia |
+| IFFHS World's Best Playmaker ×3 | 2015, 2017, 2019 | Wikipedia · IFFHS |
+| IFFHS Playmaker of the Decade ×1 | 2011–2020 (announced 2021) | IFFHS · Wikipedia |
+| MLS MVP ×2 | 2024, 2025 | MLSsoccer.com · Wikipedia |
+| MLS Golden Boot ×2 | 2025, 2026 | MLSsoccer.com · Wikipedia (2025 also ESPN) |
+
+### How the summary cards are counted
+
+The numbers in "Honours at a glance" are **computed in code** (`summary` in `src/data/messi.js`) from the verified lists above. They are never copied from an article.
+
+- **Total team trophies = 40**: every entry in `teamTrophies`, one per title won, club and national team, including the Olympic gold (U23) and the U-20 World Cup. By type: League titles 12 + Domestic cups 8 + Champions League 4 + Super Cup & Club World Cup 6 + Inter Miami cups 4 + Argentina 6.
+- **Total individual awards = 42**: every entry in `individualAwards`, one per award per year. By type: Ballon d'Or 8 + FIFA player awards 4 + European Golden Shoe 6 + Pichichi 8 + Laureus 2 + UEFA Player of the Year 2 + Tournament awards 4 + IFFHS 4 + MLS awards 4.
+- Ballon d'Or 8, European Golden Shoe 6, The Best FIFA Men's Player 3, Pichichi 8: entries of that type.
+
+Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and Yahoo Sports (Sept 2026): the **Supercopa de España** titles are left out because the two sources disagree on their number and years. Adding a title means adding a verified entry; the totals update by themselves.
+
+### Not shown, and why
+
+- Assists (career, per club, per season): the sources disagree or cover different dates (Wikipedia lists 428 official assists without a date; ESPN gave 303 club assists in June 2023), so no assist numbers are shown.
+- Career goals and goals + assists: Wikipedia (937, November 2026) and ESPN (900, March 2026) cover different dates.
+- Senior Argentina caps and goals: Wikipedia says 208 caps / 126 goals (final cap 6 October 2026), RSSSF says 207 / 125 (updated 7 October 2026 but missing that match). They differ by one match.
+- Hat-tricks: only Wikipedia gives a total (62 career, 11 international).
+- Inter Miami career totals: the two sources cover different dates.
+- League appearances for Inter Miami 2023 and 2024: only one source lists them.
+- Supercopa de España (Barcelona): Wikipedia lists 7 years, Khel Now lists 8, and the years differ between them, so none is counted.
+- IFFHS World's Best Player 2022, IFFHS Best Playmaker 2016 and 2022: only Wikipedia lists them (the IFFHS post lists 2015, 2017, 2017 and 2019).
+- IFFHS Best Player of the Decade and IFFHS goal-scorer awards: no second source could be read.
+- MLS Cup MVP 2025: listed on Wikipedia, but the MLS release does not name it.
+- World Cup Silver Ball 2026: only one Wikipedia sentence mentions it.
+- Copa América Best Player 2015, La Liga player awards, Golden Boy and other awards: only one source could be checked.
+- Transfermarkt, FBref, Britannica, worldfootball.net and Squawka could not be used: they block automated access. Some news pages (Goal.com, Fox Sports, BeSoccer, Legit.ng, LatestLY) returned errors.
+
+### Source list
+
+- Wikipedia: Lionel Messi (Career statistics, Honours): https://en.wikipedia.org/wiki/Lionel_Messi
+- Wikipedia: List of career achievements by Lionel Messi: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
+- StatsCrew: Lionel Messi scoring table: https://www.statscrew.com/worldfootball/stats/p-messilio001
+- ESPN: Lionel Messi MLS stats: https://www.espn.com/soccer/player/stats/_/id/45843/lionel-messi
+- ESPN: "Lionel Messi hits 900th career goal" (18 Mar 2026): https://www.espn.com/soccer/story/_/id/47220729/
+- ESPN: Lionel Messi career stats, accolades, honors (19 Mar 2026): https://global.espn.com/football/story/_/id/40624256/lionel-messi-soccer-career-stats-accolades-honors
+- ESPN: Who has won the Ballon d'Or? All-time winners list (26 Oct 2026): https://global.espn.com/football/story/_/id/42055052/ballon-dor-winners-list-messi-ronaldo-ronaldinho-more
+- Khel Now: Lionel Messi trophies and individual honours (updated 2 Apr 2025): https://khelnow.com/football/2022-12-world-football-lionel-messi-trophies-individual
+- Al Jazeera: Messi, Inter Miami defeat Vancouver to win first MLS Cup title (7 Dec 2025): https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title
+- MLSsoccer.com: Lionel Messi player page: https://www.mlssoccer.com/players/lionel-messi/
+- UEFA.com: Ballon d'Or laureates (26 Oct 2026): https://www.uefa.com/ballondor/news/0292-1c27056169a7-bc88d1fdba43-1000--ballon-d-or-laureates-who-has-won-football-s-most-prestig
+- Inside FIFA: The Best FIFA Men's Player in stats (8 Jan 2022): https://inside.fifa.com/news/the-best-fifa-mens-player-in-stats
+- Wikipedia: FIFA World Player of the Year: https://en.wikipedia.org/wiki/FIFA_World_Player_of_the_Year
+- Wikipedia: The Best FIFA Men's Player: https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player
+- ESPN: Messi beats Haaland to Best FIFA men's award (15 Jan 2024): https://global.espn.com/football/story/_/id/39315385/lionel-messi-beats-erling-haaland-best-fifa-men-award
+- Al Jazeera: Messi edges Haaland at FIFA awards (16 Jan 2024): https://www.aljazeera.com/sports/2024/1/16/messi-fifa-best-award-bonmati-2023
+- ESPN: European Golden Boot winners list (26 May 2025): https://global.espn.com/soccer/story/_/id/41177877/who-won-most-golden-boots-european-winners-list
+- Guinness World Records: Most European Golden Shoe wins: https://www.guinnessworldrecords.com/world-records/595514-most-wins-of-the-european-golden-shoe-award
+- FC Barcelona: Messi receives 2020/21 Pichichi (29 Nov 2021): https://www.fcbarcelona.com/en/news/2377471/leo-messi-receives-202021-pichichi-trophy
+- Guinness World Records: Most Pichichi Trophy wins: https://www.guinnessworldrecords.com/world-records/624199-most-wins-of-the-la-liga-top-scorer-award-pichichi-trophy
+- ESPN/Reuters: Messi wins Laureus Sportsman of the Year (8 May 2023): https://global.espn.com/football/story/_/id/37638680/lionel-messi-wins-laureus-sportsman-year-argentina-take-best-team-award
+- Al Jazeera: Messi, Hamilton jointly crowned Laureus sportsman (18 Feb 2020): https://www.aljazeera.com/sports/2020/2/18/messi-hamilton-jointly-crowned-laureus-sportsman-of-the-year
+- UEFA.com: Who has won UEFA Men's Player of the Year? (19 Aug 2019): https://uefa.com/uefachampionsleague/news/0254-0e99d68ce583-a9362a08b3eb-1000--who-has-won-the-uefa-men-s-player-of-the-year-award
+- Wikipedia: UEFA Men's Player of the Year Award: https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award
+- Wikipedia: FIFA World Cup awards: https://en.wikipedia.org/wiki/FIFA_World_Cup_awards
+- beIN SPORTS: Messi makes history with second Golden Ball: https://beinsports.com/en-us/articles-video/messi-makes-history-with-second-golden-ball-2
+- CONMEBOL Copa América: stars of Copa América 2021 (11 Jul 2021): https://copaamerica.com/news/mejor-jugador-goleador-mejor-arquero-los-destacados-de-la-conmebol-copa-america-2021/?lang=en
+- Wikipedia: 2021 Copa América: https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica
+- Wikipedia: IFFHS World's Best Playmaker: https://en.wikipedia.org/wiki/IFFHS_World%27s_Best_Playmaker
+- IFFHS: World's Best Man Playmaker of the Decade 2011–2020 (11 Jan 2021): https://portal.iffhs.com/posts/893
+- MLSsoccer.com: Messi named 2025 MLS MVP (9 Dec 2025): https://www.mlssoccer.com/news/inter-miami-cf-forward-lionel-messi-named-2025-landon-donovan-mls-most-valuable-player-for-second-consecutive-season
+- MLSsoccer.com: Messi wins 2026 MLS Golden Boot: https://www.mlssoccer.com/news/inter-miami-s-lionel-messi-wins-2026-mls-golden-boot-presented-by-audi
+- MLSsoccer.com: Inter Miami win 2024 Supporters' Shield: https://www.mlssoccer.com/news/inter-miami-win-2024-mls-supporters-shield
+- Al Jazeera: Messi double helps Inter Miami clinch Supporters' Shield (3 Oct 2024): https://www.aljazeera.com/sports/2024/10/3/messi-double-helps-inter-miami-edge-columbus-3-2-for-mls-supporters-shield
+- MLSsoccer.com: Messi's 100th Inter Miami goal delivers Campeones Cup: https://www.mlssoccer.com/competitions/campeones-cup/news/lionel-messi-s-100th-inter-miami-goal-delivers-campeones-cup-trophy
+- Yahoo Sports: Messi lifts 48th trophy as Inter Miami win Campeones Cup (17 Sep 2026): https://sports.yahoo.com/articles/lionel-messi-lifts-record-48th-024900408.html
+- RSSSF: Lionel Messi international goals (updated 7 Oct 2026): https://www.rsssf.org/miscellaneous/messi-intlg.html
 
 To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
 
@@ -104,7 +188,8 @@ src/
     ScrollStory.jsx          pinned horizontal giant-type chapters (containerAnimation)
     PitchPattern.jsx         hand-drawn SVG pitch
     CareerTelemetry.jsx      bar chart (keyboard roving focus), readout, table view, count-ups
-    TrophyTimeline.jsx       filterable timeline (framer-motion whileInView)
+    HonoursSummary.jsx       count-up summary cards (totals counted from the verified lists)
+    TrophyTimeline.jsx       honours timeline: Team trophies / Individual awards tabs + type filters
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
     Closing.jsx              closing (optional photo), sources, photo credits
     Footer.jsx               disclaimer
