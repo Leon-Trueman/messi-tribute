@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import Marquee from './components/Marquee';
 import ScrollStory from './components/ScrollStory';
 import HonoursSummary from './components/HonoursSummary';
+import VisualLog from './components/VisualLog';
 import { prefersReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -116,6 +117,7 @@ export default function App() {
           <Marquee reverse outline />
           <TrophyTimeline />
           <ShotMap />
+          <VisualLog />
           <Closing />
         </div>
       </main>

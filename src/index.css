@@ -236,3 +236,67 @@ body::after {
     animation: none !important;
   }
 }
+
+/* Visual Log (zoom parallax). --vl-p goes 1 -> 0 while pinned: the centre frame opens from a
+   small rounded tile to the full frame. clip-path keeps the photo sharp (no upscaled bitmap). */
+.vl-stage {
+  --vl-p: 1;
+  --vl-inset: 20%;
+}
+.vl-frame {
+  clip-path: inset(calc(var(--vl-inset) * var(--vl-p)) round calc(1.25rem * var(--vl-p)));
+}
+.vl-tile {
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+}
+@media (min-width: 640px) {
+  .vl-stage {
+    --vl-inset: 36%;
+  }
+  .vl-tile {
+    left: var(--ld);
+    top: var(--td);
+    width: var(--wd);
+    height: var(--hd);
+  }
+}
+/* Reduced motion: no pin; photo open, tiles in a grid below it. */
+@media (prefers-reduced-motion: reduce) {
+  .vl-stage {
+    --vl-p: 0;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 6rem;
+  }
+  .vl-frame {
+    position: relative;
+    inset: auto;
+    height: min(114.29vw, 100svh);
+  }
+  .vl-tiles {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1.5rem 1rem 0;
+  }
+  .vl-tile {
+    position: static;
+    display: flex !important;
+    width: auto;
+    height: auto;
+    min-height: 7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+  .vl-frame {
+    height: 80svh;
+  }
+  .vl-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 2rem 2rem 0;
+  }
+}
