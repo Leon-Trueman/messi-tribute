@@ -52,7 +52,7 @@ export const PHOTO_ALT = {
   log07: 'Lionel Messi in a Barcelona kit dribbling past Cristiano Ronaldo of Real Madrid',
   log08: 'Lionel Messi in a tuxedo holding two Laureus statuettes',
   log09: 'Lionel Messi in a Barcelona shirt waving and holding up the Golden Shoe',
-  log10: 'Lionel Messi smiling and holding two IFFHS award trophies',
+  log10: "Lionel Messi smiling and holding the IFFHS World's Best Player and Best International Goal Scorer 2022 trophies",
   log11: 'Lionel Messi in an Argentina shirt kissing the World Cup trophy, with the Golden Ball beside him',
 };
 

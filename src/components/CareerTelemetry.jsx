@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { leagueSeasons, clubTotals, notShown, STATS_AS_OF } from '../data/messi';
+import { leagueSeasons, clubTotals, international, notShown, STATS_AS_OF } from '../data/messi';
 import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -207,15 +207,18 @@ export default function CareerTelemetry() {
 
         {/* totals */}
         <h3 className="label mt-16">All competitions</h3>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {clubTotals.map((c) => (
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ...clubTotals,
+            { label: 'Argentina · senior team', detail: `${international.span}, last match ${international.last}`, goals: international.goals, apps: international.caps },
+          ].map((c) => (
             <li key={c.label} className="border-t-2 border-accent bg-card p-5">
               <p className="font-mono text-sm text-fg">{c.label}</p>
               <p className="display mt-3 text-7xl text-accent">
                 <Counter value={c.goals} />
               </p>
               <p className="mt-1 font-mono text-xs text-muted">
-                goals in {c.apps} games · {c.detail}
+                {c.apps == null ? 'goals (appearances not verified in two sources)' : `goals in ${c.apps} games`} · {c.detail}
               </p>
             </li>
           ))}

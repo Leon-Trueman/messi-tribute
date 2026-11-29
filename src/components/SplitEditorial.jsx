@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
-import { clubTotals, teamTrophies } from '../data/messi';
+import { clubTotals, international, teamTrophies } from '../data/messi';
 import { photo } from '../data/photos';
 import Photo from './Photo';
 
@@ -105,6 +105,17 @@ export default function SplitEditorial() {
               <br />
               youth teams included</p>
           </div>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
+            <div>
+              <dt className="label">Caps</dt>
+              <dd className="display text-5xl text-blau sm:text-6xl">{international.caps}</dd>
+            </div>
+            <div>
+              <dt className="label">Goals</dt>
+              <dd className="display text-5xl text-blau sm:text-6xl">{international.goals}</dd>
+            </div>
+          </dl>
+          <p className="mt-2 text-sm text-muted">Senior team, {international.span}. Last match {international.last}.</p>
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {ARG_LIST.map((t) => (
               <li key={t} className="py-2 font-mono text-sm text-fg">

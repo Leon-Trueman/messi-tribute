@@ -25,7 +25,8 @@ const byType = (type, re) => individualAwards.filter((a) => a.type === type && (
 const laureus = byType('laureus');
 const goldenShoe = byType('goldenshoe');
 const playmaker = byType('iffhs', /World's Best Playmaker/);
-const playmakerDecade = byType('iffhs', /Playmaker of the Decade/);
+const iffhsBest = byType('iffhs', /World's Best Player/);
+const iffhsScorer = byType('iffhs', /International Goal Scorer/);
 const goldenBall = byType('tournament', /World Cup Golden Ball/);
 const years = (list) => list.map((a) => a.when).join(' · ');
 const shared = (list) => list.filter((a) => /shared/i.test(a.label)).map((a) => a.when);
@@ -53,9 +54,14 @@ const TILES = [
   { slot: 'log09', year: span(goldenShoe), title: `${goldenShoe.length}× Golden Shoe`, note: 'European Golden Shoe', look: 'light', d: [70, 20, 12, 26] },
   {
     slot: 'log10',
-    year: years(playmaker),
-    title: `${playmaker.length}× IFFHS Playmaker`,
-    note: playmakerDecade.length ? `World's Best Playmaker · Playmaker of the Decade ${playmakerDecade[0].when}` : "World's Best Playmaker",
+    // The photo shows the 2022 Best Player and Best International Goal Scorer trophies.
+    year: [...new Set([...iffhsBest, ...iffhsScorer].map((a) => a.when))].join(' · '),
+    title: 'IFFHS Awards',
+    note: [
+      ...iffhsBest.map((a) => `Best Player ${a.when}`),
+      ...iffhsScorer.map((a) => `Best International Goal Scorer ${a.when}`),
+      `${playmaker.length}× Playmaker (${playmaker.map((a) => a.when).join(', ')})`,
+    ].join(' · '),
     look: 'outline',
     d: [80, 52, 16, 30],
   },

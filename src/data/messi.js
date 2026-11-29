@@ -2,8 +2,8 @@
 // sources agree on it. Anything that could not be matched is left out (or null), never estimated.
 // Sources were checked on CHECKED_ON; see SOURCES for exactly what each one confirmed.
 
-export const STATS_AS_OF = '21 November 2026'; // latest match covered by the sources
-export const CHECKED_ON = '28 November 2026';
+export const STATS_AS_OF = '27 November 2026'; // latest match covered by the sources (MLS playoff exit)
+export const CHECKED_ON = '29 November 2026';
 
 export const SOURCES = [
   {
@@ -11,7 +11,7 @@ export const SOURCES = [
     topic: 'Stats',
     name: 'Wikipedia: Lionel Messi (Career statistics, Honours)',
     url: 'https://en.wikipedia.org/wiki/Lionel_Messi',
-    note: 'Club table "as of match played 21 November 2026": league and all-competition goals per season; honours.',
+    note: 'Club table "as of match played 21 November 2026": league and all-competition goals per season; Argentina 208 caps / 126 goals; honours.',
   },
   {
     id: 'wiki-achievements',
@@ -263,7 +263,133 @@ export const SOURCES = [
     topic: 'Internationals',
     name: 'RSSSF: Lionel Messi international goals (updated 7 Oct 2026)',
     url: 'https://www.rsssf.org/miscellaneous/messi-intlg.html',
-    note: "International goals list, used only to compare caps and goals (not shown: a one-match difference).",
+    note: "International goals list (updated 7 October 2026, 207 caps / 125 goals: the farewell match on 6 October is not in it yet). Not used for the totals.",
+  },
+  {
+    id: 'espn-tracker',
+    topic: 'Stats',
+    name: 'ESPN: Messi tracker: all goals, assists, key moments for Miami, Argentina in 2026 (27 Nov 2026)',
+    url: 'https://www.espn.com/soccer/story/_/id/47978642/lionel-messi-2026-tracker-inter-miami-argentina-games-goals-assists-stats',
+    note: '2026 for club and country up to 27 November: 41 goals (11 for Argentina, so 30 for Inter Miami); 208th and final cap with his 126th goal.',
+  },
+  {
+    id: 'espn-columbus',
+    topic: 'MLS',
+    name: 'ESPN: Columbus eliminates Inter Miami, Messi from MLS playoffs (27 Nov 2026)',
+    url: 'https://www.espn.com/soccer/story/_/id/50617897/columbus-eliminates-inter-miami-messi-mls-playoffs',
+    note: 'Playoff round 1 lost 0–3 (21 Nov) and 0–1 (27 Nov), no Messi goal; 26 MLS goals and the Golden Boot in 2026.',
+  },
+  {
+    id: 'nation-farewell',
+    topic: 'Internationals',
+    name: 'The Nation: Messi caps Argentina career with goal, two assists in emotional farewell (8 Oct 2026)',
+    url: 'https://www.nation.com.pk/08-Oct-2026/messi-caps-argentina-career-goal-two-assists-emotional-farewell',
+    note: 'Last Argentina match, 3–0 v Benin on 6 October 2026: 208 appearances and his 126th international goal.',
+  },
+  {
+    id: 'mundo-iffhs-player',
+    topic: 'Awards',
+    name: "Mundo Albiceleste: Messi named IFFHS Men's World Best Player and Best International Goalscorer (4 Jan 2023)",
+    url: 'https://mundoalbiceleste.com/2023/01/04/lionel-messi-named-iffhs-mens-world-best-player-and-best-international-goalscorer/',
+    note: "IFFHS 2022: World's Best Player (275 points) and Best International Goal Scorer (22 goals).",
+  },
+  {
+    id: 'mundo-iffhs-playmaker',
+    topic: 'Awards',
+    name: "Mundo Albiceleste: Messi named IFFHS 2022 Men's World Best Playmaker (7 Jan 2023)",
+    url: 'https://mundoalbiceleste.com/2023/01/07/lionel-messi-named-iffhs-2022-mens-world-best-playmaker/',
+    note: "IFFHS World's Best Playmaker 2022, ahead of Luka Modrić.",
+  },
+  {
+    id: 'bolavip-iffhs',
+    topic: 'Awards',
+    name: 'Bolavip: Messi wins another prestigious award over Mbappé and Benzema (23 Apr 2023)',
+    url: 'https://bolavip.com/en/soccer/Lionel-Messi-wins-another-prestigious-award-over-Kylian-Mbappe-and-Karim-Benzema-20230423-0009.html',
+    note: "The three IFFHS awards of 2022: World's Best Player, Best Playmaker and Best International Goal Scorer.",
+  },
+  {
+    id: 'si-wc2026-awards',
+    topic: 'Awards',
+    name: 'Sports Illustrated: 2026 World Cup individual award winners, full list (19 Jul 2026)',
+    url: 'https://www.si.com/soccer/2026-world-cup-individual-award-winners-full-list',
+    note: 'World Cup 2026: Silver Ball for Messi (Golden Ball Rodri); Messi 8 goals.',
+  },
+  {
+    id: 'fft-wc2026',
+    topic: 'Awards',
+    name: 'FourFourTwo: Rodri denies Lionel Messi and claims World Cup Golden Ball (19 Jul 2026)',
+    url: 'https://fourfourtwo.com/competition/rodri-denies-lionel-messi-and-claims-world-cup-golden-ball-after-spain-prevail-against-argentina',
+    note: 'Spain 1–0 Argentina in the final; Messi receives the Silver Ball, with eight goals.',
+  },
+  {
+    id: 'espn-wc2026-final',
+    topic: 'Eras',
+    name: "ESPN: Spain's persistence pays off to win 2026 World Cup as Messi, Argentina exit quietly (19 Jul 2026)",
+    url: 'https://www.espn.com/soccer/story/_/id/49402253/',
+    note: 'Final, 19 July 2026, New York New Jersey Stadium: Spain 1–0 Argentina after extra time (Ferran Torres).',
+  },
+  {
+    id: 'sky-captain',
+    topic: 'Eras',
+    name: 'Sky Sports: Lionel Messi named Barcelona captain for 2018/19 season (10 Aug 2018)',
+    url: 'https://www.skysports.com/football/news/11833/11468691/lionel-messi-named-barcelona-captain-for-201819-season',
+    note: "Barcelona captain from 2018–19, after Andrés Iniesta's departure.",
+  },
+  {
+    id: 'tnt-captain',
+    topic: 'Eras',
+    name: 'TNT Sports (Eurosport): Lionel Messi named new Barcelona captain (10 Aug 2018)',
+    url: 'https://www.tntsports.co.uk/football/liga/2018-2019/lionel-messi-named-new-barcelona-captain_sto6882892/story.shtml',
+    note: 'Named Barcelona captain on 10 August 2018, after Iniesta left.',
+  },
+  {
+    id: 'espn-copa-captain',
+    topic: 'Eras',
+    name: "ESPN: Messi's Copa America final speech revealed in Netflix documentary (2 Nov 2022)",
+    url: 'https://global.espn.com/football/story/_/id/37633468/lionel-messi-copa-america-final-speech-revealed-netflix-documentary',
+    note: '"Messi captained Argentina to the trophy": Copa América 2021, 1–0 v Brazil at the Maracanã.',
+  },
+  {
+    id: 'pf-copa-captain',
+    topic: 'Eras',
+    name: "Planet Football: Lionel Messi's spine-tingling team talk before Copa America final (2 Nov 2022)",
+    url: 'https://www.planetfootball.com/videos/lionel-messi-team-talk-spine-tingling-copa-america-final-2021-video-english-subtitles-netflix',
+    note: '"Captained by Messi, Argentina ended their long wait for international silverware" (2021).',
+  },
+  {
+    id: 'scroll-bobo',
+    topic: 'Eras',
+    name: "Scroll.in: 'Qué miras bobo?': Lionel Messi's takedown of Wout Weghorst (1 Jan 2023)",
+    url: 'https://scroll.in/article/1040459/things-that-made-us-smile-que-miras-bobo-lionel-messis-hilarious-takedown-of-wout-weghorst',
+    note: "The line was aimed at Wout Weghorst after Argentina's 2022 World Cup quarter-final win over the Netherlands.",
+  },
+  {
+    id: 'primerahora-bobo',
+    topic: 'Eras',
+    name: 'Primera Hora: Wout Weghorst le responde a Messi tras el "qué mirás, bobo" (11 Dec 2022)',
+    url: 'https://www.primerahora.com/deportes/futbol/notas/wout-weghorst-le-responde-a-messi-tras-el-que-miras-bobo-y-aumenta-la-polemica/',
+    note: '"Qué mirás, bobo", said to Weghorst before a TV interview after Argentina v Netherlands, Qatar 2022 (won on penalties).',
+  },
+  {
+    id: 'kym-ankara',
+    topic: 'Eras',
+    name: 'Know Your Meme: Encara Messi / Ankara Messi',
+    url: 'https://knowyourmeme.com/memes/encara-messi-ankara-messi',
+    note: "Joaquim Maria Puyal's Catalan call of the goal against Getafe, 18 April 2007; the meme spread in 2021.",
+  },
+  {
+    id: 'yahoo-ankara',
+    topic: 'Eras',
+    name: "Yahoo Sports: Discover the origin of 'Ankara Messi' (19 Jul 2026)",
+    url: 'https://sports.yahoo.com/articles/discover-origin-ankara-messi-viral-191946585.html',
+    note: 'Solo goal v Getafe, Copa del Rey semi-final, 18 April 2007, called by Joaquim Maria Puyal.',
+  },
+  {
+    id: 'sportsbrief-ankara',
+    topic: 'Eras',
+    name: 'SportsBrief: Ankara Messi: what does this phrase mean, and where did it come from? (1 Jun 2023)',
+    url: 'https://www.sportsbrief.com/football/41532-ankara-messi-what-phrase-from/',
+    note: 'Copa del Rey semi-final first leg v Getafe, 18 April 2007; commentator Joaquim Maria Puyal.',
   },
   // Commentary quotes (shown only when at least two sources print the same words)
   {
@@ -382,13 +508,23 @@ export const clubTotals = [
   { label: 'Paris Saint-Germain', detail: 'All competitions, 2021–2023', goals: 32, apps: 75, sources: ['wiki', 'espn-900'] },
   { label: 'Inter Miami · 2024', detail: 'All competitions, season 2024', goals: 23, apps: 25, sources: ['wiki', 'espn-900'] },
   { label: 'Inter Miami · 2025', detail: 'All competitions, season 2025', goals: 43, apps: 49, sources: ['wiki', 'espn-900'] },
+  { label: 'Inter Miami · 2026', detail: 'All competitions, season 2026', goals: 30, apps: null, sources: ['wiki', 'espn-tracker'] },
 ];
+
+// Senior Argentina career (ended 6 October 2026, 3–0 v Benin). Wikipedia, ESPN and The Nation agree.
+export const international = {
+  caps: 208,
+  goals: 126,
+  span: '2005–2026',
+  last: '6 October 2026 v Benin',
+  sources: ['wiki', 'espn-tracker', 'nation-farewell'],
+};
 
 // Things that could not be verified in two sources. Shown on the page under "Not shown, on purpose".
 export const notShown = [
   'Assists (career, per club, per season): the sources disagree or cover different dates (Wikipedia lists 428 official assists without a date; ESPN gave 303 club assists in June 2023), so no assist numbers are shown.',
-  'Career goals and goals + assists: Wikipedia (937, November 2026) and ESPN (900, March 2026) cover different dates.',
-  'Senior Argentina caps and goals: Wikipedia says 208 caps / 126 goals (final cap 6 October 2026), RSSSF says 207 / 125 (updated 7 October 2026 but missing that match). They differ by one match.',
+  'Career goals and goals + assists: Wikipedia (937 = 811 club + 126 Argentina, November 2026) and ESPN (900th goal on 18 March 2026, 911th on 9 June 2026) cover different dates; no second source gives a current total.',
+  'Inter Miami 2026 appearances (all competitions): Wikipedia gives 37 "as of 21 November", ESPN lists 37 Inter Miami games up to 27 November, so the two cannot be matched. The 30 goals agree.',
   'Hat-tricks: only Wikipedia gives a total (62 career, 11 international).',
   'Inter Miami career totals: the two sources cover different dates.',
   'League appearances for Inter Miami 2023 and 2024: only one source lists them.',
@@ -397,10 +533,12 @@ export const notShown = [
 // Honours not shown because they are not matched in two sources.
 export const honoursNotShown = [
   'Supercopa de España (Barcelona): Wikipedia lists 7 years, Khel Now lists 8, and the years differ between them, so none is counted.',
-  "IFFHS World's Best Player 2022, IFFHS Best Playmaker 2016 and 2022: only Wikipedia lists them (the IFFHS post lists 2015, 2017, 2017 and 2019).",
-  'IFFHS Best Player of the Decade and IFFHS goal-scorer awards: no second source could be read.',
+  "IFFHS Best Playmaker 2016: only Wikipedia lists it (the IFFHS decade post lists 2015, 2017 and 2019).",
+  'IFFHS Best Player of the Decade, IFFHS goal-scorer awards before 2022 and IFFHS All Time Best Player 2025: no second source could be read.',
   'MLS Cup MVP 2025: listed on Wikipedia, but the MLS release does not name it.',
-  'World Cup Silver Ball 2026: only one Wikipedia sentence mentions it.',
+  'World Cup Silver Boot 2026: Sky Sports and Sports Illustrated give his 8 goals (second to Mbappé) but do not name the award; only Wikipedia does.',
+  "FIFPRO Men's World 11 2026 (his 18th selection, Reuters via Cyprus Mail and TSN): a team-of-the-year selection, not counted, like the earlier 17.",
+  'MLS MVP 2026: Messi is a finalist (announced 12 November 2026); the winner has not been announced.',
   'Copa América Best Player 2015, La Liga player awards, Golden Boy and other awards: only one source could be checked.',
 ];
 
@@ -504,11 +642,15 @@ export const individualAwards = [
   IA('uefa', "UEFA Men's Player of the Year", '2014–15', 2015, ['uefa-poy', 'wiki-uefa-poy']),
   IA('tournament', 'World Cup Golden Ball', '2014', 2014, ['wiki-wc-awards', 'bein-goldenball']),
   IA('tournament', 'World Cup Golden Ball', '2022', 2022, ['wiki-wc-awards', 'bein-goldenball']),
+  IA('tournament', 'World Cup Silver Ball', '2026', 2026, ['si-wc2026-awards', 'fft-wc2026', 'wiki']),
   IA('tournament', 'Copa América Best Player', '2021', 2021, ['copaamerica-2021', 'wiki-copa-2021']),
   IA('tournament', 'Copa América top scorer (shared)', '2021', 2021, ['copaamerica-2021', 'wiki-copa-2021', 'wiki-achievements']),
   ...[2015, 2017, 2019].map((y) =>
     IA('iffhs', "IFFHS World's Best Playmaker", String(y), y, ['wiki-iffhs-playmaker', 'iffhs-decade']),
   ),
+  IA('iffhs', "IFFHS World's Best Playmaker", '2022', 2022, ['mundo-iffhs-playmaker', 'bolavip-iffhs']),
+  IA('iffhs', "IFFHS World's Best Player", '2022', 2022, ['wiki', 'mundo-iffhs-player', 'bolavip-iffhs']),
+  IA('iffhs', "IFFHS World's Best International Goal Scorer", '2022', 2022, ['mundo-iffhs-player', 'bolavip-iffhs']),
   IA('iffhs', 'IFFHS Playmaker of the Decade', '2011–2020', 2021, ['iffhs-decade', 'wiki-iffhs-playmaker']),
   IA('mls', 'MLS MVP', '2024', 2024, ['mls-mvp', 'wiki-achievements']),
   IA('mls', 'MLS MVP', '2025', 2025, ['mls-mvp', 'wiki-achievements']),
