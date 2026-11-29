@@ -8,7 +8,8 @@ A one-page, scroll-driven tribute to Lionel Messi built with type, hand-made vec
 
 - **Hero:** full-viewport kinetic "LIONEL / MESSI" with a giant outlined "10" and a self-made **3D ball** (three.js) that follows the cursor or touch and spins with scroll. The hero is pinned; the rest of the page slides over it while the giant type scales and slides sideways.
 - **Marquee:** "BARCELONA · PARIS · MIAMI · ARGENTINA · 10", text only, skewing with scroll speed.
-- **Scroll story:** a pinned section where giant chapter words (Barcelona, Paris, Miami, 8× Ballon d'Or) slide horizontally and scale in as you scroll.
+- **Scroll story:** a pinned section where giant chapter names (FC Barcelona, Paris Saint-Germain, Inter Miami CF, 8× Ballon d'Or; one or two lines, names only, no logos) slide horizontally and scale in as you scroll. Each name is sized from its longest line (`min(84vw / em, 38svh)`, em measured in the browser), so it is never cut at 390, 1280 or 1920.
+- **Messi Eras:** ten fan-named eras in a pinned horizontal row after the Visual Log (see below).
 - **01 Career telemetry:** league goals per season (Barcelona → Paris Saint-Germain → Inter Miami) as an animated bar chart with a live readout, a table view and all-competition totals with count-up numbers.
 - **Honours at a glance:** count-up summary cards: total team trophies, total individual awards, Ballon d'Or, European Golden Shoe, The Best FIFA Men's Player, Pichichi (all counted from the verified lists).
 - **02 Honours timeline:** two tabs, "Team trophies" and "Individual awards", each filterable by type, by year.
@@ -35,7 +36,7 @@ Components use **semantic tokens** (`surface`, `card`, `fg`, `muted`, `line`, `a
 
 ## Data and sources
 
-**Stats as of 21 November 2026** (latest match covered). All sources checked on **28 November 2026**.
+**Stats as of 27 November 2026** (latest match covered: Inter Miami's playoff exit; Messi did not score in either playoff game). All sources checked on **29 November 2026**.
 
 Rule: a number or honour is shown only when **at least two independent sources agree** (Wikipedia pages count as one source together). Anything that could not be matched is not shown and is listed on the page under "Not shown, on purpose". No results were guessed. Each entry in [`src/data/messi.js`](src/data/messi.js) carries the ids of the sources that confirm it.
 
@@ -47,6 +48,8 @@ Rule: a number or honour is shown only when **at least two independent sources a
 | MLS goals 2023–2026 | Wikipedia · ESPN MLS stats (2026 also MLSsoccer.com) |
 | MLS apps 2025 (28) and 2026 (31) | Wikipedia · ESPN |
 | All-competition totals: Barcelona 672 in 778, PSG 32 in 75, Inter Miami 2024 23 in 25, 2025 43 in 49 | Wikipedia · ESPN "900th career goal" (18 Mar 2026) |
+| Inter Miami 2026, all competitions: 30 goals (appearances not matched) | Wikipedia (30) · ESPN 2026 tracker (41 in 2026 minus 11 for Argentina) |
+| Argentina senior team: 208 caps, 126 goals, 2005–2026 (last match 6 October 2026, 3–0 v Benin) | Wikipedia · ESPN 2026 tracker · The Nation |
 
 ### Team trophies (40)
 
@@ -69,7 +72,7 @@ Rule: a number or honour is shown only when **at least two independent sources a
 | Olympic gold (Argentina U23) ×1 | 2008 | Wikipedia · Khel Now |
 | FIFA U-20 World Cup (Argentina U20) ×1 | 2005 | Wikipedia · Khel Now |
 
-### Individual awards (42)
+### Individual awards (46)
 
 | Award | Years / seasons | Sources |
 | --- | --- | --- |
@@ -81,9 +84,12 @@ Rule: a number or honour is shown only when **at least two independent sources a
 | Laureus World Sportsman of the Year ×2 | 2020 (shared with Lewis Hamilton), 2023 | ESPN/Reuters · Al Jazeera |
 | UEFA Men's Player of the Year ×2 | 2010–11, 2014–15 | UEFA.com · Wikipedia |
 | FIFA World Cup Golden Ball ×2 | 2014, 2022 | Wikipedia · beIN SPORTS |
+| FIFA World Cup Silver Ball ×1 | 2026 | Sports Illustrated · FourFourTwo · Wikipedia |
 | Copa América Best Player ×1 | 2021 (joint with Neymar per Wikipedia) | CONMEBOL Copa América · Wikipedia |
 | Copa América top scorer ×1 | 2021 (shared with Luis Díaz) | CONMEBOL Copa América · Wikipedia |
-| IFFHS World's Best Playmaker ×3 | 2015, 2017, 2019 | Wikipedia · IFFHS |
+| IFFHS World's Best Playmaker ×4 | 2015, 2017, 2019, 2022 | 2015–2019: Wikipedia · IFFHS; 2022: Mundo Albiceleste · Bolavip |
+| IFFHS World's Best Player ×1 | 2022 | Wikipedia · Mundo Albiceleste · Bolavip |
+| IFFHS World's Best International Goal Scorer ×1 | 2022 | Mundo Albiceleste · Bolavip |
 | IFFHS Playmaker of the Decade ×1 | 2011–2020 (announced 2021) | IFFHS · Wikipedia |
 | MLS MVP ×2 | 2024, 2025 | MLSsoccer.com · Wikipedia |
 | MLS Golden Boot ×2 | 2025, 2026 | MLSsoccer.com · Wikipedia (2025 also ESPN) |
@@ -93,7 +99,7 @@ Rule: a number or honour is shown only when **at least two independent sources a
 The numbers in "Honours at a glance" are **computed in code** (`summary` in `src/data/messi.js`) from the verified lists above. They are never copied from an article.
 
 - **Total team trophies = 40**: every entry in `teamTrophies`, one per title won, club and national team, including the Olympic gold (U23) and the U-20 World Cup. By type: League titles 12 + Domestic cups 8 + Champions League 4 + Super Cup & Club World Cup 6 + Inter Miami cups 4 + Argentina 6.
-- **Total individual awards = 42**: every entry in `individualAwards`, one per award per year. By type: Ballon d'Or 8 + FIFA player awards 4 + European Golden Shoe 6 + Pichichi 8 + Laureus 2 + UEFA Player of the Year 2 + Tournament awards 4 + IFFHS 4 + MLS awards 4.
+- **Total individual awards = 46**: every entry in `individualAwards`, one per award per year. By type: Ballon d'Or 8 + FIFA player awards 4 + European Golden Shoe 6 + Pichichi 8 + Laureus 2 + UEFA Player of the Year 2 + Tournament awards 5 + IFFHS 7 + MLS awards 4.
 - Ballon d'Or 8, European Golden Shoe 6, The Best FIFA Men's Player 3, Pichichi 8: entries of that type.
 
 Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and Yahoo Sports (Sept 2026): the **Supercopa de España** titles are left out because the two sources disagree on their number and years. Adding a title means adding a verified entry; the totals update by themselves.
@@ -101,16 +107,18 @@ Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and
 ### Not shown, and why
 
 - Assists (career, per club, per season): the sources disagree or cover different dates (Wikipedia lists 428 official assists without a date; ESPN gave 303 club assists in June 2023), so no assist numbers are shown.
-- Career goals and goals + assists: Wikipedia (937, November 2026) and ESPN (900, March 2026) cover different dates.
-- Senior Argentina caps and goals: Wikipedia says 208 caps / 126 goals (final cap 6 October 2026), RSSSF says 207 / 125 (updated 7 October 2026 but missing that match). They differ by one match.
+- Career goals and goals + assists: Wikipedia (937 = 811 club + 126 Argentina, November 2026) and ESPN (900th goal on 18 March 2026, 911th on 9 June 2026) cover different dates; no second source gives a current total.
+- Inter Miami 2026 appearances (all competitions): Wikipedia gives 37 "as of 21 November", ESPN lists 37 Inter Miami games up to 27 November, so the two cannot be matched. The 30 goals agree.
 - Hat-tricks: only Wikipedia gives a total (62 career, 11 international).
 - Inter Miami career totals: the two sources cover different dates.
 - League appearances for Inter Miami 2023 and 2024: only one source lists them.
 - Supercopa de España (Barcelona): Wikipedia lists 7 years, Khel Now lists 8, and the years differ between them, so none is counted.
-- IFFHS World's Best Player 2022, IFFHS Best Playmaker 2016 and 2022: only Wikipedia lists them (the IFFHS post lists 2015, 2017, 2017 and 2019).
-- IFFHS Best Player of the Decade and IFFHS goal-scorer awards: no second source could be read.
+- IFFHS Best Playmaker 2016: only Wikipedia lists it (the IFFHS decade post lists 2015, 2017 and 2019).
+- IFFHS Best Player of the Decade, IFFHS goal-scorer awards before 2022 and IFFHS All Time Best Player 2025: no second source could be read.
 - MLS Cup MVP 2025: listed on Wikipedia, but the MLS release does not name it.
-- World Cup Silver Ball 2026: only one Wikipedia sentence mentions it.
+- World Cup Silver Boot 2026: Sky Sports and Sports Illustrated give his 8 goals (second to Mbappé) but do not name the award; only Wikipedia does.
+- FIFPRO Men's World 11 2026 (his 18th selection, Reuters via Cyprus Mail and TSN): a team-of-the-year selection, not counted, like the earlier 17.
+- MLS MVP 2026: Messi is a finalist (announced 12 November 2026); the winner has not been announced.
 - Copa América Best Player 2015, La Liga player awards, Golden Boy and other awards: only one source could be checked.
 - Transfermarkt, FBref, Britannica, worldfootball.net and Squawka could not be used: they block automated access. Some news pages (Goal.com, Fox Sports, BeSoccer, Legit.ng, LatestLY) returned errors.
 
@@ -153,6 +161,24 @@ Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and
 - MLSsoccer.com: Messi's 100th Inter Miami goal delivers Campeones Cup [MLS]: https://www.mlssoccer.com/competitions/campeones-cup/news/lionel-messi-s-100th-inter-miami-goal-delivers-campeones-cup-trophy
 - Yahoo Sports: Messi lifts 48th trophy as Inter Miami win Campeones Cup (17 Sep 2026) [MLS]: https://sports.yahoo.com/articles/lionel-messi-lifts-record-48th-024900408.html
 - RSSSF: Lionel Messi international goals (updated 7 Oct 2026) [Internationals]: https://www.rsssf.org/miscellaneous/messi-intlg.html
+- ESPN: Messi tracker: all goals, assists, key moments for Miami, Argentina in 2026 (27 Nov 2026) [Stats]: https://www.espn.com/soccer/story/_/id/47978642/lionel-messi-2026-tracker-inter-miami-argentina-games-goals-assists-stats
+- ESPN: Columbus eliminates Inter Miami, Messi from MLS playoffs (27 Nov 2026) [MLS]: https://www.espn.com/soccer/story/_/id/50617897/columbus-eliminates-inter-miami-messi-mls-playoffs
+- The Nation: Messi caps Argentina career with goal, two assists in emotional farewell (8 Oct 2026) [Internationals]: https://www.nation.com.pk/08-Oct-2026/messi-caps-argentina-career-goal-two-assists-emotional-farewell
+- Mundo Albiceleste: Messi named IFFHS Men's World Best Player and Best International Goalscorer (4 Jan 2023) [Awards]: https://mundoalbiceleste.com/2023/01/04/lionel-messi-named-iffhs-mens-world-best-player-and-best-international-goalscorer/
+- Mundo Albiceleste: Messi named IFFHS 2022 Men's World Best Playmaker (7 Jan 2023) [Awards]: https://mundoalbiceleste.com/2023/01/07/lionel-messi-named-iffhs-2022-mens-world-best-playmaker/
+- Bolavip: Messi wins another prestigious award over Mbappé and Benzema (23 Apr 2023) [Awards]: https://bolavip.com/en/soccer/Lionel-Messi-wins-another-prestigious-award-over-Kylian-Mbappe-and-Karim-Benzema-20230423-0009.html
+- Sports Illustrated: 2026 World Cup individual award winners, full list (19 Jul 2026) [Awards]: https://www.si.com/soccer/2026-world-cup-individual-award-winners-full-list
+- FourFourTwo: Rodri denies Lionel Messi and claims World Cup Golden Ball (19 Jul 2026) [Awards]: https://fourfourtwo.com/competition/rodri-denies-lionel-messi-and-claims-world-cup-golden-ball-after-spain-prevail-against-argentina
+- ESPN: Spain's persistence pays off to win 2026 World Cup as Messi, Argentina exit quietly (19 Jul 2026) [Eras]: https://www.espn.com/soccer/story/_/id/49402253/
+- Sky Sports: Lionel Messi named Barcelona captain for 2018/19 season (10 Aug 2018) [Eras]: https://www.skysports.com/football/news/11833/11468691/lionel-messi-named-barcelona-captain-for-201819-season
+- TNT Sports (Eurosport): Lionel Messi named new Barcelona captain (10 Aug 2018) [Eras]: https://www.tntsports.co.uk/football/liga/2018-2019/lionel-messi-named-new-barcelona-captain_sto6882892/story.shtml
+- ESPN: Messi's Copa America final speech revealed in Netflix documentary (2 Nov 2022) [Eras]: https://global.espn.com/football/story/_/id/37633468/lionel-messi-copa-america-final-speech-revealed-netflix-documentary
+- Planet Football: Lionel Messi's spine-tingling team talk before Copa America final (2 Nov 2022) [Eras]: https://www.planetfootball.com/videos/lionel-messi-team-talk-spine-tingling-copa-america-final-2021-video-english-subtitles-netflix
+- Scroll.in: 'Qué miras bobo?': Lionel Messi's takedown of Wout Weghorst (1 Jan 2023) [Eras]: https://scroll.in/article/1040459/things-that-made-us-smile-que-miras-bobo-lionel-messis-hilarious-takedown-of-wout-weghorst
+- Primera Hora: Wout Weghorst le responde a Messi tras el "qué mirás, bobo" (11 Dec 2022) [Eras]: https://www.primerahora.com/deportes/futbol/notas/wout-weghorst-le-responde-a-messi-tras-el-que-miras-bobo-y-aumenta-la-polemica/
+- Know Your Meme: Encara Messi / Ankara Messi [Eras]: https://knowyourmeme.com/memes/encara-messi-ankara-messi
+- Yahoo Sports: Discover the origin of 'Ankara Messi' (19 Jul 2026) [Eras]: https://sports.yahoo.com/articles/discover-origin-ankara-messi-viral-191946585.html
+- SportsBrief: Ankara Messi: what does this phrase mean, and where did it come from? (1 Jun 2023) [Eras]: https://www.sportsbrief.com/football/41532-ankara-messi-what-phrase-from/
 - Qatar Tribune: 'Messi has conquered his final peak and shaken hands with paradise' (20 Dec 2022) [Quotes]: https://qatar-tribune.com/article/39931/sports/messi-has-conquered-his-final-peak-and-shaken-hands-with-paradise
 - Planet Football: Peter Drury on Lionel Messi's World Cup glory (18 Dec 2022) [Quotes]: https://www.planetfootball.com/videos/lionel-messi-peter-drury-world-cup-final-final-peak-spine-tingling-commentary
 - SPORTbible: Peter Drury's commentary for Lionel Messi finally winning the World Cup (18 Dec 2022) [Quotes]: https://www.sportbible.com/football/lionel-messi-world-cup-final-commentary-025356-20221218
@@ -164,9 +190,6 @@ Why the team total is lower than the "48 trophies" reported by MLSsoccer.com and
 - ESPN: Recapping Messi's record-breaking 2012 (30 May 2014) [Captions]: https://www.espn.com/soccer/story/_/id/37387746/recapping-messi-record-breaking-2012
 - Planet Football: Barcelona's XI from the MSN trio's last game together in 2017 (9 Jan 2025) [Captions]: https://www.planetfootball.com/barcelona/barcelona-messi-neymar-suarez-last-game-together-2017-revisited-where-now
 - 90min: When Lionel Messi, Neymar and Luis Suarez fired Barcelona to the Champions League (6 Jun 2021) [Captions]: https://www.90min.com/posts/when-lionel-messi-neymar-and-luis-suarez-fired-barcelona-to-the-champions-league
-- Photos and signature: signature reproduced for tribute purposes; photo sources are recorded in PHOTO_CREDITS (src/data/photos.js), credits still being added.
-
-To update: change `src/data/messi.js` (each entry lists its source ids), then `STATS_AS_OF` and `CHECKED_ON`.
 
 ## Photo slots
 
@@ -178,6 +201,7 @@ Slots read from `public/photos/`. When a file is missing, that slot keeps the ty
 | `messi-barcelona` · `messi-paris` · `messi-miami` · `messi-ballondor` (.avif + .webp) | Scroll story chapters, behind the giant words | Made by `npm run photos` from the `.jpg` originals |
 | `split-barca` · `split-argentina` (.avif + .webp) | Club / Country split, 4:5 frames | Made by `npm run photos` |
 | `log-02-debut-2004` … `log-11-goldenball` (.avif + .webp) | Visual Log tiles (10) | Made by `npm run photos` from the `.png` / `.jpg` originals |
+| `era-01-young` … `era-10-ankara` (.avif + .webp) | Messi Eras panels (10), lazy-loaded | Made by `npm run photos` from the `.jpg` originals |
 | `messi-closing` (.avif + .webp) | Closing "Gracias, 10" background: **no photo yet**, the closing keeps its typography | Made by `npm run photos` once `messi-closing.jpg` exists (wide landscape 21:9, min 2400×1030) |
 | `log-01-worldcup-2022.avif` / `.webp` + `-m.avif` / `-m.webp` | Visual Log centre frame (World Cup 2022), zooms to full screen; lazy-loaded | Made by `npm run photos:log` from the original `log-01-worldcup-2022.png` (see below) |
 
@@ -206,6 +230,16 @@ Story and closing photos are shown greyscale under a strong blau/grana tint, wit
 | log-09-goldenshoe (600×709) | 25 KB | 28 KB |
 | log-10-iffhs (517×600) | 35 KB | 48 KB |
 | log-11-goldenball (600×586) | 30 KB | 40 KB |
+| era-01-young (600×903) | 38 KB | 38 KB |
+| era-02-false9 (735×912) | 113 KB | 165 KB |
+| era-03-beardless (735×1019) | 59 KB | 72 KB |
+| era-04-fat (736×920) | 87 KB | 102 KB |
+| era-05-lapulga (736×1308) | 69 KB | 76 KB |
+| era-06-onemanarmy (735×941) | 62 KB | 68 KB |
+| era-07-capitan (682×1024) | 65 KB | 80 KB |
+| era-08-villain (736×1104) | 60 KB | 79 KB |
+| era-09-wc2026 (736×1308) | 71 KB | 95 KB |
+| era-10-ankara (736×921) | 93 KB | 117 KB |
 | split-barca (736×1308) | 125 KB | 162 KB |
 | split-argentina (736×1103) | 149 KB | 199 KB |
 | messi-barcelona (736×440) | 24 KB | 27 KB |
@@ -231,17 +265,42 @@ To measure the page without the optional photos (they stay in place): `MESSI_NO_
 | --- | --- |
 | `log-01-worldcup-2022` | Source: [akan saya isi] |
 | `log-02-debut-2004` … `log-11-goldenball` | Source: [akan saya isi] (each) |
+| `era-01-young` … `era-10-ankara` | Source: [akan saya isi] (each) |
 | `split-barca`, `split-argentina` | Source: [akan saya isi] (each) |
 | `messi-barcelona`, `messi-paris`, `messi-miami` | Source: [akan saya isi] (each) |
 | `messi-ballondor` | Source: [akan saya isi] (watermark on the original: © AFP/Getty Images) |
 
+## Messi Eras
+
+Section 05, after the Visual Log and before the Club / Country split. Label "Fan-named eras"; the names and years are the owner's choice (the names are the fans', not official), told with respect. Each panel: the era photo, the giant name in Big Shoulders, the era in mono and **one** short fact. Facts are counted from the verified lists in `src/data/messi.js` where possible; the others carry their own sources (ids in [`src/data/eras.js`](src/data/eras.js), cards in Sources with the topic "Eras").
+
+| # | Name | Era | Fact | Sources | Photo |
+| --- | --- | --- | --- | --- | --- |
+| 01 | The Heir | 2005–2008 | FIFA U-20 World Cup 2005 and Olympic gold 2008 with Argentina's youth teams. | counted from `messi.js` | `era-01` ✓ |
+| 02 | False 9 Messi | 2009 | 2008–09: La Liga, Copa del Rey and Champions League, then a first Ballon d'Or in 2009. | counted from `messi.js` | `era-02` ✓ |
+| 03 | Beardless Messi (“Mode Bocah Ajaib”) | Before 2016 | 50 La Liga goals in 2011–12, his best league season. | counted from `messi.js` | `era-03` ✓ |
+| 04 | Fat Messi | 2012 | 91 goals in calendar year 2012, a Guinness World Record. | Guinness World Records · ESPN | `era-04` ✓ |
+| 05 | La Pulga | 2015 | 2014–15: La Liga, Copa del Rey and Champions League, and a fifth Ballon d'Or. | counted from `messi.js` | `era-05` ✓ |
+| 06 | One Man Army (“1 vs 11”) | 2019 | 36 La Liga goals in 2018–19, a sixth Golden Shoe and a sixth Ballon d'Or. | counted from `messi.js` | `era-06` ✓ |
+| 07 | El Capitán | Captain · Barcelona & Argentina | Barcelona captain from 2018–19, and captain of the Argentina side that won the 2021 Copa América. | Sky Sports · TNT Sports (Eurosport) · ESPN · Planet Football | `era-07` ✓ |
+| 08 | Villain Messi (“¿Qué mirás, bobo?”) | World Cup 2022 | Said to Wout Weghorst after the quarter-final against the Netherlands. Argentina went on to win the World Cup. | Scroll.in · Primera Hora | `era-08` ✓ |
+| 09 | Last Dance | World Cup 2026 | Runner-up: Spain 1–0 Argentina after extra time in the final, 19 July 2026. Silver Ball, eight goals. | ESPN · FourFourTwo · Sports Illustrated | `era-09` ✓ |
+| 10 | Ankara Messi | Fan meme · bonus | Named after Joaquim Maria Puyal's call of the solo goal against Getafe, 18 April 2007. | Know Your Meme · Yahoo Sports · SportsBrief | `era-10` ✓ |
+
+- **Motion (from 640 px):** the section is pinned and the row moves left while the page scrolls (scrubbed, like the club story). The pin is 0.55 × the row's travel, so ten panels pass in about five screens of scrolling (≈ 4,100 px at 1280×800). Each name slides in and scales from 0.84 to 1, the era line opens with a clip mask, and the photo drifts the other way inside its frame (parallax: the photo moves slower than the text).
+- **Colour blocks:** blau, grana and white alternate. The three Argentina eras (07–09) get a sky-blue band and an "Argentina" chip (`celeste` #75AADB, ink text on it ≈ 7.6:1; never text on white). Ankara Messi is the playful one: the name tilts and a gold "Fan meme" sticker sits on the blau block.
+- **Phones (< 640 px):** no pin; a native horizontal swipe row with snap points inside the section (the page itself never scrolls sideways). The row is focusable, so it can be scrolled with the arrow keys.
+- **Reduced motion:** a vertical stack at every width, no pin, no parallax.
+- **Without a photo** a panel shows its number as a typographic block.
+- **Checked, not shown:** the El Capitán dressing-room speech before the 2021 Copa América final. ESPN prints lines of it and Planet Football describes it without quoting it, so no identical wording exists in two sources. "Ankara": the sources agree on the goal (Getafe, Copa del Rey semi-final, 18 April 2007) and the commentator (Joaquim Maria Puyal), but not on the word he said ("encara" per Know Your Meme and SportsBrief, "arranca" per Yahoo Sports), so the panel names neither.
+
 ## Club / Country split
 
-Section 04. Barcelona (blau half) and Argentina (white half) side by side, stacked on mobile. Every number is counted from the verified data at render time: 17 seasons, 672 goals / 778 appearances (all competitions, `clubTotals`), 27 Barcelona trophies and 6 Argentina titles (youth teams included) from `teamTrophies`. The photos open with a scrubbed clip reveal and the giant words slide in. Reduced motion: no reveal.
+Section 06. Barcelona (blau half) and Argentina (white half) side by side, stacked on mobile. Every number is counted from the verified data at render time: 17 seasons, 672 goals / 778 appearances (all competitions, `clubTotals`), 27 Barcelona trophies, Argentina's 208 caps and 126 goals (`international`) and 6 Argentina titles (youth teams included) from `teamTrophies`. The photos open with a scrubbed clip reveal and the giant words slide in. Reduced motion: no reveal.
 
 ## Commentary quotes
 
-Section 06, right after the Visual Log's World Cup photo. Rule: a quote is shown only when **at least two sources print the same words**.
+Section 07, after Messi Eras and the Club / Country split. Rule: a quote is shown only when **at least two sources print the same words**.
 
 | Quote | Who / when | Sources |
 | --- | --- | --- |
@@ -251,11 +310,11 @@ Section 06, right after the Visual Log's World Cup photo. Rule: a quote is shown
 
 **Searched, not shown** (no wording found in two sources): Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 (free kick), Ecuador v Argentina 2017 (hat-trick). The Ray Hudson El Clásico 2017 line was added later at the owner's request (see the table).
 
-Design: a giant grana quote mark, the Drury call in large blau display type with one sentence per line rising out of a mask (no low-opacity text, so contrast holds throughout), and the Tyler and Hudson calls in blau cards (Hudson's next to the log-07 photo). Reduced motion: shown in full.
+Design: a giant grana quote mark, the Drury call in large blau display type with one sentence per line rising out of a mask (no low-opacity text, so contrast holds throughout), and the Tyler and Hudson calls in two matching blau cards: Tyler's with the MSN-era photo (log-06, Barcelona 2014–2017) on the right, Hudson's with the log-07 photo on the left; on phones the photo sits on top. Reduced motion: shown in full.
 
 ## Sources section
 
-Big "SOURCES" title, a "Verified status · Stats as of … · Checked …" badge with a status square, and the rule sentence with a grana bar on the left. Then numbered cards (01–49; the first 8 are shown, the rest open with a "Show all sources (49)" button with `aria-expanded` / `aria-controls`; opening moves focus to card 09, closing keeps focus on the button) in the shot map's style (square corners, blau top rule, no soft shadow): domain in small mono, the source title, one specific sentence about what was taken from it, a topic tag (Stats, Honours, Awards, MLS, Internationals, Quotes, Captions) and ↗. Everything comes from `SOURCES` in `src/data/messi.js` (48 unique URLs: data, quotes and the Visual Log caption facts: Guinness + ESPN for 91 goals in 2012, Planet Football + 90min for MSN). Card 49 is "Photos and signature": "Signature reproduced for tribute purposes", and the photo sources are recorded per photo in the project while credits are still being added (no link, nothing invented).
+Big "SOURCES" title, a "Verified status · Stats as of … · Checked …" badge with a status square, and the rule sentence with a grana bar on the left. Then numbered cards (01–67; the first 8 are shown, the rest open with a "Show all sources (67)" button with `aria-expanded` / `aria-controls`; opening moves focus to card 09, closing keeps focus on the button) in the shot map's style (square corners, blau top rule, no soft shadow): domain in small mono, the source title, one specific sentence about what was taken from it, a topic tag (Stats, Honours, Awards, MLS, Internationals, Quotes, Captions, Eras) and ↗. Everything comes from `SOURCES` in `src/data/messi.js` (66 unique URLs: data, quotes, the Visual Log caption facts and the Messi Eras facts: Guinness + ESPN for 91 goals in 2012, Planet Football + 90min for MSN). Card 67 is "Photos and signature": "Signature reproduced for tribute purposes", and the photo sources are recorded per photo in the project while credits are still being added (no link, nothing invented).
 
 Performance: each card uses `content-visibility: auto` with a size estimate a little taller than any real card, so the ~50 cards at the end of the page are not laid out until they get near the viewport (and a skipped card never overflows into the footer).
 
@@ -274,6 +333,7 @@ src/
   index.css                  Tailwind v4 @theme tokens, base styles, reduced-motion overrides
   data/messi.js              all numbers, with source ids per entry; SOURCES list; STATS_AS_OF
   data/photos.js             optional photo slot names + alt text; photo(slot) / photoAvif(slot) return a URL or null
+  data/eras.js               Messi Eras: ten panels (name, era, one fact counted from messi.js or with its own sources)
   lib/motion.js              prefers-reduced-motion helpers
   components/
     Loader.jsx               iris preloader (GSAP counter ring, mask opens onto the page)
@@ -288,6 +348,7 @@ src/
     TrophyTimeline.jsx       honours timeline: Team trophies / Individual awards tabs + type filters
     ShotMap.jsx              Canvas half pitch, illustrative shots (seeded PRNG), aim + shoot
     VisualLog.jsx            zoom parallax: pinned stage, centre frame opens to full screen (clip-path), photo tiles drift out
+    Eras.jsx                 Messi Eras: pinned horizontal row (swipe row on phones, stack with reduced motion), parallax photos
     SplitEditorial.jsx       Club / Country split, counted facts, clip reveal
     Commentary.jsx           commentator quotes (two-source rule), masked line reveal
     Photo.jsx                slot photo: AVIF + WebP, lazy, focal point, alt text
@@ -304,9 +365,9 @@ Stack: Vite 6, React 18, Tailwind CSS 4, GSAP 3 (ScrollTrigger), Lenis, framer-m
 
 ### Visual Log
 
-Section 05, between the Club / Country split and the commentary. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. When open, the whole photo is shown below the header (contained, with a blurred copy of the same file filling the sides). Ten photo tiles (four per side, one above and one below the frame, all inside 3–97 % across and 8–94 % down, so none touches the screen edge or the header; checked for edges and overlaps at 1280×800, 1366×768, 1440×900 and 1920×1080) drift outwards and fade: 2004–05 first season, 91 goals in 2012, MSN 2014–2017, 2× Laureus, Copa América 2021, El Clásico, 8th Ballon d'Or, 6× Golden Shoe, 3× IFFHS Playmaker, 2× Golden Ball. The four award captions (counts and years) are computed from `individualAwards` in `src/data/messi.js`, so they follow the verified list. A tile without a photo falls back to typography. Below 640 px the frame opens to the full width in the 7:8 crop and the ten tiles follow as a 2-column grid under the stage (only the tile set the screen needs is rendered). With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it (5 columns from 640 px).
+Section 04, after the shot map and before Messi Eras. While the stage is pinned (160% of the viewport), a GSAP timeline tweens one CSS variable, `--vl-p`, from 1 to 0. The centre frame's `clip-path: inset()` follows it, so the frame opens from a small rounded tile to the full screen without scaling the image (it stays sharp). The image itself goes from 1.2× centred on the kiss to 1×. When open, the whole photo is shown below the header (contained, with a blurred copy of the same file filling the sides). Ten photo tiles (four per side, one above and one below the frame, all inside 3–97 % across and 8–94 % down, so none touches the screen edge or the header; checked for edges and overlaps at 1280×800, 1366×768, 1440×900 and 1920×1080) drift outwards and fade: 2004–05 first season, 91 goals in 2012, MSN 2014–2017, 2× Laureus, Copa América 2021, El Clásico, 8th Ballon d'Or, 6× Golden Shoe, IFFHS Awards, 2× Golden Ball. The four award captions (counts and years) are computed from `individualAwards` in `src/data/messi.js`, so they follow the verified list. A tile without a photo falls back to typography. Below 640 px the frame opens to the full width in the 7:8 crop and the ten tiles follow as a 2-column grid under the stage (only the tile set the screen needs is rendered). With reduced motion there is no pin: the photo is shown open with the tiles in a grid below it (5 columns from 640 px).
 
-Note on log-10: the trophies in that photo are IFFHS "World's Best Player 2022" and "World's best International Goal Scorer 2022" awards, not Playmaker awards. The tile caption is the Playmaker record (as requested); the alt text describes only what the photo shows ("holding two IFFHS award trophies").
+Note on log-10: the photo shows the IFFHS World's Best Player 2022 and World's Best International Goal Scorer 2022 trophies, so the tile reads "IFFHS Awards · Best Player 2022 · Best International Goal Scorer 2022 · 4× Playmaker (2015, 2017, 2019, 2022)", all counted from `individualAwards` (both 2022 awards and the 2022 Playmaker were verified on 29 November 2026 in Mundo Albiceleste and Bolavip; Best Player also on Wikipedia). The alt text names the two trophies.
 
 Motion reused from the base: the iris-aperture preloader with a GSAP counter, Lenis wired into `gsap.ticker`, masked kinetic headline reveals and GSAP count-up numbers.
 
