@@ -92,7 +92,7 @@ export default function Commentary() {
   return (
     <section ref={root} id="commentary" aria-labelledby="commentary-title" className="scroll-mt-16 bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <p className="label">06 // Commentary</p>
+        <p className="label">07 // Commentary</p>
         <h2 id="commentary-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           The <span className="text-grana">call</span>
         </h2>
@@ -122,22 +122,26 @@ export default function Commentary() {
         </figure>
 
         <div className="mt-20 grid gap-6 sm:mt-28 lg:grid-cols-2">
-          <figure className="surface-blau flex flex-col justify-between rounded-3xl bg-surface p-6 text-fg sm:p-10">
-            <blockquote>
-              <p className="display text-5xl leading-none sm:text-6xl">
-                <span className="text-accent" aria-hidden="true">“</span>
-                {SECOND.text}
-                <span className="text-accent" aria-hidden="true">”</span>
-              </p>
-            </blockquote>
-            <figcaption className="mt-5 space-y-1">
-              <span className="block font-mono text-xs uppercase tracking-[0.16em] text-fg sm:text-sm">
-                <span className="text-accent">{SECOND.who}</span>, {SECOND.when}
-              </span>
-              <span className="block text-sm text-muted">
-                <SourceLinks ids={SECOND.sources} />
-              </span>
-            </figcaption>
+          {/* Bayern 2015, next to the log-06 photo (Barcelona, MSN era 2014–2017): mirrors the Hudson card */}
+          <figure className="surface-blau grid overflow-hidden rounded-3xl bg-surface text-fg sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            {photo('log06') && <Photo slot="log06" className="block aspect-[4/3] sm:order-last sm:aspect-auto sm:h-full" />}
+            <div className="flex flex-col justify-between p-6 sm:p-8">
+              <blockquote>
+                <p className="display text-4xl leading-none sm:text-5xl">
+                  <span className="text-accent" aria-hidden="true">“</span>
+                  {SECOND.text}
+                  <span className="text-accent" aria-hidden="true">”</span>
+                </p>
+              </blockquote>
+              <figcaption className="mt-5 space-y-1">
+                <span className="block font-mono text-xs uppercase tracking-[0.16em] text-fg sm:text-sm">
+                  <span className="text-accent">{SECOND.who}</span>, {SECOND.when}
+                </span>
+                <span className="block text-sm text-muted">
+                  <SourceLinks ids={SECOND.sources} />
+                </span>
+              </figcaption>
+            </div>
           </figure>
 
           {/* El Clásico 2017, next to the log-07 photo */}
