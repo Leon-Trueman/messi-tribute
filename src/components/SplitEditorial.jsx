@@ -53,7 +53,7 @@ export default function SplitEditorial() {
   return (
     <section ref={root} id="two-shirts" aria-labelledby="split-title" className="scroll-mt-16 bg-surface pt-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <p className="label">04 // Two shirts</p>
+        <p className="label">06 // Two shirts</p>
         <h2 id="split-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           <span className="text-blau">Club</span> <span className="text-muted">/</span> <span className="text-grana">Country</span>
         </h2>

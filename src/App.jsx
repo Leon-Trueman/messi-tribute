@@ -16,6 +16,7 @@ import HonoursSummary from './components/HonoursSummary';
 import VisualLog from './components/VisualLog';
 import SplitEditorial from './components/SplitEditorial';
 import Commentary from './components/Commentary';
+import Eras from './components/Eras';
 import { prefersReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -119,8 +120,9 @@ export default function App() {
           <Marquee reverse outline />
           <TrophyTimeline />
           <ShotMap />
-          <SplitEditorial />
           <VisualLog />
+          <Eras />
+          <SplitEditorial />
           <Commentary />
           <Closing />
         </div>

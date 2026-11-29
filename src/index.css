@@ -23,6 +23,7 @@
   --color-cta: #be1428; /* call-to-action red */
   --color-gold: #edbb00;
   --color-gold-light: #ffd75e;
+  --color-celeste: #75aadb; /* Argentina sky blue: accent bands and chips (ink on it ~7.6:1), never text on white */
   --color-ink: #0a1730;
   --color-paper: #ffffff;
   --color-paper-2: #f7f7f5;
@@ -458,4 +459,79 @@ body::after {
 .sources-grid > li {
   content-visibility: auto;
   contain-intrinsic-size: auto 300px;
+}
+
+/* Messi Eras. Phones: a native horizontal swipe row (scroll-snap) inside the section, so the page
+   itself never scrolls sideways. From 640 px: one long row that GSAP pins and moves (panels
+   min(64vw, 68rem) wide, full height). Reduced motion: a plain vertical stack at every width. */
+.eras-track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  padding: 0 1rem 1.25rem;
+}
+.era-panel {
+  position: relative;
+  flex: 0 0 84vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.era-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 640px) {
+  .eras-track {
+    width: max-content;
+    overflow: visible;
+    gap: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .era-panel {
+    flex-basis: min(64vw, 68rem);
+    height: 100svh;
+    padding: 5rem 3vw 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3vw;
+  }
+  .era-intro {
+    flex-basis: min(44vw, 36rem);
+    display: flex;
+  }
+  .era-photo {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eras-track {
+    flex-direction: column;
+    width: auto;
+    overflow: visible;
+    gap: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .era-panel {
+    flex-basis: auto;
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+  .era-panel {
+    padding: 4rem 8vw;
+  }
+  .era-photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 80svh;
+  }
 }

@@ -177,7 +177,7 @@ export default function VisualLog() {
   return (
     <section ref={root} id="visual-log" aria-labelledby="visual-log-title" className="surface-blau scroll-mt-16 bg-surface text-fg">
       <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-8">
-        <p className="label">05 // Visual log</p>
+        <p className="label">04 // Visual log</p>
         <h2 id="visual-log-title" className="display mt-3 text-6xl text-fg sm:text-8xl">
           Moments <span className="text-accent">that stayed</span>
         </h2>
