@@ -33,6 +33,17 @@ export const PHOTO_FILES = {
   log09: 'log-09-goldenshoe.webp',
   log10: 'log-10-iffhs.webp',
   log11: 'log-11-goldenball.webp',
+  // Messi Eras panels, portrait, up to 736 px wide.
+  era01: 'era-01-young.webp',
+  era02: 'era-02-false9.webp',
+  era03: 'era-03-beardless.webp',
+  era04: 'era-04-fat.webp',
+  era05: 'era-05-lapulga.webp',
+  era06: 'era-06-onemanarmy.webp',
+  era07: 'era-07-capitan.webp',
+  era08: 'era-08-villain.webp',
+  era09: 'era-09-wc2026.webp',
+  era10: 'era-10-ankara.webp',
 };
 
 export const PHOTO_ALT = {
@@ -54,6 +65,16 @@ export const PHOTO_ALT = {
   log09: 'Lionel Messi in a Barcelona shirt waving and holding up the Golden Shoe',
   log10: "Lionel Messi smiling and holding the IFFHS World's Best Player and Best International Goal Scorer 2022 trophies",
   log11: 'Lionel Messi in an Argentina shirt kissing the World Cup trophy, with the Golden Ball beside him',
+  era01: 'A teenage Lionel Messi in a Barcelona kit with the number 30, standing on the pitch',
+  era02: 'Lionel Messi in a Barcelona kit heading the ball over a goalkeeper into the net',
+  era03: 'Lionel Messi in a Barcelona shirt holding the Champions League trophy',
+  era04: 'Lionel Messi in a Barcelona shirt running with a clenched fist after a goal',
+  era05: 'Lionel Messi holding up his number 10 Barcelona shirt to the crowd',
+  era06: "Lionel Messi in a Barcelona kit with the captain's armband, hands raised to his mouth",
+  era07: "Lionel Messi in a shirt that is half Argentina and half Barcelona, wearing a captain's armband",
+  era08: 'Lionel Messi in an Argentina shirt holding up the World Cup trophy',
+  era09: "Lionel Messi in a dark Argentina kit with the captain's armband, kneeling on the pitch with clenched fists",
+  era10: 'A young Lionel Messi in a Barcelona kit dribbling past several players in green',
 };
 
 // Focal point per photo (CSS object-position): keeps the face in frame when a slot is cropped
@@ -75,6 +96,16 @@ export const PHOTO_FOCUS = {
   log09: '45% 30%',
   log10: '50% 30%',
   log11: '70% 40%',
+  era01: '45% 25%',
+  era02: '40% 30%',
+  era03: '45% 30%',
+  era04: '50% 25%',
+  era05: '60% 35%',
+  era06: '45% 35%',
+  era07: '50% 30%',
+  era08: '55% 35%',
+  era09: '45% 50%',
+  era10: '55% 45%',
 };
 
 // Record of where each photo comes from (not rendered on the page).
@@ -97,6 +128,16 @@ export const PHOTO_CREDITS = {
   log09: 'Source: [akan saya isi]',
   log10: 'Source: [akan saya isi]',
   log11: 'Source: [akan saya isi]',
+  era01: 'Source: [akan saya isi]',
+  era02: 'Source: [akan saya isi]',
+  era03: 'Source: [akan saya isi]',
+  era04: 'Source: [akan saya isi]',
+  era05: 'Source: [akan saya isi]',
+  era06: 'Source: [akan saya isi]',
+  era07: 'Source: [akan saya isi]',
+  era08: 'Source: [akan saya isi]',
+  era09: 'Source: [akan saya isi]',
+  era10: 'Source: [akan saya isi]',
 };
 
 /* global __PHOTOS__ */

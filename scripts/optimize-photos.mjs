@@ -35,6 +35,17 @@ const JOBS = [
   // The original has a small agency watermark in the bottom-left corner, over the black pedestal:
   // the bottom 14 px are cut so it is gone (the composition is unchanged).
   { src: 'messi-ballondor.jpg', maxW: 736, trimBottom: 14 },
+  // Messi Eras panels (portrait; shown at most ~40 % of a panel)
+  { src: 'era-01-young.jpg', maxW: 736 },
+  { src: 'era-02-false9.jpg', maxW: 736 },
+  { src: 'era-03-beardless.jpg', maxW: 736 },
+  { src: 'era-04-fat.jpg', maxW: 736 },
+  { src: 'era-05-lapulga.jpg', maxW: 736 },
+  { src: 'era-06-onemanarmy.jpg', maxW: 736 },
+  { src: 'era-07-capitan.jpg', maxW: 736 },
+  { src: 'era-08-villain.jpg', maxW: 736 },
+  { src: 'era-09-wc2026.jpg', maxW: 736 },
+  { src: 'era-10-ankara.jpg', maxW: 736 },
   // Closing photo, only if it exists
   { src: 'messi-closing.jpg', maxW: 2400, optional: true },
 ];
